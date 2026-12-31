@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polar plots – Olive Tree Lab 5</title>
+<meta name="description" content="A polar plot shows how the level changes with the direction. The program moves a receiver on a circle, for example around a source or around the top of a barrier, and draws the levels in a round …">
+<meta property="og:title" content="Polar plots – Olive Tree Lab 5">
+<meta property="og:description" content="A polar plot shows how the level changes with the direction. The program moves a receiver on a circle, for example around a source or around the top of a barrier, and draws the levels in a round …">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/polar-plots.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html" aria-current="page">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="polar-plots">Polar plots</h1>
+<p>A polar plot shows how the level changes with the direction. The program moves a receiver on a circle, for example around a source or around the top of a barrier, and draws the levels in a round chart. This page shows how to set up, read and compare plots.</p>
+<h2 id="set-up-a-plot">Set up a plot<a class="anchor" href="#set-up-a-plot" aria-label="Link to this section">#</a></h2>
+<p>The scene needs an active source. It does not need a receiver.</p>
+<ol>
+<li>Select the <a href="scenarios.html">scenario</a>, and choose <strong>Calculate</strong> &gt; <strong>Areas</strong> &gt; <strong>Polar plot</strong>. The window <strong>Polar plot set-up</strong> opens.</li>
+<li>Click <strong>Add circle</strong>, and choose where the circle lies. The table below explains the choices. The scene shows the circle with its axis and the directions 0° and 90°.</li>
+<li>Under <strong>Bands</strong>, tick one or more third octaves. All bands of a circle appear together in one chart.</li>
+<li>Enter the <strong>Radius</strong>.</li>
+<li>Under <strong>Angles</strong>, enter the <strong>First</strong> and the <strong>Last</strong> angle and the <strong>Step</strong> between two positions.</li>
+<li>Click <strong>Calculate</strong>. The plot opens by itself.</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th><strong>Add circle</strong></th>
+<th>What it is good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Around a source</strong></td>
+<td>The directions around a source. The circle is horizontal, at the height of the source</td>
+</tr>
+<tr>
+<td><strong>Around a point</strong></td>
+<td>The directions around any place that you click</td>
+</tr>
+<tr>
+<td><strong>Around an edge</strong></td>
+<td>The sound behind an edge, for example the top of a barrier. The edge becomes the axis, and 0° points to a source</td>
+</tr>
+<tr>
+<td><strong>Around the line between two points</strong></td>
+<td>The same for an axis that you click yourself</td>
+</tr>
+<tr>
+<td><strong>With the last axis</strong></td>
+<td>The axis and the radius of the last calculation, also from another project</td>
+</tr>
+</tbody>
+</table></div>
+<p>You can add several circles. The program calculates them one after the other. The levels are always those of all active sources together, also on a circle around one of them. To see a single source, clear the box <strong>Active</strong> of the others.</p>
+<h3 id="position-and-angles">Position and angles<a class="anchor" href="#position-and-angles" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Plane</strong> turns the circle. In the plane <strong>Horizontal</strong>, 0° lies along the Y axis and 90° along the X axis, as on a map with the north at the top. In the two upright planes, 0° is at the top.</li>
+<li><strong>Click the position at 0°</strong> takes a point of the scene. The circle goes through this point, and the angles start there.</li>
+<li>A full circle with a step of 1° has 360 positions. The bottom of the window shows their number and the expected time. For a first look, a larger step is sufficient.</li>
+<li>A last angle below the first one means a part of the circle that goes through 360°. For example, 300° to 60° is the third of the circle around 0°.</li>
+<li>Without <strong>Include the direct sound</strong>, the plot shows only the reflected and diffracted sound.</li>
+</ul>
+<p>The calculation is always precise. Orders of reflection and diffraction, paths and weather are those of the scenario: see <a href="options.html">Calculation options</a>.</p>
+<h2 id="read-the-plot">Read the plot<a class="anchor" href="#read-the-plot" aria-label="Link to this section">#</a></h2>
+<figure><a href="images/polar-plot.png"><img src="images/polar-plot.png" alt="The document of a polar plot: the round chart beside the scene, in which the plot stands at its place" width="945" height="676" loading="lazy"></a><figcaption>A finished polar plot</figcaption></figure>
+<p>The document has three parts:</p>
+<ul>
+<li>The chart has 0° at the top, and the angles increase clockwise. The farther the curve lies from the centre, the higher the level is. The circles, squares and triangles on the curves only tell the curves apart. A small arrow with a name at the outer circle shows the direction of a source that does not lie in the centre. The black dot in the scene is the position at 0°.</li>
+<li>The scene shows the plot at its place. To see it as in the chart, click <strong>Show</strong> &gt; <strong>Look straight at the plot</strong>.</li>
+<li>The table lists the levels at all angles.</li>
+</ul>
+<p>These values help you to compare directions and plots. The first three stand in the table, the others below the chart.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Level</strong></td>
+<td>The level in the band at this angle</td>
+</tr>
+<tr>
+<td><strong>Relative to highest</strong></td>
+<td>The difference from the highest level of the plot</td>
+</tr>
+<tr>
+<td><strong>Directivity index</strong></td>
+<td>The difference from the mean of the plot</td>
+</tr>
+<tr>
+<td><strong>Mean</strong></td>
+<td>The mean of the sound energy over all angles</td>
+</tr>
+<tr>
+<td><strong>Diffusion coefficient</strong></td>
+<td>How evenly the sound is spread: 1 means equal levels everywhere, near 0 means that one direction gets nearly everything. Compare it only between plots with the same circle and the same angles</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="change-the-display">Change the display<a class="anchor" href="#change-the-display" aria-label="Link to this section">#</a></h2>
+<p>While you look at a plot, the ribbon has the tab <strong>Polar plot</strong>:</p>
+<ul>
+<li><strong>Levels</strong> &gt; <strong>Relative to highest</strong> sets the highest level of each plot to 0 dB. Use it to compare the shapes of plots with different levels.</li>
+<li><strong>Scale</strong> &gt; <strong>Edge</strong> and <strong>Centre</strong> are the levels of the outer circle and of the centre. Lower levels also lie in the centre. An empty field means automatic. <strong>Steps</strong> is the distance between two circles of the chart.</li>
+<li><strong>Show</strong> &gt; <strong>Transparent</strong> shows only the edges of walls and barriers, so that they do not hide the plot.</li>
+</ul>
+<h2 id="compare-plots">Compare plots<a class="anchor" href="#compare-plots" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Calculate a plot in the first scenario.</li>
+<li>Select the second scenario. The set-up keeps the circles, unless this scenario has a plot or a set-up of its own. Then choose <strong>Add circle</strong> &gt; <strong>With the last axis</strong>, and set the same bands and angles.</li>
+<li>Click <strong>Calculate</strong>.</li>
+<li>In the new plot, click <strong>Levels</strong> &gt; <strong>Other plots</strong>, and tick the plot of the first scenario.</li>
+</ol>
+<p>Both curves then lie in the same chart. You can add other bands in the same way.</p>
+<div class="markdown-alert markdown-alert-note">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p>A plot always includes the <a href="scenarios.html#noise-control-objects">noise control objects</a> of the scenario. To see what they change, compare it with a scenario without them.</p>
+</div>
+<h2 id="keep-and-export-plots">Keep and export plots<a class="anchor" href="#keep-and-export-plots" aria-label="Link to this section">#</a></h2>
+<p>After a change that affects the plot, a bar above it says that it is out of date. <strong>Set up again</strong> opens the set-up with the same axis and angles. <strong>Calculate</strong> &gt; <strong>Areas</strong> &gt; <strong>Maps and plots</strong> lists all plots of the project. Each band of a circle has its own entry.</p>
+<p>The group <strong>Export</strong> copies the <strong>Values</strong> or saves them as a table (CSV). It does the same with pictures (PNG) of the <strong>Chart</strong> and of the <strong>Scene</strong>, and it can add them to the pictures of the <a href="reports.html">report</a>.</p>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="methods.html">Which calculation?</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="noise-maps.html" rel="prev"><span>Previous</span>Noise maps</a><a href="listening.html" rel="next"><span>Next</span>Impulse responses and listening</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#set-up-a-plot">Set up a plot</a></li><li><a href="#read-the-plot">Read the plot</a></li><li><a href="#change-the-display">Change the display</a></li><li><a href="#compare-plots">Compare plots</a></li><li><a href="#keep-and-export-plots">Keep and export plots</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms – Olive Tree Lab 5</title>
+<meta name="description" content="This page explains the words of the program and of acoustics as this guide uses them, in alphabetical order. Click a term to go to the section that tells you more about it.">
+<meta property="og:title" content="Terms – Olive Tree Lab 5">
+<meta property="og:description" content="This page explains the words of the program and of acoustics as this guide uses them, in alphabetical order. Click a term to go to the section that tells you more about it.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/terms.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html" aria-current="page">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="terms">Terms</h1>
+<p>This page explains the words of the program and of acoustics as this guide uses them, in alphabetical order. Click a term to go to the section that tells you more about it.</p>
+<h2 id="a-to-c">A to C<a class="anchor" href="#a-to-c" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="results.html#spectra">A-weighting</a></td>
+<td>Adapts a level to the ear, which hears low frequencies less well. Such levels have the unit dB(A)</td>
+</tr>
+<tr>
+<td><a href="materials.html#three-kinds-of-materials">Absorption coefficient</a></td>
+<td>The share of the sound energy that a surface absorbs, from 0 (nothing) to 1 (everything)</td>
+</tr>
+<tr>
+<td><a href="editing.html#change-the-properties">Active</a></td>
+<td>Calculations use only active objects. An object can be active and hidden at the same time</td>
+</tr>
+<tr>
+<td><a href="listening.html">Auralisation</a></td>
+<td>Lets you listen to a recording as it sounds at a receiver</td>
+</tr>
+<tr>
+<td><a href="barriers.html">Barrier</a></td>
+<td>An obstacle whose shape you change with numbers, for example with its height. It is always a noise control object</td>
+</tr>
+<tr>
+<td><a href="libraries.html#project-library-and-central-library">Central library</a></td>
+<td>The sources, materials and criteria for all your projects. A new project starts with a copy of them</td>
+</tr>
+<tr>
+<td><a href="rooms.html#read-the-values">Centre time</a></td>
+<td>The mean time at which the sound energy arrives after an impulse. It is short if most of the energy arrives early</td>
+</tr>
+<tr>
+<td><a href="rooms.html#read-the-values">Clarity</a></td>
+<td>Compares the sound of the first 50 ms (C50, for speech) or of the first 80 ms (C80, for music) with the later sound, in decibels</td>
+</tr>
+<tr>
+<td><a href="sources-receivers.html#the-criterion-of-a-receiver">Criterion</a></td>
+<td>The levels that a receiver should not exceed. In rooms and offices, it is also the background noise for the speech transmission index</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="d-to-f">D to F<a class="anchor" href="#d-to-f" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="rooms.html#read-the-values">Definition</a></td>
+<td>D50: the share of the sound energy that arrives in the first 50 ms</td>
+</tr>
+<tr>
+<td><a href="options.html#search-for-sound-paths">Diffraction</a></td>
+<td>Sound bends around an edge, for example over a barrier. The order of diffraction says around how many edges it may bend on its way</td>
+</tr>
+<tr>
+<td><a href="sources-receivers.html#loudspeakers">Directivity</a></td>
+<td>How much sound a source sends out in each direction. A loudspeaker file describes it</td>
+</tr>
+<tr>
+<td><a href="offices.html#read-the-results">Distraction distance</a></td>
+<td>rD: the distance from a speaker at which the speech transmission index falls below 0.5</td>
+</tr>
+<tr>
+<td><a href="main-window.html#documents">Document</a></td>
+<td>A tab in the middle of the main window, for example a 3D view, a noise map or a library</td>
+</tr>
+<tr>
+<td><a href="listening.html#read-the-page-impulse-response">EDT, T20, T30</a></td>
+<td>Reverberation times from different parts of the decay: the first 10 dB (EDT), from 5 dB to 25 dB (T20) and from 5 dB to 35 dB (T30) below the beginning</td>
+</tr>
+<tr>
+<td><a href="sound-paths.html#read-the-list">Excess attenuation</a></td>
+<td>The difference from sound that comes straight from the source without obstacles. It is negative if less sound arrives</td>
+</tr>
+<tr>
+<td><a href="materials.html#impedance-materials">Flow resistivity</a></td>
+<td>How strongly a porous material resists the flow of air. It is high for hard ground</td>
+</tr>
+<tr>
+<td><a href="results.html#spectra">Free field level</a></td>
+<td>The level at a receiver without the ground and without obstacles</td>
+</tr>
+<tr>
+<td><a href="editing.html#directions-of-surfaces">Front</a></td>
+<td>The side that a surface faces. In most calculations of rooms, only this side reflects sound</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="g-to-i">G to I<a class="anchor" href="#g-to-i" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="materials.html#grounds-and-the-ground-factor">Ground factor</a></td>
+<td>G: describes a ground for ISO 9613-2, from 0 (hard) to 1 (porous)</td>
+</tr>
+<tr>
+<td><a href="options.html#rooms-and-iso-9613-2">Image source</a></td>
+<td>The mirror image of a source behind a surface. Reflected sound seems to come from there</td>
+</tr>
+<tr>
+<td><a href="materials.html#three-kinds-of-materials">Impedance material</a></td>
+<td>A material that is described by physical parameters. It changes the level and the phase of the reflected sound</td>
+</tr>
+<tr>
+<td><a href="listening.html">Impulse response</a></td>
+<td>What arrives at a receiver after a short impulse at the source: first the direct sound, then the reflections</td>
+</tr>
+<tr>
+<td><a href="methods.html#indicative-or-precise">Indicative calculation</a></td>
+<td>A quick estimate while you plan. The one for levels outdoors leaves out all walls</td>
+</tr>
+<tr>
+<td><a href="scenarios.html#noise-control-objects">Insertion loss</a></td>
+<td>By how much noise control lowers the level at a receiver</td>
+</tr>
+<tr>
+<td><a href="methods.html#outdoors">ISO 9613-2</a></td>
+<td>A standard for the calculation of levels outdoors, in octave bands</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="l-to-n">L to N<a class="anchor" href="#l-to-n" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="materials.html#layered-structures">Layered structure</a></td>
+<td>A wall or a lining of several layers, each with a material and a thickness</td>
+</tr>
+<tr>
+<td><a href="sources-receivers.html#lines-of-sources-and-receivers">Line of sources</a></td>
+<td>Several sources on one line, for example for a road. They share the power of one library entry</td>
+</tr>
+<tr>
+<td><a href="running.html#live-update">Live update</a></td>
+<td>Repeats the indicative calculation after each change of the scene</td>
+</tr>
+<tr>
+<td><a href="rooms.html#check-the-room">Mean free path</a></td>
+<td>How far sound goes on average between two reflections in a room</td>
+</tr>
+<tr>
+<td><a href="weather.html#the-long-term-average-of-iso-9613-2">Meteorological correction</a></td>
+<td>C0: by how much the average level over a long time can be lower at most than the level with wind towards the receiver</td>
+</tr>
+<tr>
+<td><a href="rooms.html#start-a-calculation">Modal decay</a></td>
+<td>A calculation of the reverberation times from the decay along each sound path</td>
+</tr>
+<tr>
+<td><a href="scenarios.html#noise-control-objects">Noise control object</a></td>
+<td>A barrier, a patch or a marked wall whose effect you want to know. Most calculations give the levels with and without these objects</td>
+</tr>
+<tr>
+<td><a href="noise-maps.html">Noise map</a></td>
+<td>Levels on an area, shown in colours</td>
+</tr>
+<tr>
+<td><a href="sources-receivers.html#the-criterion-of-a-receiver">NR curve</a></td>
+<td>Noise rating curve: a limit with a level for each octave band, for example NR - 30</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="o-to-r">O to R<a class="anchor" href="#o-to-r" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="sources-receivers.html#enter-your-own-levels">Octave, third octave</a></td>
+<td>Bands of frequencies. The frequency doubles from one octave to the next, and an octave consists of three third octaves</td>
+</tr>
+<tr>
+<td><a href="options.html#search-for-sound-paths">Order of reflection</a></td>
+<td>How often sound is reflected at most on its way to a receiver</td>
+</tr>
+<tr>
+<td><a href="editing.html#holes-and-patches">Patch</a></td>
+<td>A part of a surface with another material, for example an absorber on a wall</td>
+</tr>
+<tr>
+<td><a href="materials.html#three-kinds-of-materials">Phase</a></td>
+<td>The position of a wave in its cycle. It decides whether sound that arrives on two paths adds up or cancels</td>
+</tr>
+<tr>
+<td><a href="polar-plots.html">Polar plot</a></td>
+<td>Levels on a circle, shown in a round chart</td>
+</tr>
+<tr>
+<td><a href="methods.html#indicative-or-precise">Precise calculation</a></td>
+<td>A calculation with all surfaces, edges and materials of the scene</td>
+</tr>
+<tr>
+<td><a href="offices.html#read-the-results">Privacy distance</a></td>
+<td>rP: the distance from a speaker at which the speech transmission index falls below 0.2</td>
+</tr>
+<tr>
+<td><a href="projects.html#what-belongs-to-a-project">Project</a></td>
+<td>A file with the ending <code>.otlt</code> and the folders beside it. It contains scenarios, a library and results</td>
+</tr>
+<tr>
+<td><a href="libraries.html#project-library-and-central-library">Project library</a></td>
+<td>The sources, materials and criteria of one project</td>
+</tr>
+<tr>
+<td><a href="sources-receivers.html">Receiver</a></td>
+<td>A place where you want to know the level</td>
+</tr>
+<tr>
+<td><a href="weather.html#wind-and-temperature-above-the-ground">Refraction</a></td>
+<td>Sound bends upwards or downwards because of the wind and the temperature above the ground</td>
+</tr>
+<tr>
+<td><a href="rooms.html#read-the-values">Reverberation time</a></td>
+<td>The time in which the level in a room falls by 60 dB after the source has stopped</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s-to-z">S to Z<a class="anchor" href="#s-to-z" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="rooms.html#check-the-room">Sabine and Eyring</a></td>
+<td>Two formulas that estimate the reverberation time from the volume, the area and the absorption of a room</td>
+</tr>
+<tr>
+<td><a href="scenarios.html">Scenario</a></td>
+<td>One variant of a scene, with its own objects, weather, calculation options and results</td>
+</tr>
+<tr>
+<td><a href="rooms.html#check-the-room">Schroeder frequency</a></td>
+<td>Below this frequency, single modes of a room determine the levels</td>
+</tr>
+<tr>
+<td><a href="weather.html#wind-and-temperature-above-the-ground">Shadow zone</a></td>
+<td>An area that the sound does not reach directly, because it bends upwards on its way</td>
+</tr>
+<tr>
+<td><a href="materials.html#single-values">Single values</a></td>
+<td>Numbers such as αw, NRC and Rw, which describe a material in one value</td>
+</tr>
+<tr>
+<td><a href="drawing.html#snapping-and-grid">Snapping</a></td>
+<td>The pointer goes to a corner, a midpoint or the grid near it, so that you hit this place exactly</td>
+</tr>
+<tr>
+<td><a href="sound-paths.html">Sound path</a></td>
+<td>A way of the sound from a source to a receiver: straight, reflected by surfaces, or around edges</td>
+</tr>
+<tr>
+<td><a href="rooms.html#read-the-values">Sound strength</a></td>
+<td>G: how much higher the level of a source is in the room than at a distance of 10 m from it without a room</td>
+</tr>
+<tr>
+<td><a href="sources-receivers.html#what-a-source-sends-out">Source</a></td>
+<td>An object that sends out sound, for example a machine or a loudspeaker</td>
+</tr>
+<tr>
+<td><a href="offices.html#read-the-results">Spatial decay</a></td>
+<td>D2,S: how many decibels the level of speech falls when the distance doubles</td>
+</tr>
+<tr>
+<td><a href="offices.html#read-the-results">Speech transmission index</a></td>
+<td>STI: a number from 0 to 1 that says how well people understand speech at a place</td>
+</tr>
+<tr>
+<td><a href="main-window.html#tool-windows">Tool window</a></td>
+<td>A window beside the documents, for example <strong>Objects</strong> or <strong>Properties</strong>. When it is closed, you see its tab at the edge</td>
+</tr>
+<tr>
+<td><a href="weather.html#turbulence">Turbulence</a></td>
+<td>Moving air that disturbs the phase of the sound. The dips in a spectrum become less deep</td>
+</tr>
+<tr>
+<td><a href="drawing.html#the-work-plane">Work plane</a></td>
+<td>The plane on which your clicks lie while you draw</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="keyboard.html" rel="prev"><span>Previous</span>Keyboard and mouse</a><a href="troubleshooting.html" rel="next"><span>Next</span>Questions and answers</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#a-to-c">A to C</a></li><li><a href="#d-to-f">D to F</a></li><li><a href="#g-to-i">G to I</a></li><li><a href="#l-to-n">L to N</a></li><li><a href="#o-to-r">O to R</a></li><li><a href="#s-to-z">S to Z</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

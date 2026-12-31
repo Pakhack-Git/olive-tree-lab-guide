@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The main window – Olive Tree Lab 5</title>
+<meta name="description" content="This page explains the parts of the main window, and how you arrange its windows for your work. You also learn what the messages and the grey commands tell you.">
+<meta property="og:title" content="The main window – Olive Tree Lab 5">
+<meta property="og:description" content="This page explains the parts of the main window, and how you arrange its windows for your work. You also learn what the messages and the grey commands tell you.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/main-window.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html" aria-current="page">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="the-main-window">The main window</h1>
+<p>This page explains the parts of the main window, and how you arrange its windows for your work. You also learn what the messages and the grey commands tell you.</p>
+<figure><a href="images/window.png"><img src="images/window.png" alt="The main window with a project. Numbers from 1 to 7 mark its parts" width="1425" height="890" loading="lazy"></a><figcaption>The parts of the main window</figcaption></figure>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Number</th>
+<th>Part</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Quick access and tabs</td>
+<td><strong>Undo</strong>, <strong>Redo</strong> and <strong>Save</strong> are always visible. Each tab of the ribbon contains the commands for one part of your work</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ribbon</td>
+<td>The commands of the chosen tab</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Objects</strong></td>
+<td>A list of all sources, receivers, walls and other objects of the scenario</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Scenarios</strong></td>
+<td>The <a href="scenarios.html">scenarios</a> of the project</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Documents</td>
+<td>The 3D view, the results, noise maps, polar plots and libraries. Each of them has a tab</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Properties</strong> and <strong>Levels at the receiver</strong></td>
+<td>The values of the selected objects, and the level at the selected receiver</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Status bar</td>
+<td>What the program is doing. The tabs of <strong>Sound paths</strong>, <strong>Messages</strong> and <strong>Calculation</strong> are above it</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-ribbon">The ribbon<a class="anchor" href="#the-ribbon" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What you find there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Home</strong></td>
+<td>The commands that you need most: insert objects, change them, calculate</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>More commands for <a href="drawing.html">drawing</a> and for <a href="editing.html">changing objects</a></td>
+</tr>
+<tr>
+<td><strong>Calculate</strong></td>
+<td>All <a href="methods.html">calculations</a>, sound paths, noise maps, calculation options and weather</td>
+</tr>
+<tr>
+<td><strong>Results</strong></td>
+<td><a href="results.html">Results</a>, measured curves, listening and <a href="reports.html">reports</a></td>
+</tr>
+<tr>
+<td><strong>Libraries</strong></td>
+<td><a href="libraries.html">Materials, sources and criteria</a></td>
+</tr>
+<tr>
+<td><strong>View</strong></td>
+<td><a href="view.html">Direction of view, display</a>, windows and appearance</td>
+</tr>
+</tbody>
+</table></div>
+<p>One more tab, <strong>Noise map</strong> or <strong>Polar plot</strong>, appears while such a document is in front.</p>
+<p>The menu <strong>File</strong> contains the commands for whole <a href="projects.html">projects</a>, the import and export of files, and the <a href="settings.html">options</a>.</p>
+<p>Rest the pointer on a command to read what it does and which key it has. If you prefer the keyboard, press <kbd>Alt</kbd>: letters appear on the tabs and commands. The page <a href="keyboard.html#key-tips-with-alt">Keyboard and mouse</a> explains them.</p>
+<h3 id="commands-that-are-not-available">Commands that are not available<a class="anchor" href="#commands-that-are-not-available" aria-label="Link to this section">#</a></h3>
+<p>A grey command cannot be used at the moment. Rest the pointer on it: the text tells you what is missing, for example &quot;Select an object first.&quot;</p>
+<h2 id="documents">Documents<a class="anchor" href="#documents" aria-label="Link to this section">#</a></h2>
+<p>The tabs in the middle are documents. Several of them can be open. Click a tab to bring the document to the front, or click the button at the end of the tabs to see a list of all documents. With <kbd>Ctrl</kbd>+<kbd>Tab</kbd> you go from one to the next.</p>
+<p>You can drag a tab to a side of the middle area to see two documents beside each other. When you drag it out of the main window, it becomes a window of its own, for example on a second screen.</p>
+<h2 id="tool-windows">Tool windows<a class="anchor" href="#tool-windows" aria-label="Link to this section">#</a></h2>
+<p>Tool windows stand around the documents. Some are closed at first. Then you see only their tabs at the edge of the main window.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Place</th>
+<th>Open at first</th>
+<th>Closed at first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left</td>
+<td><strong>Objects</strong>, <strong>Scenarios</strong></td>
+<td><strong>Maps and plots</strong></td>
+</tr>
+<tr>
+<td>Right</td>
+<td><strong>Properties</strong>, <strong>Levels at the receiver</strong></td>
+<td><strong>Move and rotate</strong>, <strong>Calculation options</strong>, <strong>Weather</strong>, <strong>Room</strong>, <strong>Noise map set-up</strong>, <strong>Polar plot set-up</strong></td>
+</tr>
+<tr>
+<td>Below the documents</td>
+<td>–</td>
+<td><strong>Sound paths</strong>, <strong>Messages</strong>, <strong>Calculation</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table"><table>
+<thead>
+<tr>
+<th>What you want</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Look into a closed window</td>
+<td>Click its tab. The window slides out until you click somewhere else</td>
+</tr>
+<tr>
+<td>Keep it open</td>
+<td>Click the pin in its header</td>
+</tr>
+<tr>
+<td>Move it to another place</td>
+<td>Drag its header. Marks show where you can drop it</td>
+</tr>
+<tr>
+<td>Put it on a second screen</td>
+<td>Drag its header out of the main window</td>
+</tr>
+<tr>
+<td>Hide it</td>
+<td>Click the cross in its header</td>
+</tr>
+<tr>
+<td>Show it again</td>
+<td>Choose <strong>View</strong> &gt; <strong>Windows</strong> and click its name</td>
+</tr>
+<tr>
+<td>Put all windows back</td>
+<td>Choose <strong>View</strong> &gt; <strong>Windows</strong> &gt; <strong>Reset layout</strong>. Your documents stay open</td>
+</tr>
+</tbody>
+</table></div>
+<p>The program remembers your arrangement for the next start. If you cannot find a window, see <a href="troubleshooting.html#where-is-my-window">Where is my window?</a></p>
+<h2 id="the-status-bar">The status bar<a class="anchor" href="#the-status-bar" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Position, work plane, grid, <strong>Snap to</strong></td>
+<td>Where the next click goes, see <a href="drawing.html#the-work-plane">Drawing</a></td>
+</tr>
+<tr>
+<td><strong>Objects</strong> or <strong>Surfaces</strong></td>
+<td>What a click in the 3D view selects</td>
+</tr>
+<tr>
+<td><strong>Results out of date</strong></td>
+<td>You have <a href="scenarios.html#when-you-change-the-scene">changed the scene</a> since the last calculation</td>
+</tr>
+<tr>
+<td>Last message</td>
+<td>What the program has finished. The message stays for some seconds. After saving, it has the link <strong>Open folder</strong></td>
+</tr>
+<tr>
+<td>Progress</td>
+<td>How far a calculation is. Click it to open the window <strong>Calculation</strong></td>
+</tr>
+<tr>
+<td>Errors and warnings</td>
+<td>Their numbers, if there are any. Click them to open the window <strong>Messages</strong></td>
+</tr>
+<tr>
+<td>Unit</td>
+<td>The unit of lengths. Click it to choose another one</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="messages">Messages<a class="anchor" href="#messages" aria-label="Link to this section">#</a></h2>
+<p>The window <strong>Messages</strong> keeps everything that the program has told you since you opened the project. It opens by itself when there is an error. For a warning, you see only the number in the status bar.</p>
+<ul>
+<li>Double-click a message to go to the object or the file that it is about.</li>
+<li>The switches at the top show or hide errors, warnings and other messages.</li>
+<li>The copy button copies the messages, for example for an e-mail to the support.</li>
+</ul>
+<p>Read the warnings before you use the results of a calculation.</p>
+<h2 id="search-boxes">Search boxes<a class="anchor" href="#search-boxes" aria-label="Link to this section">#</a></h2>
+<p>Long lists have a search box, for example <strong>Objects</strong>, the results, the libraries and the calculation options. Type a part of a name, and the list shows only what fits. <kbd>Esc</kbd> clears the box and shows everything again.</p>
+<h2 id="light-and-dark">Light and dark<a class="anchor" href="#light-and-dark" aria-label="Link to this section">#</a></h2>
+<p>Choose <strong>View</strong> &gt; <strong>Appearance</strong> &gt; <strong>Light</strong> or <strong>Dark</strong>. <strong>As Windows</strong> follows the setting for apps in Windows. Pictures of charts for documents always have a white background.</p>
+<figure><a href="images/dark.png"><img src="images/dark.png" alt="The same window with a dark background" width="1425" height="890" loading="lazy"></a><figcaption>The dark appearance</figcaption></figure>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="first-project.html" rel="prev"><span>Previous</span>Your first project</a><a href="projects.html" rel="next"><span>Next</span>Projects</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#the-ribbon">The ribbon</a></li><li><a href="#documents">Documents</a></li><li><a href="#tool-windows">Tool windows</a></li><li><a href="#the-status-bar">The status bar</a></li><li><a href="#messages">Messages</a></li><li><a href="#search-boxes">Search boxes</a></li><li><a href="#light-and-dark">Light and dark</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

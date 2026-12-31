@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is new in version 5 – Olive Tree Lab 5</title>
+<meta name="description" content="This page is for users of version 4.5. It shows what stays, which functions and names are new, what works differently, and what you use in place of functions that are gone.">
+<meta property="og:title" content="What is new in version 5 – Olive Tree Lab 5">
+<meta property="og:description" content="This page is for users of version 4.5. It shows what stays, which functions and names are new, what works differently, and what you use in place of functions that are gone.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/whats-new.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html" aria-current="page">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="what-is-new-in-version-5">What is new in version 5</h1>
+<p>This page is for users of version 4.5. It shows what stays, which functions and names are new, what works differently, and what you use in place of functions that are gone.</p>
+<h2 id="what-stays">What stays<a class="anchor" href="#what-stays" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Projects:</strong> Version 5 opens the projects of versions 2 to 4.5 and saves them in the format of version 4.5. Your colleagues can go on with version 4.5, see <a href="projects.html#projects-of-earlier-versions">Projects of earlier versions</a>.</li>
+<li><strong>Both versions on one computer:</strong> Version 5 has its own settings and never changes the files of version 4 by itself.</li>
+<li><strong>Central library:</strong> The first start of version 5 copies your library from version 4. From then on, each version has a library of its own. You can <a href="#take-over-library-entries">take over later entries</a>.</li>
+<li><strong>Calculations:</strong> The calculations outdoors, for rooms, offices and impulse responses are on the tab <strong>Calculate</strong>. <a href="methods.html">Which calculation?</a> compares them.</li>
+<li><strong>Keys:</strong> Nearly all <a href="keyboard.html">keys</a> of version 4 still work, for example <kbd>F9</kbd> for the precise calculation.</li>
+<li><strong>Reports:</strong> You still get a <a href="reports.html">Word document</a>.</li>
+</ul>
+<h2 id="new-functions">New functions<a class="anchor" href="#new-functions" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does for you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="editing.html#undo">Undo</a> for the whole scene</td>
+<td>Takes back changes of objects, weather and calculation options, and a whole import in one step</td>
+</tr>
+<tr>
+<td><a href="main-window.html#documents">Documents as tabs</a></td>
+<td>Results, noise maps, polar plots and libraries are in the main window. You can drag each tab to a second screen</td>
+</tr>
+<tr>
+<td><a href="running.html#follow-the-calculation">Work during a calculation</a></td>
+<td>You can change the scene while the program calculates</td>
+</tr>
+<tr>
+<td><a href="running.html#results-that-are-out-of-date">Results out of date</a></td>
+<td>After a change of the scene, the last results stay, and the status bar tells you that they are out of date</td>
+</tr>
+<tr>
+<td><a href="projects.html#changes-that-were-not-saved">Copies in the background</a></td>
+<td>If the computer stops unexpectedly, the next start offers you the last copy of your changes</td>
+</tr>
+<tr>
+<td><a href="projects.html#damaged-files">Damaged files</a></td>
+<td>A project opens without a damaged part, as long as one scenario can be read</td>
+</tr>
+<tr>
+<td><a href="editing.html#change-the-properties">Several objects at once</a></td>
+<td>The window <strong>Properties</strong> also changes several barriers together, and objects of different kinds</td>
+</tr>
+<tr>
+<td><a href="main-window.html#search-boxes">Search boxes</a></td>
+<td>Find objects, library entries and calculation options by a part of the name</td>
+</tr>
+<tr>
+<td><a href="drawing.html#type-lengths-and-coordinates">Typed coordinates</a>, <a href="keyboard.html#key-tips-with-alt">key tips</a></td>
+<td>Type the coordinates of a point while you draw, and reach each command with the keyboard</td>
+</tr>
+<tr>
+<td><a href="view.html#open-several-views">Several 3D views</a></td>
+<td>See the scene from above and from the side at the same time</td>
+</tr>
+<tr>
+<td><a href="import-export.html#export-a-drawing">Export of drawings</a></td>
+<td>Choose the objects, the layers and the unit of a DXF or DWG file, or save an OBJ file</td>
+</tr>
+<tr>
+<td><a href="noise-maps.html#compare-two-scenarios">Difference of two noise maps</a></td>
+<td>See where one scenario is quieter than the other</td>
+</tr>
+<tr>
+<td><a href="view.html#save-a-picture">Pictures for documents</a></td>
+<td>Choose the size and the background of a view, and save <a href="reports.html#charts-in-other-programs">charts</a> also as SVG</td>
+</tr>
+<tr>
+<td><a href="main-window.html#light-and-dark">Dark appearance</a></td>
+<td>Choose light, dark or the setting of Windows</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="new-names">New names<a class="anchor" href="#new-names" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Version 4.5</th>
+<th>Version 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Configuration, Configuration Explorer</td>
+<td><a href="scenarios.html">Scenario</a>, window <strong>Scenarios</strong></td>
+</tr>
+<tr>
+<td>Clone</td>
+<td><strong>Duplicate</strong></td>
+</tr>
+<tr>
+<td>Remedial</td>
+<td><a href="scenarios.html#noise-control-objects">Noise control object</a></td>
+</tr>
+<tr>
+<td>Object Tree</td>
+<td>Window <strong>Objects</strong></td>
+</tr>
+<tr>
+<td>Panels for sources, receivers, barriers, grounds, walls, surfaces and points</td>
+<td>One window <strong>Properties</strong>, which follows the selection</td>
+</tr>
+<tr>
+<td>CAD Tools</td>
+<td>Tabs <strong>Home</strong> and <strong>Model</strong></td>
+</tr>
+<tr>
+<td>Editing Plane</td>
+<td><a href="drawing.html#the-work-plane">Work plane</a></td>
+</tr>
+<tr>
+<td>Calculation Tools</td>
+<td>Tab <strong>Calculate</strong></td>
+</tr>
+<tr>
+<td>Real-Time update of indicative graph</td>
+<td><a href="running.html#live-update"><strong>Live update</strong></a></td>
+</tr>
+<tr>
+<td>Meteo</td>
+<td><a href="weather.html"><strong>Weather</strong></a></td>
+</tr>
+<tr>
+<td>3D Mapping</td>
+<td><a href="noise-maps.html"><strong>Noise map</strong></a></td>
+</tr>
+<tr>
+<td>Results Graph</td>
+<td>Window <a href="results.html#level-and-limit-at-a-receiver"><strong>Levels at the receiver</strong></a></td>
+</tr>
+<tr>
+<td>Output Window</td>
+<td>Document <a href="results.html#the-document-results"><strong>Results</strong></a></td>
+</tr>
+<tr>
+<td>Paths Explorer</td>
+<td>Window <a href="sound-paths.html"><strong>Sound paths</strong></a></td>
+</tr>
+<tr>
+<td>Local Data, Project Data</td>
+<td><a href="libraries.html"><strong>Central library</strong>, <strong>Project library</strong></a></td>
+</tr>
+<tr>
+<td>Material Properties, Material Absorption Coefficients, Multilayered Structures</td>
+<td>The sections <strong>Impedance</strong>, <strong>Absorption</strong> and <strong>Layered structures</strong> of a library</td>
+</tr>
+<tr>
+<td>Print Report</td>
+<td><a href="reports.html#create-the-report"><strong>Create report</strong></a></td>
+</tr>
+<tr>
+<td>Reset Dock Panel Positions</td>
+<td><strong>Reset layout</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-works-differently">What works differently<a class="anchor" href="#what-works-differently" aria-label="Link to this section">#</a></h2>
+<h3 id="windows-and-keys">Windows and keys<a class="anchor" href="#windows-and-keys" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Objects</strong>, <strong>Scenarios</strong>, <strong>Properties</strong> and <strong>Levels at the receiver</strong> are open at first. The other windows are tabs at the edges. Click a tab to look into its window, and click the pin to keep it open.</li>
+<li>Rest the pointer on a grey command to read why you cannot use it.</li>
+<li><kbd>F10</kbd> always starts the indicative calculation. The step of a number field is in the menu that opens when you right-click the field.</li>
+<li><kbd>Ctrl</kbd>+<kbd>I</kbd> always imports curves. <strong>Invert selection</strong> is in the group <strong>Home</strong> &gt; <strong>Select</strong>.</li>
+</ul>
+<h3 id="drawing">Drawing<a class="anchor" href="#drawing" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>The mouse buttons work as before. In place of the old commands Pan and Rotate for the left button, you can <a href="view.html#work-without-a-middle-button">choose other buttons</a> to move and turn the view.</li>
+<li><strong>Wall</strong> draws a single wall, and <strong>Walls</strong> draws connected walls.</li>
+<li>Tools for sources and receivers stay active until you press <kbd>Esc</kbd>. The strip below the scene shows prompts and typed numbers.</li>
+<li>You can delete, copy and move a single surface of a wall. A barrier is always treated as a whole.</li>
+<li>All eight types of <a href="barriers.html">barriers</a> are in one list, and a drawing marks the measure that you change.</li>
+<li>A new thick barrier allows two diffractions in its scenario, and a message tells you so.</li>
+<li>A line of sources shows the level of the whole line and that of each source.</li>
+<li>After a <a href="view.html#walk-through-the-scene">walk</a>, a source or receiver goes to the new place only if you press <kbd>Enter</kbd>.</li>
+</ul>
+<h3 id="libraries">Libraries<a class="anchor" href="#libraries" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Each library is one document. <kbd>F12</kbd> opens the library of the project.</li>
+<li>When you change an entry of the project library, all scenarios use the new values.</li>
+<li>The levels of a new source are empty until you enter them.</li>
+</ul>
+<h3 id="calculations-and-results">Calculations and results<a class="anchor" href="#calculations-and-results" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>In the <a href="settings.html#calculation">options</a> you can keep some processor cores free for other programs.</li>
+<li><strong>Modal decay</strong> is a command of its own beside <strong>Room acoustics</strong> and <strong>Indicative room acoustics</strong>.</li>
+<li>The list of sound paths can be longer than what the scene shows. The scene draws at most the first 20,000 paths.</li>
+<li>The insertion loss is positive where noise control lowers the level.</li>
+<li>You set up noise maps and polar plots in a window beside the 3D view. An area can lie in front of a wall, above a roof, or upright above a line.</li>
+</ul>
+<h3 id="drawings-and-pictures">Drawings and pictures<a class="anchor" href="#drawings-and-pictures" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>The import joins faces that lie in one plane, and makes one object of each connected part. You can choose another division.</li>
+<li>Layers that are hidden in the drawing are left out at first.</li>
+<li>A picture can get its size from a distance that you know.</li>
+<li>In the window <strong>Collected pictures</strong> you change the captions and the order of the pictures for the report.</li>
+</ul>
+<h2 id="what-is-gone">What is gone<a class="anchor" href="#what-is-gone" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What you use instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Migrating Tool for libraries of version 2</td>
+<td>Import the library with version 4.5. Answer <strong>No</strong> to the question &quot;Clear Existing Database?&quot;, so that your entries stay. Then <a href="#take-over-library-entries">take over the new entries</a></td>
+</tr>
+<tr>
+<td>Merging Tool</td>
+<td><a href="libraries.html#compare-libraries"><strong>Compare libraries</strong></a></td>
+</tr>
+<tr>
+<td>Dragging a material, a source or a colour in the Object Tree</td>
+<td>The window <strong>Properties</strong></td>
+</tr>
+<tr>
+<td>Printing a chart</td>
+<td>Copy it, save it, or add it to the report</td>
+</tr>
+<tr>
+<td>Saving pictures as GIF or TIFF</td>
+<td>PNG, for charts and views also JPEG</td>
+</tr>
+<tr>
+<td>The display Rendered</td>
+<td><strong>Shaded</strong> or <strong>Shaded with edges</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="take-over-library-entries">Take over library entries<a class="anchor" href="#take-over-library-entries" aria-label="Link to this section">#</a></h2>
+<p>Use this for entries that you added to the library of version 4.5 after the first start of version 5.</p>
+<ol>
+<li>Choose <strong>Libraries</strong> &gt; <strong>Tools</strong> &gt; <strong>Open a library file</strong>. Type <code>%AppData%\OliveTreeLab4</code> as the file name and press <kbd>Enter</kbd> to go to this folder. Then open <code>OliveTreeLab.xml</code>.</li>
+<li>Look above the tree. If one of the two libraries is the <strong>Project library</strong>, choose the <strong>Central library</strong> in its place.</li>
+<li>Tick the entries that you want, and click <strong>Copy to the central library</strong>.</li>
+<li>Check the list of what will happen, and click <strong>Copy</strong>.</li>
+</ol>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="terms.html">Terms</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="troubleshooting.html" rel="prev"><span>Previous</span>Questions and answers</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#what-stays">What stays</a></li><li><a href="#new-functions">New functions</a></li><li><a href="#new-names">New names</a></li><li><a href="#what-works-differently">What works differently</a></li><li><a href="#what-is-gone">What is gone</a></li><li><a href="#take-over-library-entries">Take over library entries</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

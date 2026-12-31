@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing – Olive Tree Lab 5</title>
+<meta name="description" content="Draw walls, grounds, buildings and rooms in the 3D view, with the mouse or with typed lengths and coordinates. This page also explains the work plane, snapping, the grid and how to measure.">
+<meta property="og:title" content="Drawing – Olive Tree Lab 5">
+<meta property="og:description" content="Draw walls, grounds, buildings and rooms in the 3D view, with the mouse or with typed lengths and coordinates. This page also explains the work plane, snapping, the grid and how to measure.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/drawing.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html" aria-current="page">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="drawing">Drawing</h1>
+<p>Draw walls, grounds, buildings and rooms in the 3D view, with the mouse or with typed lengths and coordinates. This page also explains the work plane, snapping, the grid and how to measure.</p>
+<h2 id="how-a-tool-works">How a tool works<a class="anchor" href="#how-a-tool-works" aria-label="Link to this section">#</a></h2>
+<p>A command that draws something starts a tool. The strip below the 3D view then says what to do next and which keys you can use.</p>
+<ol>
+<li>Choose a command, for example <strong>Home</strong> &gt; <strong>Insert</strong> &gt; <strong>Wall</strong>. The button looks pressed while the tool is active.</li>
+<li>Do what the strip asks for: click a point or type a number. A preview shows the object before it is finished.</li>
+<li>Go on until the object is complete. It is selected then, so that you can change it in the window <strong>Properties</strong>.</li>
+</ol>
+<p>Most tools end after one object. <strong>Source</strong>, <strong>Receiver</strong>, <strong>Point</strong>, <strong>Line</strong> and <strong>Walls</strong> stay active, so that you can draw the next one. Instead of two clicks, you can also drag from the first point to the second.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does while a tool is active</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Enter</kbd> or the right mouse button</td>
+<td>Takes what you have typed, or finishes the object. If there is nothing to finish, it ends the tool</td>
+</tr>
+<tr>
+<td><kbd>Backspace</kbd></td>
+<td>Deletes a typed digit, or takes the last point back</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd></td>
+<td>Keeps the line to the new point parallel to an axis of the work plane as long as you hold it</td>
+</tr>
+<tr>
+<td><kbd>Esc</kbd></td>
+<td>Deletes what you have typed. If there is nothing, it ends the tool</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="type-lengths-and-coordinates">Type lengths and coordinates<a class="anchor" href="#type-lengths-and-coordinates" aria-label="Link to this section">#</a></h2>
+<p>Use the mouse to show the direction, and the keyboard for exact numbers. You can type at any time while a tool waits for a point. You do not have to click into a field first.</p>
+<ul>
+<li><strong>Length:</strong> after the first point, move the pointer in the direction of the next one. Type <code>4</code> and press <kbd>Enter</kbd>.</li>
+<li><strong>Coordinates:</strong> type X, Y and Z with semicolons between them, for example <code>12;5;2</code>, and press <kbd>Enter</kbd>.</li>
+<li><strong>Two coordinates:</strong> on a level work plane <code>12;5</code> is enough. The point then has the height of the plane. Sources and receivers get their usual height above it.</li>
+</ul>
+<p>You can write decimals with a comma or a point. The numbers have the unit of length that is set in the <a href="settings.html">options</a>.</p>
+<figure><a href="images/drawing.png"><img src="images/drawing.png" alt="Two connected walls are being drawn from the corner of a building: their blue preview, an orange cross where the pointer snaps to the grid, and below the scene the strip with the prompt and the typed length 7.5" width="790" height="676" loading="lazy"></a><figcaption>The length of the second wall is typed</figcaption></figure>
+<h2 id="the-work-plane">The work plane<a class="anchor" href="#the-work-plane" aria-label="Link to this section">#</a></h2>
+<p>A click lies on the work plane, unless the pointer snaps to something else. At the beginning this is the level plane through the origin. Change it when you want to draw at another height, on a roof or on a wall.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Command in <strong>Model</strong> &gt; <strong>Work plane</strong></th>
+<th>Key</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>From surface</strong></td>
+<td><kbd>G</kbd></td>
+<td>The plane of the wall, roof or ground that you click</td>
+</tr>
+<tr>
+<td><strong>XY</strong></td>
+<td><kbd>Z</kbd></td>
+<td>The level plane through the origin</td>
+</tr>
+<tr>
+<td><strong>YZ</strong>, <strong>ZX</strong></td>
+<td><kbd>X</kbd>, <kbd>Y</kbd></td>
+<td>An upright plane through two axes</td>
+</tr>
+<tr>
+<td><strong>Through point</strong></td>
+<td></td>
+<td>The same direction as before, but through the point that you click</td>
+</tr>
+<tr>
+<td><strong>Offset…</strong></td>
+<td><kbd>+</kbd>, <kbd>−</kbd></td>
+<td>The plane at another distance. The keys move it by one step, which is 1 m at first</td>
+</tr>
+</tbody>
+</table></div>
+<p>The status bar shows the present plane, for example <strong>XY, Z = 0.000 m</strong>. Click it to get the same commands.</p>
+<p>After the first point, a tool goes on at the height of this point. Walls that you begin at the corner of a roof therefore stay on this roof.</p>
+<h2 id="snapping-and-grid">Snapping and grid<a class="anchor" href="#snapping-and-grid" aria-label="Link to this section">#</a></h2>
+<p>The pointer snaps to places near it, and a mark shows which place it has found. Choose these places in the status bar, or with <strong>Model</strong> &gt; <strong>Work plane</strong> &gt; <strong>Snap to</strong>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>At first</th>
+<th>Where the point goes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Corners</strong></td>
+<td>on</td>
+<td>To the corners of objects</td>
+</tr>
+<tr>
+<td><strong>Midpoints</strong></td>
+<td>on</td>
+<td>To the middle of edges</td>
+</tr>
+<tr>
+<td><strong>Sources, receivers and points</strong></td>
+<td>on</td>
+<td>To the positions of these objects</td>
+</tr>
+<tr>
+<td><strong>Grid</strong></td>
+<td>off</td>
+<td>To the grid of the work plane</td>
+</tr>
+<tr>
+<td><strong>Surfaces</strong></td>
+<td>off</td>
+<td>To the surface under the pointer instead of the work plane</td>
+</tr>
+</tbody>
+</table></div>
+<p>Switch on <strong>Grid</strong> when all lengths are multiples of one distance. Switch on <strong>Surfaces</strong> to put something on a wall or on sloping ground. The lines of the grid are 1 m apart at first. You can change this in the status bar, or in the field <strong>Grid</strong> of the group <strong>Work plane</strong>.</p>
+<h2 id="walls-grounds-and-surfaces">Walls, grounds and surfaces<a class="anchor" href="#walls-grounds-and-surfaces" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it is for</th>
+<th>What you enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Home</strong> &gt; <strong>Insert</strong> &gt; <strong>Wall</strong></td>
+<td>A single wall with two sides</td>
+<td>Two points, height</td>
+</tr>
+<tr>
+<td><strong>Home</strong> &gt; <strong>Insert</strong> &gt; <strong>Ground</strong></td>
+<td>A rectangular ground</td>
+<td>Two corners, width</td>
+</tr>
+<tr>
+<td><strong>Model</strong> &gt; <strong>Draw</strong> &gt; <strong>Walls</strong></td>
+<td>Connected walls with one height</td>
+<td>The points, then <kbd>Enter</kbd> or a click on the first point, height</td>
+</tr>
+<tr>
+<td><strong>Model</strong> &gt; <strong>Draw</strong> &gt; <strong>Rectangle</strong></td>
+<td>A floor plan, a ceiling or a flat roof</td>
+<td>Two corners, width</td>
+</tr>
+<tr>
+<td><strong>Model</strong> &gt; <strong>Draw</strong> &gt; <strong>Cylinder</strong></td>
+<td>A column or a tank</td>
+<td>Centre, radius, height</td>
+</tr>
+<tr>
+<td><strong>Model</strong> &gt; <strong>Draw</strong> &gt; <strong>Surface from points</strong></td>
+<td>A flat surface of any shape</td>
+<td>At least three corners, then the first one again</td>
+</tr>
+<tr>
+<td><strong>Model</strong> &gt; <strong>Draw</strong> &gt; <strong>Line</strong>, <strong>Point</strong></td>
+<td>Help for constructions, without influence on the sound</td>
+<td>One or more points</td>
+</tr>
+</tbody>
+</table></div>
+<p>When a tool asks for the height, click it, type it, or press <kbd>Enter</kbd> for the usual height. This is 3 m at first. New surfaces get the default material of the <a href="libraries.html">project library</a>.</p>
+<p>The walls of the command <strong>Walls</strong> have their front on the right of the direction in which you draw. So draw a building anticlockwise, as seen from above, and a room clockwise. Rectangles and surfaces from points have their front on the side that you see while you draw. You can also <a href="editing.html#directions-of-surfaces">correct the directions</a> later.</p>
+<h2 id="buildings-and-rooms">Buildings and rooms<a class="anchor" href="#buildings-and-rooms" aria-label="Link to this section">#</a></h2>
+<p><strong>Model</strong> &gt; <strong>Draw</strong> &gt; <strong>Extrude</strong> makes a closed body from a floor plan.</p>
+<ol>
+<li>Draw the floor plan with <strong>Rectangle</strong> or <strong>Surface from points</strong>.</li>
+<li>Press <kbd>F5</kbd> to look at the floor plan at an angle. It is still selected.</li>
+<li>Choose <strong>Extrude</strong>, and move the pointer upwards until the walls in the preview stand on the floor plan.</li>
+<li>Read the strip below the scene. It ends with &quot;Fronts inwards: a room&quot; or &quot;Fronts outwards: a building&quot;. Press <kbd>F</kbd> to change it.</li>
+<li>Type the height and press <kbd>Enter</kbd>.</li>
+</ol>
+<figure><a href="images/building.png"><img src="images/building.png" alt="The tool Extrude makes a building from a rectangular floor plan: the blue preview with the height of 4 m, and the strip with the typed height and the words Fronts outwards: a building. Beside it stands a finished building" width="790" height="676" loading="lazy"></a><figcaption>A building with a typed height of 4 m</figcaption></figure>
+<div class="markdown-alert markdown-alert-important">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
+<p>Do not draw this floor plan with the command <strong>Ground</strong>. The body would remain a ground, and sound does not bend around the edges of grounds in a calculation.</p>
+</div>
+<p><strong>Extrude</strong> also makes walls of selected lines. This helps when you have imported the lines of a floor plan, see <a href="import-export.html">Drawings and pictures</a>.</p>
+<h2 id="office-layouts">Office layouts<a class="anchor" href="#office-layouts" aria-label="Link to this section">#</a></h2>
+<p><strong>Model</strong> &gt; <strong>Office layouts</strong> places a group of desks with panels and screens: <strong>Dog bone</strong>, <strong>Long</strong> or <strong>Cross</strong>. Click where the middle of the group is to be. The page <a href="offices.html">Open-plan offices</a> shows how you calculate such a room.</p>
+<h2 id="measure">Measure<a class="anchor" href="#measure" aria-label="Link to this section">#</a></h2>
+<p><strong>Model</strong> &gt; <strong>Measure</strong> &gt; <strong>Distance</strong> measures between two points. <strong>Distance to object</strong> measures from a point to a surface at a right angle. The result stays in the scene as a dimension and is saved with the scenario.</p>
+<p><strong>Show dimensions</strong> shows or hides all dimensions. To delete one, click it and press <kbd>Del</kbd>.</p>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="view.html" rel="prev"><span>Previous</span>Moving around in the scene</a><a href="sources-receivers.html" rel="next"><span>Next</span>Sources and receivers</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#how-a-tool-works">How a tool works</a></li><li><a href="#type-lengths-and-coordinates">Type lengths and coordinates</a></li><li><a href="#the-work-plane">The work plane</a></li><li><a href="#snapping-and-grid">Snapping and grid</a></li><li><a href="#walls-grounds-and-surfaces">Walls, grounds and surfaces</a></li><li><a href="#buildings-and-rooms">Buildings and rooms</a></li><li><a href="#office-layouts">Office layouts</a></li><li><a href="#measure">Measure</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

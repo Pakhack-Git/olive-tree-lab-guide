@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olive Tree Lab 5: user guide</title>
+<meta name="description" content="Olive Tree Lab is a Windows program that calculates sound outdoors and in rooms. You build a 3D scene with sources, receivers, walls, barriers and grounds. The program shows how loud it is at each …">
+<meta property="og:title" content="Olive Tree Lab 5: user guide">
+<meta property="og:description" content="Olive Tree Lab is a Windows program that calculates sound outdoors and in rooms. You build a 3D scene with sources, receivers, walls, barriers and grounds. The program shows how loud it is at each …">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html" aria-current="page">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="olive-tree-lab-5">Olive Tree Lab 5</h1>
+<p>Olive Tree Lab is a Windows program that calculates sound outdoors and in rooms. You build a 3D scene with sources, receivers, walls, barriers and grounds. The program shows how loud it is at each receiver, which paths the sound takes, and what a change of the scene achieves.</p>
+<div class="markdown-alert markdown-alert-note">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p>Version 5 is in preparation. Names, pictures and other details in this guide can still change.</p>
+</div>
+<h2 id="where-to-begin">Where to begin<a class="anchor" href="#where-to-begin" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>You …</th>
+<th>Begin here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>are new to the program</td>
+<td><a href="first-project.html">Your first project</a> leads you in 15 steps from an empty project to the comparison of two barriers. Then read about <a href="main-window.html">the main window</a></td>
+</tr>
+<tr>
+<td>know version 4.5</td>
+<td><a href="whats-new.html">What is new in version 5</a> lists the new names and functions. You can go on with your <a href="projects.html#projects-of-earlier-versions">projects of earlier versions</a></td>
+</tr>
+<tr>
+<td>want to look at a finished project</td>
+<td>Open one of the <a href="projects.html#try-the-examples">examples</a>: a road with a noise barrier, a theatre or an open-plan office</td>
+</tr>
+<tr>
+<td>have a question</td>
+<td>Look at <a href="troubleshooting.html">Questions and answers</a>, or type a word into the search box at the top of the page</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-you-can-find-out">What you can find out<a class="anchor" href="#what-you-can-find-out" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How loud is it at a place, and is this below the limit?</td>
+<td><a href="results.html">Reading results</a></td>
+</tr>
+<tr>
+<td>What does a barrier achieve, and which variant is the best?</td>
+<td><a href="barriers.html">Barriers</a>, <a href="scenarios.html">Scenarios and noise control</a></td>
+</tr>
+<tr>
+<td>How far does the shadow of a barrier reach, and which part of a facade is too loud?</td>
+<td><a href="noise-maps.html">Noise maps</a></td>
+</tr>
+<tr>
+<td>Which surfaces reflect sound to a receiver, and around which edges does it bend?</td>
+<td><a href="sound-paths.html">Sound paths</a></td>
+</tr>
+<tr>
+<td>What do wind, temperature and humidity change?</td>
+<td><a href="weather.html">Weather</a></td>
+</tr>
+<tr>
+<td>How long does a room reverberate, and how clear is speech there?</td>
+<td><a href="rooms.html">Room acoustics</a></td>
+</tr>
+<tr>
+<td>How far does speech carry in an open-plan office?</td>
+<td><a href="offices.html">Open-plan offices</a></td>
+</tr>
+<tr>
+<td>How does the level change with the direction?</td>
+<td><a href="polar-plots.html">Polar plots</a></td>
+</tr>
+<tr>
+<td>How does a recording sound at a receiver, with and without a barrier?</td>
+<td><a href="listening.html">Impulse responses and listening</a></td>
+</tr>
+<tr>
+<td>How well does a layered wall absorb or insulate sound?</td>
+<td><a href="materials.html#layered-structures">Materials</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="from-an-idea-to-a-report">From an idea to a report<a class="anchor" href="#from-an-idea-to-a-report" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Create a <a href="projects.html">project</a>.</li>
+<li><a href="drawing.html">Draw</a> the scene, or <a href="import-export.html">import a drawing</a>. <a href="editing.html">Change the objects</a>, and <a href="view.html">look at them</a> from all sides.</li>
+<li>Place <a href="sources-receivers.html">sources and receivers</a>. Take the levels of the sources from a <a href="libraries.html">library</a>, or enter your own.</li>
+<li>Give the surfaces their <a href="materials.html">materials</a>.</li>
+<li><a href="methods.html">Choose a calculation</a>, check its <a href="options.html">options</a>, and <a href="running.html">start it</a>.</li>
+<li><a href="results.html">Read the results</a>, and compare them with those of another <a href="scenarios.html">scenario</a>.</li>
+<li>Create a <a href="reports.html">Word report</a> with tables, charts and pictures.</li>
+</ol>
+<p>You can go back to any step: change the scene, and calculate again.</p>
+<h2 id="how-this-guide-is-written">How this guide is written<a class="anchor" href="#how-this-guide-is-written" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Bold</strong> words are names on the screen. <strong>Calculate</strong> &gt; <strong>Outdoor</strong> &gt; <strong>Precise</strong> means the command <strong>Precise</strong> in the group <strong>Outdoor</strong> of the tab <strong>Calculate</strong>.</li>
+<li>Keys look like this: <kbd>Ctrl</kbd>+<kbd>Z</kbd>. A plus sign between two keys means that you hold the first one and press the second one. The page <a href="keyboard.html">Keyboard and mouse</a> lists the keys.</li>
+<li>&quot;Click&quot; means the left mouse button, and &quot;right-click&quot; the right one.</li>
+<li>Lengths are in metres, as at the first start of the program. You can choose <a href="settings.html#units">other units</a>.</li>
+<li>The page <a href="terms.html">Terms</a> explains the words of the program and of acoustics.</li>
+</ul>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="first-project.html" rel="next" class="only-next"><span>Next</span>Your first project</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#where-to-begin">Where to begin</a></li><li><a href="#what-you-can-find-out">What you can find out</a></li><li><a href="#from-an-idea-to-a-report">From an idea to a report</a></li><li><a href="#how-this-guide-is-written">How this guide is written</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

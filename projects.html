@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects – Olive Tree Lab 5</title>
+<meta name="description" content="A project contains one or more scenarios , the materials that they use, and the results. This page shows how you create, open and save projects, which files belong to a project, and what to do when …">
+<meta property="og:title" content="Projects – Olive Tree Lab 5">
+<meta property="og:description" content="A project contains one or more scenarios , the materials that they use, and the results. This page shows how you create, open and save projects, which files belong to a project, and what to do when …">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/projects.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html" aria-current="page">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="projects">Projects</h1>
+<p>A project contains one or more <a href="scenarios.html">scenarios</a>, the materials that they use, and the results. This page shows how you create, open and save projects, which files belong to a project, and what to do when something goes wrong.</p>
+<h2 id="start-or-open-a-project">Start or open a project<a class="anchor" href="#start-or-open-a-project" aria-label="Link to this section">#</a></h2>
+<p>When you start Olive Tree Lab, you see the start page.</p>
+<figure><a href="images/start.png"><img src="images/start.png" alt="The start page with the card New project, three examples and a list of recent projects" width="1033" height="673" loading="lazy"></a><figcaption>The start page</figcaption></figure>
+<div class="table"><table>
+<thead>
+<tr>
+<th>What you want</th>
+<th>How you get it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A new project with a ground, a source, a thin barrier and a receiver</td>
+<td>Click <strong>New project</strong>, or press <kbd>Ctrl</kbd>+<kbd>N</kbd></td>
+</tr>
+<tr>
+<td>A new project with a ground only, for example for a drawing that you want to import</td>
+<td>Choose <strong>File</strong> &gt; <strong>New</strong> &gt; <strong>Empty project</strong></td>
+</tr>
+<tr>
+<td>A project that you have as a file</td>
+<td>Click <strong>Open project</strong>, press <kbd>Ctrl</kbd>+<kbd>O</kbd>, or drop the project file on the window</td>
+</tr>
+<tr>
+<td>A project that you used before</td>
+<td>Click it under <strong>Recent projects</strong>. While another project is open, the list is in <strong>File</strong> &gt; <strong>Recent</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The ground of a new project measures 100 m × 100 m. The program has one project open at a time. Before it opens another one, it asks whether you want to save your changes.</p>
+<p>To keep a project at the top of <strong>Recent projects</strong>, move the pointer over it and click the pin. <strong>Not found</strong> beside a project means that its file was moved, renamed or deleted, or that its drive is not connected.</p>
+<h2 id="try-the-examples">Try the examples<a class="anchor" href="#try-the-examples" aria-label="Link to this section">#</a></h2>
+<p>The examples are on the start page and in <strong>File</strong> &gt; <strong>Examples</strong>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Example</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Road with noise barrier</strong></td>
+<td>Levels behind barriers of 3 m and 4 m height, noise maps and a measured curve</td>
+</tr>
+<tr>
+<td><strong>Theatre</strong></td>
+<td>Reverberation times of an auditorium, and polar plots of its ceiling reflectors</td>
+</tr>
+<tr>
+<td><strong>Open-plan office</strong></td>
+<td>Speech from one desk to the others in an office with screens, a noise map and polar plots</td>
+</tr>
+</tbody>
+</table></div>
+<p>You work with a copy, so you can change everything. The first time you save it, the program asks for a place.</p>
+<h2 id="save-a-project">Save a project<a class="anchor" href="#save-a-project" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Press <kbd>Ctrl</kbd>+<kbd>S</kbd>, or choose <strong>File</strong> &gt; <strong>Save</strong>. A project that has a file is saved at once.</li>
+<li>For a new project, choose a place and type a name. The project gets a folder with this name.</li>
+</ol>
+<p>If you choose an empty folder, or a folder that already has the name of the project, the project uses this folder.</p>
+<p>A star behind the name in the title bar tells you that the project has changes that are not saved. After saving, a message in the status bar offers the link <strong>Open folder</strong>.</p>
+<p>To keep the present state before a large change, save the project. Then choose <strong>File</strong> &gt; <strong>Save as</strong> and give it another name. You go on with the new project, and the old one stays as it is. To go back to the last saved state, open the same project again and choose <strong>Go back to the saved version</strong>.</p>
+<p>If a colleague has changed the file since you opened it, the program asks before it replaces it. Save your version under another name to keep both.</p>
+<h2 id="what-belongs-to-a-project">What belongs to a project<a class="anchor" href="#what-belongs-to-a-project" aria-label="Link to this section">#</a></h2>
+<p>A project is a file with the ending <code>.otlt</code> and several folders beside it. The folders contain the scenarios, the <a href="libraries.html">project library</a>, imported curves, results, noise maps and polar plots.</p>
+<div class="markdown-alert markdown-alert-important">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
+<p>Always move or copy the whole folder of a project. The file with the ending <code>.otlt</code> cannot be opened without the folders beside it.</p>
+</div>
+<p>To give a project to a colleague, send the whole folder, for example as a zip file. The project library goes along, so your colleague works with the same materials, sources and criteria.</p>
+<p>The results of <strong>Indicative</strong> and <strong>Indicative open-plan office</strong> are not saved with the project. Calculate them again after you have opened it.</p>
+<h2 id="name-and-description">Name and description<a class="anchor" href="#name-and-description" aria-label="Link to this section">#</a></h2>
+<p>The first row of the window <strong>Scenarios</strong> is the project.</p>
+<ul>
+<li>Select it and press <kbd>F2</kbd> to give the project another name. The file keeps its name.</li>
+<li>Write notes about the project into the field <strong>Description of the project</strong> below the list.</li>
+</ul>
+<p>A <a href="reports.html">Word report</a> proposes the name as its title and takes over the description. <strong>Save as</strong> sets the name of the project to the name of the new file.</p>
+<h2 id="changes-that-were-not-saved">Changes that were not saved<a class="anchor" href="#changes-that-were-not-saved" aria-label="Link to this section">#</a></h2>
+<p>While a project has changes that are not saved, the program saves a copy in the background every 10 minutes. You can choose another time in the <a href="settings.html">options</a>. The copy is deleted when you save or close the project.</p>
+<p>If the program or the computer stops unexpectedly, the next start asks whether you want to go on with this copy.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Your answer</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Open the copy</strong></td>
+<td>The project opens with the changes. The copy replaces your project only when you save it</td>
+</tr>
+<tr>
+<td><strong>Not now</strong></td>
+<td>The copy stays. The start page shows a notice with <strong>Open the copy</strong> and <strong>Delete the copy</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>If the computer stops while the program saves a project, the last complete version is restored when you open the project again.</p>
+<h2 id="damaged-files">Damaged files<a class="anchor" href="#damaged-files" aria-label="Link to this section">#</a></h2>
+<p>If one of the files beside the <code>.otlt</code> file is damaged or missing, the project opens without this part, as long as at least one scenario can be read. A message tells you so, and the window <a href="main-window.html#messages"><strong>Messages</strong></a> lists everything that is missing.</p>
+<div class="markdown-alert markdown-alert-important">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
+<p>What is missing now may also be missing in the file after you save. To keep the original, save the project under another name.</p>
+</div>
+<p>If the project library is missing or damaged, the program takes the materials with the same names from your central library. Check the materials, sources and criteria of all objects before you calculate.</p>
+<h2 id="projects-of-earlier-versions">Projects of earlier versions<a class="anchor" href="#projects-of-earlier-versions" aria-label="Link to this section">#</a></h2>
+<p>Version 5 opens the projects of versions 2 to 4.5. It saves them in the format of version 4.5, so your colleagues can go on with version 4.5.</p>
+<p>If a project has an older format, a message in the window <strong>Messages</strong> tells you that saving converts it. Save the project under another name to keep the original.</p>
+<p>You can use both versions on the same computer. Version 5 has its own settings and its own copy of the central library, and it never changes the files of version 4 by itself. Details that only version 5 stores, for example the names of pictures, are lost when version 4.5 saves the project.</p>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="main-window.html" rel="prev"><span>Previous</span>The main window</a><a href="view.html" rel="next"><span>Next</span>Moving around in the scene</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#start-or-open-a-project">Start or open a project</a></li><li><a href="#try-the-examples">Try the examples</a></li><li><a href="#save-a-project">Save a project</a></li><li><a href="#what-belongs-to-a-project">What belongs to a project</a></li><li><a href="#name-and-description">Name and description</a></li><li><a href="#changes-that-were-not-saved">Changes that were not saved</a></li><li><a href="#damaged-files">Damaged files</a></li><li><a href="#projects-of-earlier-versions">Projects of earlier versions</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Options and units – Olive Tree Lab 5</title>
+<meta name="description" content="In the options you choose units, colours, mouse buttons and other settings of the program. This page explains what the options do, and when you may want to change them.">
+<meta property="og:title" content="Options and units – Olive Tree Lab 5">
+<meta property="og:description" content="In the options you choose units, colours, mouse buttons and other settings of the program. This page explains what the options do, and when you may want to change them.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/settings.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html" aria-current="page">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="options-and-units">Options and units</h1>
+<p>In the options you choose units, colours, mouse buttons and other settings of the program. This page explains what the options do, and when you may want to change them.</p>
+<h2 id="open-the-options">Open the options<a class="anchor" href="#open-the-options" aria-label="Link to this section">#</a></h2>
+<p>Choose <strong>File</strong> &gt; <strong>Options</strong>, or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd>. Choose a page at the left. <strong>Apply</strong> uses your changes and keeps the dialog open.</p>
+<figure><a href="images/settings.png"><img src="images/settings.png" alt="The dialog Options with its list of pages at the left and one page open" width="760" height="560" loading="lazy"></a><figcaption>The dialog Options</figcaption></figure>
+<p>The options belong to you and not to a project. They do not change the results of a calculation. What influences the results is in the window <a href="options.html"><strong>Calculation options</strong></a>, separately for each scenario.</p>
+<h2 id="units">Units<a class="anchor" href="#units" aria-label="Link to this section">#</a></h2>
+<p>Units change only how the program shows numbers and how you type them. The project always contains the same values.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Choices</th>
+<th>At first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Length</strong></td>
+<td>mm, cm, m, km, inches, feet</td>
+<td>Metres</td>
+</tr>
+<tr>
+<td><strong>Decimals of lengths</strong></td>
+<td>0 to 6, for metres and feet. Smaller units have fewer decimals</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Decimals of levels</strong></td>
+<td>0 to 6</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Angle</strong></td>
+<td>Degrees, radians</td>
+<td>Degrees</td>
+</tr>
+<tr>
+<td><strong>Temperature</strong></td>
+<td>Degrees Celsius, degrees Fahrenheit, kelvin</td>
+<td>Degrees Celsius</td>
+</tr>
+<tr>
+<td><strong>Flow resistivity</strong></td>
+<td>Pa·s/m², cgs rayl/cm</td>
+<td>Pa·s/m²</td>
+</tr>
+</tbody>
+</table></div>
+<p>With feet or inches, the program shows areas in ft², volumes in ft³ and speeds in ft/s. The explanations in the windows use your units, too.</p>
+<p>To change only the unit of length, click the unit at the right end of the status bar, or choose <strong>View</strong> &gt; <strong>Appearance</strong> &gt; <strong>Units</strong>.</p>
+<div class="markdown-alert markdown-alert-tip">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p>
+<p>You can type a number with another unit into every field for a length. When the program shows metres, <code>10 ft</code> gives 3.048 m and <code>250 cm</code> gives 2.5 m. This works in the same way for angles, temperatures, speeds, areas, volumes, frequencies and times.</p>
+</div>
+<h2 id="general">General<a class="anchor" href="#general" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Open the last project when Olive Tree Lab starts</strong></td>
+<td>Shows your last project instead of the start page</td>
+</tr>
+<tr>
+<td><strong>Ctrl+N creates</strong></td>
+<td>A project with a ground, a source, a barrier and a receiver, or an empty project with a ground only</td>
+</tr>
+<tr>
+<td><strong>Save a copy in the background</strong></td>
+<td>Decides how often the program copies a <a href="projects.html#changes-that-were-not-saved">project with changes</a>. It is every 10 minutes at first</td>
+</tr>
+<tr>
+<td><strong>Central library</strong></td>
+<td>The folder of your <a href="libraries.html">central library</a>. Choose a folder in the network to share materials, sources and criteria with colleagues. The new folder is used at once, without <strong>Apply</strong></td>
+</tr>
+<tr>
+<td><strong>Author</strong></td>
+<td>The name that your new materials, sources and criteria get. Everybody who receives a project or a library from you can read it</td>
+</tr>
+<tr>
+<td><strong>Ask all questions again</strong></td>
+<td>Brings back the questions for which you have chosen &quot;Don't ask again&quot;. The questions before a calculation have their own options, see <a href="#calculation">Calculation</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Show the log files</strong> helps the support to find out what went wrong. The files contain names of files, but no folders and no contents.</p>
+<h2 id="appearance">Appearance<a class="anchor" href="#appearance" aria-label="Link to this section">#</a></h2>
+<p>Choose <strong>Light</strong>, <strong>Dark</strong> or <strong>As Windows</strong>. The last one follows the setting for apps in Windows and is used at first. You find the same commands in <strong>View</strong> &gt; <strong>Appearance</strong>.</p>
+<h2 id="d-view">3D view<a class="anchor" href="#d-view" aria-label="Link to this section">#</a></h2>
+<p>The options under <strong>Display</strong> are the same as the commands on the tab <a href="view.html"><strong>View</strong></a>. You can also choose the distance of the grid lines in <strong>Model</strong> &gt; <strong>Work plane</strong> and in the status bar. The other options are only here.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>At first</th>
+<th>When to change it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Size of symbols</strong></td>
+<td><strong>In the scene</strong></td>
+<td>Choose <strong>Always the same on the screen</strong> if you cannot see sources and receivers in a large scene</td>
+</tr>
+<tr>
+<td><strong>Radius of symbols</strong></td>
+<td>0.5 m</td>
+<td>Smaller for rooms, larger for wide areas</td>
+</tr>
+<tr>
+<td><strong>Size of points</strong>, <strong>Size of texts</strong></td>
+<td>7 and 12 pixels</td>
+<td>For a large screen or for pictures</td>
+</tr>
+<tr>
+<td><strong>Lines of the grid</strong></td>
+<td>1 m</td>
+<td>When you draw with another distance</td>
+</tr>
+<tr>
+<td><strong>Grid for the pointer</strong></td>
+<td>as the lines</td>
+<td>When the pointer should snap to smaller steps than the lines show</td>
+</tr>
+<tr>
+<td><strong>Step of the arrow keys</strong></td>
+<td>0.5 m</td>
+<td>When you move objects with the arrow keys</td>
+</tr>
+<tr>
+<td><strong>Step of the work plane</strong></td>
+<td>1 m</td>
+<td>When you move the <a href="drawing.html#the-work-plane">work plane</a> with <kbd>+</kbd> and <kbd>−</kbd></td>
+</tr>
+<tr>
+<td><strong>Turn the view</strong>, <strong>Move the view</strong>, <strong>Zoom</strong></td>
+<td>Middle button, alone or with <kbd>Ctrl</kbd> or <kbd>Shift</kbd></td>
+<td>When your mouse has <a href="view.html#work-without-a-middle-button">no middle button</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="new-objects">New objects<a class="anchor" href="#new-objects" aria-label="Link to this section">#</a></h2>
+<p>These values apply to objects that you add from now on.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>At first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Heights above the work plane</strong></td>
+<td>Sources 1 m, receivers 1 m, walls 3 m</td>
+</tr>
+<tr>
+<td><strong>Distance of duplicated objects</strong></td>
+<td>5 m along X</td>
+</tr>
+<tr>
+<td><strong>Colours</strong></td>
+<td>One colour for each kind of object</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="colours">Colours<a class="anchor" href="#colours" aria-label="Link to this section">#</a></h2>
+<p>Here you choose your own colours for the background, the grid and the selected objects of the 3D view. Without them, the view uses the colours of the light or dark appearance. <strong>Transparency</strong> decides how much you see through objects that are <a href="editing.html">transparent</a>. It is 70 % at first.</p>
+<h2 id="charts">Charts<a class="anchor" href="#charts" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Text size</strong>, <strong>Line width</strong></td>
+<td>Make charts easier to read, also in the pictures that you copy, save or add to a <a href="reports.html">report</a> from the menu of a chart</td>
+</tr>
+<tr>
+<td><strong>Grid</strong>, <strong>Legend</strong></td>
+<td>Decide which lines are drawn and where the names of the curves stand</td>
+</tr>
+<tr>
+<td><strong>Smooth curves</strong></td>
+<td>Draws curves with few points without corners. The curve still goes through all points</td>
+</tr>
+<tr>
+<td><strong>Scale below the limit</strong>, <strong>Scale above the limit</strong></td>
+<td>The range of the scale that compares a level with its limit, 30 dB and 20 dB at first</td>
+</tr>
+<tr>
+<td><strong>Warning below the limit</strong></td>
+<td>A level that is less than this below its limit gets a warning. The value is 3 dB at first</td>
+</tr>
+</tbody>
+</table></div>
+<p>The menu of each chart opens the same page with <strong>Chart options…</strong>. The button <strong>Use the initial values</strong> sets only this page back.</p>
+<h2 id="calculation">Calculation<a class="anchor" href="#calculation" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>At first</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Show the results as soon as a calculation has finished</strong></td>
+<td>on</td>
+<td>Brings the <a href="results.html">results</a> to the front</td>
+</tr>
+<tr>
+<td><strong>Keep the indicative levels up to date while I change the scene</strong></td>
+<td>off</td>
+<td>Starts an indicative calculation after each change, see <a href="running.html">Running a calculation</a></td>
+</tr>
+<tr>
+<td><strong>Processor cores to leave free</strong></td>
+<td>0</td>
+<td>With free cores, other programs stay fast, but calculations take longer</td>
+</tr>
+<tr>
+<td><strong>Tell me about calculations that take longer than</strong></td>
+<td>10 min</td>
+<td>Shows a message when a calculation has been running for so long, and asks before you start it again</td>
+</tr>
+<tr>
+<td><strong>Ask before a calculation when a check has found a problem</strong></td>
+<td>on</td>
+<td>Without it, the warnings only go to the window <strong>Messages</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Two more options switch hints about <a href="rooms.html">rooms</a> on and off.</p>
+<h2 id="set-everything-back">Set everything back<a class="anchor" href="#set-everything-back" aria-label="Link to this section">#</a></h2>
+<p><strong>Reset all options…</strong> in the lower left corner sets all pages back to their initial values. Your projects, your libraries, the list of recent projects and the places of the windows stay as they are. To put the windows back to their places, choose <strong>View</strong> &gt; <strong>Windows</strong> &gt; <strong>Reset layout</strong>.</p>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="libraries.html">Libraries</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="reports.html" rel="prev"><span>Previous</span>Reports and export</a><a href="keyboard.html" rel="next"><span>Next</span>Keyboard and mouse</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#open-the-options">Open the options</a></li><li><a href="#units">Units</a></li><li><a href="#general">General</a></li><li><a href="#appearance">Appearance</a></li><li><a href="#d-view">3D view</a></li><li><a href="#new-objects">New objects</a></li><li><a href="#colours">Colours</a></li><li><a href="#charts">Charts</a></li><li><a href="#calculation">Calculation</a></li><li><a href="#set-everything-back">Set everything back</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

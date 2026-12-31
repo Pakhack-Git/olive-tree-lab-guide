@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions and answers – Olive Tree Lab 5</title>
+<meta name="description" content="Find out what to do when a level surprises you, when a calculation does not start, or when something is missing on the screen. Look at the window Messages first. A double-click on a message shows …">
+<meta property="og:title" content="Questions and answers – Olive Tree Lab 5">
+<meta property="og:description" content="Find out what to do when a level surprises you, when a calculation does not start, or when something is missing on the screen. Look at the window Messages first. A double-click on a message shows …">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/troubleshooting.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html" aria-current="page">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="questions-and-answers">Questions and answers</h1>
+<p>Find out what to do when a level surprises you, when a calculation does not start, or when something is missing on the screen. Look at the window <a href="main-window.html#messages"><strong>Messages</strong></a> first. A double-click on a message shows its object.</p>
+<h2 id="levels">Levels<a class="anchor" href="#levels" aria-label="Link to this section">#</a></h2>
+<h3 id="why-is-a-level-higher-than-i-expected">Why is a level higher than I expected?<a class="anchor" href="#why-is-a-level-higher-than-i-expected" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Other active sources contribute, too. Clear their box <strong>Active</strong>, and calculate again.</li>
+<li>A surface without a <a href="materials.html">material</a> reflects all sound.</li>
+</ul>
+<p>The strongest <a href="sound-paths.html">sound paths</a> show where the sound comes from.</p>
+<h3 id="why-is-a-level-lower-than-i-expected">Why is a level lower than I expected?<a class="anchor" href="#why-is-a-level-lower-than-i-expected" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>The <a href="running.html#after-the-calculation">message after the calculation</a> tells you if only the strongest sound paths were calculated.</li>
+<li>Sound that is reflected or bends more often needs a higher <strong>Order of reflection</strong> or <strong>Order of diffraction</strong> in the <a href="options.html#search-for-sound-paths">calculation options</a>.</li>
+<li>The <a href="sources-receivers.html#enter-your-own-levels">levels of the source</a> must have no weighting, and the right choice under <strong>Values</strong>: <strong>Sound power</strong> or <strong>Sound pressure at a distance</strong>.</li>
+<li>If your data sheet gives the levels for one metre or one square metre, <a href="sources-receivers.html#enter-your-own-levels">raise them</a> to those of the whole source.</li>
+</ul>
+<h3 id="why-does-no-sound-reach-a-receiver">Why does no sound reach a receiver?<a class="anchor" href="#why-does-no-sound-reach-a-receiver" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>The path is longer than the <strong>Longest path</strong>, which is 200 m at first. Raise this value in the calculation options.</li>
+<li>The sound must bend around more edges than the calculation options allow. For thick barriers and buildings, <a href="barriers.html#thick-barriers-and-two-diffractions">allow two diffractions</a>.</li>
+<li>With <strong>Refraction</strong>, a receiver can lie in a shadow. Switch on <strong>Sound in shadow zones</strong>, see <a href="weather.html#wind-and-temperature-above-the-ground">Weather</a>.</li>
+</ul>
+<h3 id="why-does-a-change-have-no-effect-on-the-level">Why does a change have no effect on the level?<a class="anchor" href="#why-does-a-change-have-no-effect-on-the-level" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Any change:</strong> Calculate again, or switch on <a href="running.html#live-update"><strong>Live update</strong></a>.</li>
+<li><strong>A higher barrier:</strong> If the rest of the sound goes past the ends of the barrier, or arrives over a reflection, more height changes little. <a href="first-project.html#compare-with-a-longer-barrier">Your first project</a> shows what a longer barrier does.</li>
+<li><strong>The ground:</strong> ISO 9613-2 uses only the <a href="materials.html#grounds-and-the-ground-factor">ground factor</a>, and all other calculations use only the material.</li>
+<li><strong>The wind:</strong> It counts only if <strong>Refraction</strong> is switched on. This option is made for precise calculations outdoors, so leave it off for ISO 9613-2.</li>
+<li><strong>The direction of a source:</strong> It counts only if the source has a <a href="sources-receivers.html#loudspeakers">loudspeaker file</a>.</li>
+</ul>
+<h3 id="why-do-indicative-and-precise-give-different-levels">Why do Indicative and Precise give different levels?<a class="anchor" href="#why-do-indicative-and-precise-give-different-levels" aria-label="Link to this section">#</a></h3>
+<p><strong>Indicative</strong> leaves out all walls, and calculates only the middles of the third octaves. See <a href="methods.html#indicative-or-precise">Which calculation?</a></p>
+<h3 id="how-do-i-enter-levels-in-octaves">How do I enter levels in octaves?<a class="anchor" href="#how-do-i-enter-levels-in-octaves" aria-label="Link to this section">#</a></h3>
+<ol>
+<li><a href="sources-receivers.html#enter-your-own-levels">Create an entry</a> for the source, or open its entry with the pencil in the section <strong>Sound</strong>.</li>
+<li>Choose <strong>More</strong> &gt; <strong>Change into octaves</strong>.</li>
+<li>Enter the levels. If they are in dB(A), choose <strong>More</strong> &gt; <strong>Remove the A-weighting</strong> now.</li>
+<li>Choose <strong>More</strong> &gt; <strong>Change into third octaves</strong>, and click <strong>Save</strong>.</li>
+</ol>
+<h3 id="why-are-my-results-out-of-date">Why are my results out of date?<a class="anchor" href="#why-are-my-results-out-of-date" aria-label="Link to this section">#</a></h3>
+<p>You have changed the scene, the weather or the calculation options after the calculation. Calculate again, or take the change back with <kbd>Ctrl</kbd>+<kbd>Z</kbd>. For results from the project file, only <a href="scenarios.html#when-you-change-the-scene">changes since you opened the project</a> count.</p>
+<h2 id="calculations">Calculations<a class="anchor" href="#calculations" aria-label="Link to this section">#</a></h2>
+<h3 id="why-does-a-calculation-not-start">Why does a calculation not start?<a class="anchor" href="#why-does-a-calculation-not-start" aria-label="Link to this section">#</a></h3>
+<p>Something is missing, for example an active receiver or the levels of a source. A window says what it is, and often has a link to the object. See <a href="running.html#questions-before-the-start">Questions before the start</a>.</p>
+<h3 id="why-does-a-calculation-take-so-long">Why does a calculation take so long?<a class="anchor" href="#why-does-a-calculation-take-so-long" aria-label="Link to this section">#</a></h3>
+<p>Each further order of reflection takes many times longer in scenes with many surfaces. Choose a lower <strong>Order of reflection</strong>, or the preset <strong>Fast</strong> for first attempts. Leave out details that do not matter for the sound. See <a href="running.html#long-calculations">Long calculations</a>.</p>
+<h3 id="why-does-a-noise-map-take-so-long">Why does a noise map take so long?<a class="anchor" href="#why-does-a-noise-map-take-so-long" aria-label="Link to this section">#</a></h3>
+<p>The program calculates each point of the map. Begin with a small area and a <a href="noise-maps.html#points-and-time">large spacing</a>: twice the spacing means about a quarter of the points.</p>
+<h3 id="why-is-the-room-not-closed">Why is the room not closed?<a class="anchor" href="#why-is-the-room-not-closed" aria-label="Link to this section">#</a></h3>
+<p>Somewhere two surfaces do not meet. The window <a href="rooms.html#check-the-room"><strong>Room</strong></a> marks the open edges with orange lines in the scene. Without a selection, a ground does not count as the floor. Move a corner with <strong>Model</strong> &gt; <strong>Change shape</strong> &gt; <strong>Stretch</strong>, or draw the missing surface. <strong>Extrude</strong> makes a <a href="rooms.html#build-a-closed-room">closed room</a> at once.</p>
+<h3 id="why-is-there-no-speech-transmission-index">Why is there no speech transmission index?<a class="anchor" href="#why-is-there-no-speech-transmission-index" aria-label="Link to this section">#</a></h3>
+<p>Only the calculations for <a href="rooms.html">rooms</a> and <a href="offices.html">offices</a> give this index. Each receiver needs a <a href="sources-receivers.html#the-criterion-of-a-receiver">criterion</a>, because the index depends on the background noise. In the calculation options, the <a href="options.html#frequencies">frequencies</a> must begin at 40 Hz or less. Let them end at 8,000 Hz or more.</p>
+<h2 id="window-and-scene">Window and scene<a class="anchor" href="#window-and-scene" aria-label="Link to this section">#</a></h2>
+<h3 id="why-is-a-command-grey">Why is a command grey?<a class="anchor" href="#why-is-a-command-grey" aria-label="Link to this section">#</a></h3>
+<p>Rest the pointer on it, and read <a href="main-window.html#commands-that-are-not-available">what is missing</a>. Often you have to select an object first, or wait for a calculation.</p>
+<h3 id="where-is-my-window">Where is my window?<a class="anchor" href="#where-is-my-window" aria-label="Link to this section">#</a></h3>
+<p>A closed window is a tab at the edge of the main window. Click the tab, and then the pin, and the window stays open. If you do not see the tab, choose <strong>View</strong> &gt; <strong>Windows</strong> and click the name. <strong>Reset layout</strong> there brings <a href="main-window.html#tool-windows">all windows</a> back. For a closed 3D view, choose <strong>View</strong> &gt; <strong>3D view</strong> &gt; <strong>New view</strong>.</p>
+<h3 id="why-can-i-not-see-an-object">Why can I not see an object?<a class="anchor" href="#why-can-i-not-see-an-object" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>It is hidden. The window <strong>Objects</strong> then has a link at its bottom, for example &quot;3 hidden&quot;. Click it to show all objects.</li>
+<li>It is inside a closed room. Choose <strong>View</strong> &gt; <strong>Display</strong> &gt; <strong>Back of surfaces</strong> &gt; <strong>Hidden</strong> to look into the room.</li>
+<li>It is far away. Select it in the window <strong>Objects</strong>, and choose <strong>View</strong> &gt; <strong>Look from</strong> &gt; <strong>Zoom to selection</strong>.</li>
+<li>Sources and receivers are small in a large scene. In the <a href="settings.html">options</a>, set <strong>Size of symbols</strong> to <strong>Always the same on the screen</strong>.</li>
+</ul>
+<h3 id="why-can-i-not-click-an-object">Why can I not click an object?<a class="anchor" href="#why-can-i-not-click-an-object" aria-label="Link to this section">#</a></h3>
+<p>A tool may still be active: press <kbd>Esc</kbd>. If another object is in front, right-click the place, and choose your object in the menu <strong>Select</strong>. If a wall is always in your way, tick <strong>Transparent</strong> in its <a href="editing.html#change-the-properties">properties</a>.</p>
+<h3 id="why-is-my-object-at-the-wrong-height">Why is my object at the wrong height?<a class="anchor" href="#why-is-my-object-at-the-wrong-height" aria-label="Link to this section">#</a></h3>
+<p>A click lies on the <a href="drawing.html#the-work-plane">work plane</a>, unless the pointer <a href="drawing.html#snapping-and-grid">snaps</a> to an object. Sources and receivers are put <a href="sources-receivers.html#place-sources-and-receivers">1 m above the plane</a> at first. The status bar shows the height of the plane. Press <kbd>Z</kbd> for the level plane through the origin, or type all three coordinates of the object, for example <code>12;5;2</code>.</p>
+<h2 id="files">Files<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
+<h3 id="why-does-an-imported-drawing-have-so-many-surfaces">Why does an imported drawing have so many surfaces?<a class="anchor" href="#why-does-an-imported-drawing-have-so-many-surfaces" aria-label="Link to this section">#</a></h3>
+<p>Undo the <a href="import-export.html#import-a-drawing">import</a>, and start it again. In the dialog, choose <strong>Nothing</strong> for layers that do not matter for the sound, and tick <strong>Join faces that lie in one plane</strong>.</p>
+<h3 id="why-does-my-project-not-open">Why does my project not open?<a class="anchor" href="#why-does-my-project-not-open" aria-label="Link to this section">#</a></h3>
+<p>A project consists of the <code>.otlt</code> file and the folders beside it. Copy or send <a href="projects.html#what-belongs-to-a-project">the whole folder</a>. If the start page says <strong>Not found</strong>, the file was moved or renamed, or its drive is not connected. Click <strong>Open project</strong> to look for it. See also <a href="projects.html#damaged-files">Damaged files</a>.</p>
+<h3 id="what-if-the-computer-stopped-before-i-saved">What if the computer stopped before I saved?<a class="anchor" href="#what-if-the-computer-stopped-before-i-saved" aria-label="Link to this section">#</a></h3>
+<p>Start the program again. It asks whether you want to go on with the copy that it made in the background. Choose <strong>Open the copy</strong>, and save the project. See <a href="projects.html#changes-that-were-not-saved">Changes that were not saved</a>.</p>
+<h2 id="if-nothing-helps">If nothing helps<a class="anchor" href="#if-nothing-helps" aria-label="Link to this section">#</a></h2>
+<p>Tell the support what you did, and what you expected. These things help, too:</p>
+<ul>
+<li>the report: after an unexpected error, the message has the button <strong>Save a report for the support</strong>. The report contains names of files, but no folders and no contents</li>
+<li>the messages: the copy button in the window <strong>Messages</strong></li>
+<li>the version and your computer: <strong>File</strong> &gt; <strong>About</strong> &gt; <strong>This computer</strong> &gt; <strong>Copy</strong></li>
+<li>the log files: <strong>File</strong> &gt; <strong>Options</strong> &gt; <strong>General</strong> &gt; <strong>Show the log files</strong></li>
+<li>the whole folder of the project, if you may pass it on</li>
+</ul>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="terms.html">Terms</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="terms.html" rel="prev"><span>Previous</span>Terms</a><a href="whats-new.html" rel="next"><span>Next</span>What is new in version 5</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#levels">Levels</a></li><li><a href="#calculations">Calculations</a></li><li><a href="#window-and-scene">Window and scene</a></li><li><a href="#files">Files</a></li><li><a href="#if-nothing-helps">If nothing helps</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

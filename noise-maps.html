@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noise maps – Olive Tree Lab 5</title>
+<meta name="description" content="A noise map shows levels on an area in colours. Use it to see how far the shadow of a barrier reaches, or which part of a facade is too loud. This page shows how to set up, read, compare and save …">
+<meta property="og:title" content="Noise maps – Olive Tree Lab 5">
+<meta property="og:description" content="A noise map shows levels on an area in colours. Use it to see how far the shadow of a barrier reaches, or which part of a facade is too loud. This page shows how to set up, read, compare and save …">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/noise-maps.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html" aria-current="page">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="noise-maps">Noise maps</h1>
+<p>A noise map shows levels on an area in colours. Use it to see how far the shadow of a barrier reaches, or which part of a facade is too loud. This page shows how to set up, read, compare and save maps.</p>
+<h2 id="set-up-a-map">Set up a map<a class="anchor" href="#set-up-a-map" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Select the <a href="scenarios.html">scenario</a>, and choose <strong>Calculate</strong> &gt; <strong>Areas</strong> &gt; <strong>Noise map</strong>, or press <kbd>Ctrl</kbd>+<kbd>D</kbd>. The window <strong>Noise map set-up</strong> opens.</li>
+<li>Click <strong>Add area</strong>, and choose one of the ways in the table below. The scene shows the area. A map can have several areas, for example above a garden and in front of a facade.</li>
+<li>Enter the <strong>Spacing of the points</strong>.</li>
+<li>Under <strong>Calculation</strong>, choose the <strong>Method</strong>.</li>
+<li>Under <strong>Result</strong>, enter the <strong>Name of the map</strong>, and choose what it shows first. You can change this later.</li>
+<li>Click <strong>Calculate</strong>. The map opens by itself.</li>
+</ol>
+<figure><a href="images/noise-map-setup.png"><img src="images/noise-map-setup.png" alt="The window Noise map set-up beside the scene, in which an area lies above the garden" width="905" height="676" loading="lazy"></a><figcaption>The set-up of a noise map</figcaption></figure>
+<h3 id="ways-to-add-an-area">Ways to add an area<a class="anchor" href="#ways-to-add-an-area" aria-label="Link to this section">#</a></h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th><strong>Add area</strong></th>
+<th>Where the area lies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Draw a rectangle</strong></td>
+<td>Where you draw it: click two corners, and then the opposite side. A rectangle on the ground is lifted to 1.2 m</td>
+</tr>
+<tr>
+<td><strong>On a surface</strong></td>
+<td>0.5 m in front of the wall that you click, or 1.2 m above the roof or the ground</td>
+</tr>
+<tr>
+<td><strong>Upright, above a line</strong></td>
+<td>Above a line between two points of the ground, 10 m high. It shows how the level changes with the height</td>
+</tr>
+<tr>
+<td><strong>Above the whole ground</strong></td>
+<td>Horizontal, 1.2 m above the highest point of the ground</td>
+</tr>
+<tr>
+<td><strong>50 × 50 m around the sources</strong></td>
+<td>1.2 m above the ground, with 10 × 10 steps</td>
+</tr>
+<tr>
+<td><strong>Areas of another map</strong></td>
+<td>At the same points as in another map of the project</td>
+</tr>
+<tr>
+<td><strong>Areas of the last calculation</strong></td>
+<td>As in the last map that you calculated, also in another project</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fields below the list change the size and the height of the selected area. Open <strong>Move and turn</strong> to shift or tilt it. With <strong>Leave out the direct sound</strong>, the map shows only the reflected and diffracted sound. This has no effect on ISO 9613-2.</p>
+<h3 id="points-and-time">Points and time<a class="anchor" href="#points-and-time" aria-label="Link to this section">#</a></h3>
+<p>The number of points decides how long the calculation takes. The window shows it at the bottom, together with the expected time, for example &quot;about 4 minutes&quot;. For this, the program calculates a few points in all parts of the area. If they take long, it shows a lower limit, for example &quot;more than 1 hour&quot;.</p>
+<p>For the first area, the program proposes a coarse spacing with at least ten steps along the longer side. If the map shows what you expect, calculate it again with a smaller spacing. Half the spacing gives about four times as many points.</p>
+<h3 id="method">Method<a class="anchor" href="#method" aria-label="Link to this section">#</a></h3>
+<p>Outdoors, choose <strong>Precise</strong> or <strong>ISO 9613-2</strong>. ISO 9613-2 does not use the material of the ground, but its <a href="materials.html#grounds-and-the-ground-factor">ground factor</a>. A new ground has the factor 0, which means hard. For grass, enter 1 before you calculate. With <strong>Precise</strong>, you can also tick <strong>Add the levels according to ISO 9613-2</strong>, and the map contains both. Rooms and offices have their own methods. For the speech transmission index, choose the <strong>Background noise</strong>, too.</p>
+<p>A map always has the third octaves from 25 Hz to 10 kHz. ISO 9613-2 gives the octaves from 63 Hz to 8 kHz. All other settings are those of the scenario: see <a href="options.html">Calculation options</a> and <a href="weather.html">Weather</a>.</p>
+<p>With <strong>Precise</strong>, a map usually has fewer frequencies in each octave than a receiver, so that it is ready sooner. A receiver at the same place can therefore have a level that differs by 1 to 2 dB. The window says so below the method.</p>
+<div class="markdown-alert markdown-alert-tip">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p>
+<p>The map grows in the scene while the program calculates. If it does not look as you expect, cancel it. You can keep the finished points as an incomplete map.</p>
+</div>
+<h2 id="read-the-map">Read the map<a class="anchor" href="#read-the-map" aria-label="Link to this section">#</a></h2>
+<figure><a href="images/noise-map.png"><img src="images/noise-map.png" alt="A noise map from above: the levels fall behind the barrier, and the legend stands beside it" width="790" height="676" loading="lazy"></a><figcaption>The finished map with its legend, calculated according to ISO 9613-2 with points 1 m apart</figcaption></figure>
+<p>While you look at a map, the ribbon has the tab <strong>Noise map</strong>. The fields in its group <strong>Values</strong> decide what the colours mean:</p>
+<ul>
+<li><strong>Quantity</strong>: a level, the insertion loss, the excess attenuation, or in rooms the reverberation time and the speech transmission index. &quot;Before&quot; and &quot;after&quot; mean without and with the <a href="scenarios.html#noise-control-objects">noise control objects</a>.</li>
+<li><strong>Band</strong>: all bands together or a single band.</li>
+</ul>
+<p>Point at the map to read the value at a place. Double-click to keep it as a mark, and double-click the mark to remove it. The line below the map shows the lowest and the highest value. Click one of them, and the map marks the place.</p>
+<p>Places without a colour have no result, for example inside a building. Behind a barrier, the borders of the colours can have steps and corners: with <strong>ISO 9613-2</strong>, the level changes suddenly where one more source of the road comes into view past an end of the barrier. The closer together the sources of the line are, the smaller the steps.</p>
+<p><strong>Areas</strong> &gt; <strong>Interpolation</strong> fills in points between the calculated ones. The colours become smoother, but not more exact.</p>
+<h2 id="colours-and-limits">Colours and limits<a class="anchor" href="#colours-and-limits" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Colours</strong></td>
+<td><strong>Standard</strong> goes from blue to red. <strong>Light to dark</strong> can also be read in black and white, and with every kind of colour vision. <strong>DIN 18005</strong> has the colours and the steps of 5 dB of this standard</td>
+</tr>
+<tr>
+<td><strong>Criterion</strong></td>
+<td>Colours the map by a limit: green below it, orange within 3 dB of it, red above. Choose <strong>Own limit</strong> and enter the <strong>Limit</strong>, or choose an NR curve. The line below the map says how much of the area lies above the limit</td>
+</tr>
+<tr>
+<td><strong>Highest</strong>, <strong>Lowest</strong></td>
+<td>The ends of the scale. Enter the same values in all maps that you show side by side. Values beyond them have the colour of the nearer end. An empty field means automatic</td>
+</tr>
+<tr>
+<td><strong>Steps</strong></td>
+<td>How many decibels or seconds belong to one colour</td>
+</tr>
+<tr>
+<td><strong>Contour lines</strong>, <strong>Line values</strong></td>
+<td>Draw a line where one colour ends and the next one begins, and write the value on it</td>
+</tr>
+<tr>
+<td><strong>Coordinates</strong></td>
+<td>Writes the position beside each mark</td>
+</tr>
+</tbody>
+</table></div>
+<p>A criterion applies to levels in dB(A), so choose the band <strong>Total, dB(A)</strong>. You can drag the legend to another place.</p>
+<h2 id="compare-two-scenarios">Compare two scenarios<a class="anchor" href="#compare-two-scenarios" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Calculate the map of the first scenario.</li>
+<li>Select the second scenario. The set-up keeps the areas, unless this scenario has a map or a set-up of its own. Then choose <strong>Add area</strong> &gt; <strong>Areas of another map</strong>, and then the first map. Both maps need the same points.</li>
+<li>Choose the same <strong>Method</strong> as for the first map, and click <strong>Calculate</strong>.</li>
+<li>In the new map, choose the first map under <strong>Noise map</strong> &gt; <strong>Values</strong> &gt; <strong>Compare with</strong>.</li>
+</ol>
+<p>The map then shows its own levels minus those of the first map: blue where the second scenario is quieter, and orange to red where it is louder. The paler the colour, the smaller the difference. Point at a place to read the value. If a map cannot be chosen, the list says why.</p>
+<figure><a href="images/noise-map-difference.png"><img src="images/noise-map-difference.png" alt="The difference of two maps: the area behind the longer and higher barrier is blue" width="790" height="676" loading="lazy"></a><figcaption>What a longer and higher barrier changes</figcaption></figure>
+<p>In rooms and offices, compare two scenarios in this way to see what a change achieves.</p>
+<h2 id="look-at-the-map-in-3d">Look at the map in 3D<a class="anchor" href="#look-at-the-map-in-3d" aria-label="Link to this section">#</a></h2>
+<p>Click <strong>Show</strong> &gt; <strong>3D</strong> to show high values above low ones, like mountains. For the insertion loss, the lowest values lie on top. <strong>Areas</strong> &gt; <strong>Height</strong> sets how far the highest value lies above the lowest one. If walls or roofs hide the map, click <strong>Transparent</strong>. <strong>Flat</strong> brings back the plan.</p>
+<figure><a href="images/noise-map-3d.png"><img src="images/noise-map-3d.png" alt="The same map with height: the loud area near the road rises like a mountain" width="790" height="676" loading="lazy"></a><figcaption>The map in 3D</figcaption></figure>
+<h2 id="after-a-change-of-the-scene">After a change of the scene<a class="anchor" href="#after-a-change-of-the-scene" aria-label="Link to this section">#</a></h2>
+<p>After a change that affects a map, the map stays, and a bar above it says that it is out of date. Click <strong>Set up again</strong> in this bar. The set-up opens with the areas and the method of the map, and the new calculation gives a new map.</p>
+<p><strong>Calculate</strong> &gt; <strong>Areas</strong> &gt; <strong>Maps and plots</strong> lists all maps of the project. There you can open, rename and delete them.</p>
+<h2 id="save-the-map">Save the map<a class="anchor" href="#save-the-map" aria-label="Link to this section">#</a></h2>
+<p>The group <strong>Export</strong> has two buttons:</p>
+<ul>
+<li><strong>Picture</strong> copies the map with its legend, saves it as a PNG file, or adds it to the pictures of the <a href="reports.html">report</a>.</li>
+<li><strong>Values</strong> saves the calculated points as a table (CSV) with one row for each point, or the contour lines as a drawing (DXF).</li>
+</ul>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="results.html" rel="prev"><span>Previous</span>Reading results</a><a href="polar-plots.html" rel="next"><span>Next</span>Polar plots</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#set-up-a-map">Set up a map</a></li><li><a href="#read-the-map">Read the map</a></li><li><a href="#colours-and-limits">Colours and limits</a></li><li><a href="#compare-two-scenarios">Compare two scenarios</a></li><li><a href="#look-at-the-map-in-3d">Look at the map in 3D</a></li><li><a href="#after-a-change-of-the-scene">After a change of the scene</a></li><li><a href="#save-the-map">Save the map</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

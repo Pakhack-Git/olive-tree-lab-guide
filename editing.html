@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changing objects – Olive Tree Lab 5</title>
+<meta name="description" content="This page shows how you select objects, change their properties, move and copy them, and give them another shape. You can undo each change.">
+<meta property="og:title" content="Changing objects – Olive Tree Lab 5">
+<meta property="og:description" content="This page shows how you select objects, change their properties, move and copy them, and give them another shape. You can undo each change.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/editing.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html" aria-current="page">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="changing-objects">Changing objects</h1>
+<p>This page shows how you select objects, change their properties, move and copy them, and give them another shape. You can undo each change.</p>
+<h2 id="select-objects">Select objects<a class="anchor" href="#select-objects" aria-label="Link to this section">#</a></h2>
+<p>Click an object to select it. Click an empty place to clear the selection.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>What you want to select</th>
+<th>What you do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Several objects</td>
+<td>Keep <kbd>Ctrl</kbd> pressed and click one after the other. A second click takes an object out again</td>
+</tr>
+<tr>
+<td>Everything that is completely inside a rectangle</td>
+<td>Drag from left to right with the left mouse button</td>
+</tr>
+<tr>
+<td>Everything that you see in a rectangle, even if only a part of it is inside</td>
+<td>Drag from right to left</td>
+</tr>
+<tr>
+<td>Also what is behind other objects</td>
+<td>Choose <strong>Home</strong> &gt; <strong>Select</strong> &gt; <strong>By rectangle</strong> &gt; <strong>All</strong>, then drag</td>
+</tr>
+<tr>
+<td>An object behind another one</td>
+<td>Right-click the place, and choose the object in the menu <strong>Select</strong></td>
+</tr>
+<tr>
+<td>All objects that are not hidden</td>
+<td>Press <kbd>Ctrl</kbd>+<kbd>A</kbd></td>
+</tr>
+</tbody>
+</table></div>
+<p>You can also click objects in the window <strong>Objects</strong>. Its search box finds them by name.</p>
+<p>At first, a click selects the whole object. Choose <strong>Home</strong> &gt; <strong>Select</strong> &gt; <strong>Single surfaces</strong> when you want to change one side of a building, for example its <a href="materials.html">material</a>. <strong>Whole objects</strong> goes back. A click always selects a barrier as a whole.</p>
+<h2 id="change-the-properties">Change the properties<a class="anchor" href="#change-the-properties" aria-label="Link to this section">#</a></h2>
+<p>The window <strong>Properties</strong> shows the values of the selected objects. A double-click on an object opens this window.</p>
+<p>When you select several objects, the window shows what they have in common. It says &quot;mixed&quot; where their values are different. A new value goes to all of them. A new name gets a number for each object, for example House 1 and House 2.</p>
+<figure><a href="images/several-objects.png"><img src="images/several-objects.png" alt="Several selected objects in the scene, and the window Properties with the values that they have in common" width="905" height="676" loading="lazy"></a><figcaption>Several objects are changed together</figcaption></figure>
+<p>Three boxes in the section <strong>General</strong> help in a full scene:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Box</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Visible</strong></td>
+<td>Clear it to hide an object. Calculations still use it</td>
+</tr>
+<tr>
+<td><strong>Active</strong></td>
+<td>Clear it to leave an object out of calculations</td>
+</tr>
+<tr>
+<td><strong>Transparent</strong></td>
+<td>Tick it to see and click what is behind a wall or a barrier. It has no influence on calculations</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a single surface, the section <strong>Corners</strong> has the coordinates of all corners. Change them there when you know the exact numbers.</p>
+<h2 id="move-copy-and-rotate">Move, copy and rotate<a class="anchor" href="#move-copy-and-rotate" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Command in <strong>Home</strong> &gt; <strong>Edit</strong></th>
+<th>Key</th>
+<th>What you do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Move</strong></td>
+<td><kbd>M</kbd></td>
+<td>Click the new position, or type the distance</td>
+</tr>
+<tr>
+<td><strong>Copy</strong></td>
+<td><kbd>Ctrl</kbd>+<kbd>C</kbd></td>
+<td>Click the position of each copy, and press <kbd>Esc</kbd> to end</td>
+</tr>
+<tr>
+<td><strong>Rotate</strong></td>
+<td></td>
+<td>Choose the axis and the angle in the window <strong>Move and rotate</strong>. Then click <strong>Anticlockwise</strong> or <strong>Clockwise</strong></td>
+</tr>
+<tr>
+<td><strong>Delete</strong></td>
+<td><kbd>Del</kbd></td>
+<td>The selected objects are deleted without a question</td>
+</tr>
+</tbody>
+</table></div>
+<p>The window <strong>Move and rotate</strong> also moves objects by exact distances along the axes. Tick <strong>Move or turn copies, the originals stay</strong> when you want to keep the originals.</p>
+<p>The arrow keys move the selected objects in small steps. One step is 0.5 m at first. You can change it in the <a href="settings.html">options</a>.</p>
+<p>For a row of equal objects, right-click the first one and choose <strong>Duplicate with offset…</strong>. Enter the distance from one copy to the next, and the number of copies.</p>
+<h2 id="change-the-shape">Change the shape<a class="anchor" href="#change-the-shape" aria-label="Link to this section">#</a></h2>
+<p>The commands of <strong>Model</strong> &gt; <strong>Change shape</strong> work on walls and grounds, <strong>Resize</strong> and <strong>Scale</strong> also on pictures. You change the size of a barrier in its <a href="barriers.html#the-measures">properties</a>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Resize</strong></td>
+<td>Changes the length, width or height by a corner. The opposite corner stays where it is</td>
+</tr>
+<tr>
+<td><strong>Stretch</strong></td>
+<td>Moves a single corner. All other corners stay</td>
+</tr>
+<tr>
+<td><strong>Scale</strong></td>
+<td>Makes the object larger or smaller by a factor. First click a handle, which is one of the marks at its corners. The opposite corner stays where it is</td>
+</tr>
+<tr>
+<td><strong>Split</strong></td>
+<td>Divides a surface along a line through two points. Each part becomes an object of its own</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="holes-and-patches">Holes and patches<a class="anchor" href="#holes-and-patches" aria-label="Link to this section">#</a></h2>
+<p>Cut a hole for an opening, for example a window. Add a patch when a part of a surface gets another material, for example an absorber on a wall.</p>
+<ol>
+<li>Choose <strong>Model</strong> &gt; <strong>Change shape</strong> &gt; <strong>Cut hole</strong> or <strong>Patch</strong>.</li>
+<li>Click the surface.</li>
+<li>Look at the strip below the scene. Press <kbd>R</kbd> to change between a rectangle and any other outline.</li>
+<li>Click the two opposite corners of the rectangle, or all corners of the outline and then the first one again.</li>
+<li>Choose the material of a patch in the window <strong>Properties</strong>.</li>
+</ol>
+<p>On a wall you can type two numbers for a corner, as long as the work plane is level: how far it is to the right and upwards from the lower left corner of the wall. For example, <code>1;0.9</code> and <code>2.2;2.1</code> give a window of 1.2 m × 1.2 m.</p>
+<figure><a href="images/openings.png"><img src="images/openings.png" alt="A wall with a rectangular hole and a patch of another material" width="790" height="496" loading="lazy"></a><figcaption>A hole and a patch in a wall</figcaption></figure>
+<p>A hole goes through both sides of a wall. A patch covers only the side that you have clicked. It is a <a href="scenarios.html#noise-control-objects">noise control object</a>: the levels without noise control are calculated with the old material of the wall.</p>
+<h2 id="combine-separate-and-convert">Combine, separate and convert<a class="anchor" href="#combine-separate-and-convert" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Command in <strong>Model</strong> &gt; <strong>Combine</strong></th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Merge</strong></td>
+<td>Makes one object of several walls, or of several grounds. The surfaces keep their materials</td>
+</tr>
+<tr>
+<td><strong>Separate</strong></td>
+<td>Makes an object of each surface. The two sides of a wall stay together</td>
+</tr>
+<tr>
+<td><strong>Convert to</strong> &gt; <strong>Wall</strong>, <strong>Ground</strong> or <strong>Patch</strong></td>
+<td>Makes an object of another kind. Lines that enclose an area can become a wall or a patch</td>
+</tr>
+<tr>
+<td><strong>Convert to</strong> &gt; <strong>Single sources</strong></td>
+<td>Replaces a <a href="sources-receivers.html#lines-of-sources-and-receivers">line of sources</a> by its sources</td>
+</tr>
+<tr>
+<td><strong>Average ground</strong></td>
+<td>Replaces all grounds of the scenario by one flat ground with their average height and slope. The program asks you first</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="directions-of-surfaces">Directions of surfaces<a class="anchor" href="#directions-of-surfaces" aria-label="Link to this section">#</a></h2>
+<p>Each surface faces one side, its front. In most calculations of <a href="rooms.html">rooms</a>, a surface reflects sound only at its front. In all other calculations, this depends on the <a href="options.html">calculation option</a> <strong>Surfaces reflect only at their front</strong>. So check the directions of the surfaces in rooms, above all after an import.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Command in <strong>Model</strong> &gt; <strong>Surfaces</strong></th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Show directions</strong></td>
+<td>Shows on each surface an arrow to the side that it faces. The key is <kbd>N</kbd></td>
+</tr>
+<tr>
+<td><strong>Correct directions</strong></td>
+<td>Turns the surfaces that sound can reach only from behind. The scene must have a source or a receiver</td>
+</tr>
+<tr>
+<td><strong>Flip</strong></td>
+<td>Turns the selected surfaces to the other side</td>
+</tr>
+<tr>
+<td><strong>Make double-sided</strong></td>
+<td>Adds a surface for the back, so that both sides reflect sound, for example of a thin screen in a room</td>
+</tr>
+</tbody>
+</table></div>
+<div class="markdown-alert markdown-alert-note">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p>Without a selection, <strong>Correct directions</strong> and <strong>Make double-sided</strong> work on all walls and grounds of the scenario.</p>
+</div>
+<h2 id="groups">Groups<a class="anchor" href="#groups" aria-label="Link to this section">#</a></h2>
+<p>A group keeps objects together in the window <strong>Objects</strong>, for example all parts of a building. It has no influence on calculations.</p>
+<p>Select the objects, press <kbd>Ctrl</kbd>+<kbd>G</kbd> and type a name. Afterwards, one click on the group in the window <strong>Objects</strong> selects everything in it. <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> takes the selected objects out of their groups.</p>
+<h2 id="undo">Undo<a class="anchor" href="#undo" aria-label="Link to this section">#</a></h2>
+<p>Press <kbd>Ctrl</kbd>+<kbd>Z</kbd> to take back the last change of the scenario, and <kbd>Ctrl</kbd>+<kbd>Y</kbd> to make it again. When you point at the button <strong>Undo</strong>, a text says which change this is. Changes of the weather and of the calculation options, and the import of a drawing, can be undone too.</p>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="materials.html">Materials</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="barriers.html" rel="prev"><span>Previous</span>Barriers</a><a href="scenarios.html" rel="next"><span>Next</span>Scenarios and noise control</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#select-objects">Select objects</a></li><li><a href="#change-the-properties">Change the properties</a></li><li><a href="#move-copy-and-rotate">Move, copy and rotate</a></li><li><a href="#change-the-shape">Change the shape</a></li><li><a href="#holes-and-patches">Holes and patches</a></li><li><a href="#combine-separate-and-convert">Combine, separate and convert</a></li><li><a href="#directions-of-surfaces">Directions of surfaces</a></li><li><a href="#groups">Groups</a></li><li><a href="#undo">Undo</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running a calculation – Olive Tree Lab 5</title>
+<meta name="description" content="How long a calculation takes depends on the scene and on the options. This page shows what the program asks before the start, how you follow and end a calculation, and how you see whether results …">
+<meta property="og:title" content="Running a calculation – Olive Tree Lab 5">
+<meta property="og:description" content="How long a calculation takes depends on the scene and on the options. This page shows what the program asks before the start, how you follow and end a calculation, and how you see whether results …">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/running.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html" aria-current="page">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="running-a-calculation">Running a calculation</h1>
+<p>How long a calculation takes depends on the scene and on the options. This page shows what the program asks before the start, how you follow and end a calculation, and how you see whether results still belong to the scene.</p>
+<h2 id="start">Start<a class="anchor" href="#start" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Select the <a href="scenarios.html">scenario</a> that you want to calculate.</li>
+<li>Click one of the commands on the tab <strong>Calculate</strong>, or press <kbd>F9</kbd> for <strong>Precise</strong> or <kbd>F10</kbd> for <strong>Indicative</strong>. The page <a href="methods.html">Which calculation?</a> compares them.</li>
+<li>The program checks the scene. If it finds a problem, it shows a window: read the findings, and decide. Otherwise the calculation starts at once.</li>
+</ol>
+<h2 id="questions-before-the-start">Questions before the start<a class="anchor" href="#questions-before-the-start" aria-label="Link to this section">#</a></h2>
+<p>The heading of the window tells you how serious the findings are:</p>
+<ul>
+<li><strong>The calculation cannot start yet.</strong> Something is missing. Close the window, and correct it.</li>
+<li><strong>The results may not be what you expect.</strong> You can still click <strong>Calculate</strong>. The program then does not ask about the same finding in this scenario again while the project is open.</li>
+</ul>
+<p>A link below a finding closes the window and shows the objects in the 3D view. A finding can have a second link that corrects the calculation options and goes on, for example <strong>Allow two diffractions</strong>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No active source or receiver</td>
+<td>Add one, or tick <strong>Active</strong> in the window <strong>Properties</strong></td>
+</tr>
+<tr>
+<td>A source without levels</td>
+<td>Choose another entry for it, or enter the levels in the <a href="libraries.html">project library</a></td>
+</tr>
+<tr>
+<td>The levels of a source are given in octaves</td>
+<td>Open the source in the project library, and click <strong>More</strong> &gt; <strong>Change into third octaves</strong></td>
+</tr>
+<tr>
+<td>Sound must bend around two edges, for example over a thick barrier or a building</td>
+<td>Click <strong>Allow two diffractions</strong></td>
+</tr>
+<tr>
+<td>A receiver is farther from a source than the longest path</td>
+<td>Raise <strong>Longest path</strong> in the <a href="options.html">calculation options</a></td>
+</tr>
+<tr>
+<td>Source and receiver are more than 200 m apart</td>
+<td>Consider wind and temperature: see <a href="weather.html">Weather</a></td>
+</tr>
+<tr>
+<td>A receiver has no criterion, in calculations of rooms and offices</td>
+<td>Choose one in the window <strong>Properties</strong>. The speech transmission index needs it</td>
+</tr>
+</tbody>
+</table></div>
+<p>Before calculations of rooms and offices, the program also shows the conditions for a closed room. <a href="rooms.html">Room acoustics</a> explains them. If the last calculation of this kind took more than ten minutes, the program also asks before it starts again.</p>
+<p>Each further order of reflection takes many times longer, because the program has to look at many times more <a href="terms.html#g-to-i">image sources</a>. If there are very many of them, it first tries fewer reflections for some seconds, to estimate the time. If the search would take more than ten minutes, it says so before it starts, and offers a lower order of reflection. Click <strong>Calculate</strong> if you want to wait.</p>
+<p>The window <strong>Messages</strong> keeps all findings, even if you have switched the questions off.</p>
+<h2 id="follow-the-calculation">Follow the calculation<a class="anchor" href="#follow-the-calculation" aria-label="Link to this section">#</a></h2>
+<p>The status bar shows the progress. After five seconds, the window <strong>Calculation</strong> opens by itself. You can also open it with a click on the progress in the status bar.</p>
+<figure><a href="images/progress.png"><img src="images/progress.png" alt="The window Calculation with the bar of the progress, the time left, the number of calculated sound paths and the steps" width="467" height="395" loading="lazy"></a><figcaption>A precise calculation is running</figcaption></figure>
+<p>The window shows the present step, the time since the start and, as soon as it can be estimated, the time left. While the program looks for sound paths, it does not know yet how many it will find. Then the window says, for example, &quot;More than 4 minutes left&quot;. After each search the program checks the paths. The bar goes on more slowly during this time.</p>
+<p>With the buttons beside the bar you can pause the calculation, for example when you need the computer for something else, or cancel it. A cancelled calculation gives no results.</p>
+<p><strong>Room acoustics</strong>, <strong>Indicative room acoustics</strong> and <strong>Open-plan office</strong> have one more button while the program looks for sound paths: <strong>Calculate with the paths found so far</strong>. It ends the search early, and calculates with the paths that it has. The results are less complete. For <strong>Room acoustics</strong> and <strong>Open-plan office</strong>, a chart shows the reverberation times found so far. When the curve <strong>T30</strong> does not change any more, you can end the search.</p>
+<p>The program does one calculation at a time. You can go on working while it runs: it calculates the scene as it was at the start.</p>
+<h2 id="after-the-calculation">After the calculation<a class="anchor" href="#after-the-calculation" aria-label="Link to this section">#</a></h2>
+<p>The results open by themselves. Results that belong to the project get the name of their method and the next number: <strong>Precise 1</strong>, <strong>ISO 9613-2 2</strong> and so on. If you ended the search early, the name says so.</p>
+<p>A message tells how long the calculation took. After <strong>Precise</strong>, <strong>Modal decay</strong>, <strong>Impulse response</strong> and <strong>Auralisation</strong>, it also tells how many sound paths were found. The message can contain hints:</p>
+<ul>
+<li>Only the strongest sound paths were calculated. The message says by how much the others could raise the level. The window <strong>Levels at the receiver</strong> and the document <strong>Results</strong> say it, too. If this matters, click <strong>Change the number</strong> there, and raise <strong>Strongest paths for each receiver</strong>.</li>
+<li>No sound path reaches a receiver. Raise the order of reflection or diffraction, or the longest path.</li>
+<li>A calculation of a room or an office has its own values for some calculation options. The message lists them.</li>
+</ul>
+<h2 id="results-that-are-out-of-date">Results that are out of date<a class="anchor" href="#results-that-are-out-of-date" aria-label="Link to this section">#</a></h2>
+<p>When you change the scene after a calculation, its results no longer belong to it. The status bar then shows <strong>Results out of date</strong>, the window <strong>Levels at the receiver</strong> says the same, and the 3D view no longer shows the sound paths. Calculate again to see the present state.</p>
+<p>If you undo the change, the results are valid again. The calculations in the document <strong>Results</strong> stay, so you can compare the old state with the new one.</p>
+<h2 id="live-update">Live update<a class="anchor" href="#live-update" aria-label="Link to this section">#</a></h2>
+<p>With <strong>Calculate</strong> &gt; <strong>Outdoor</strong> &gt; <strong>Live update</strong>, the program repeats the indicative calculation after each change. You see at once what it means to move or raise a barrier. The button shows the state:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Live: up to date</strong></td>
+<td>The levels belong to the present scene</td>
+</tr>
+<tr>
+<td><strong>Live: calculating</strong></td>
+<td>A calculation is running</td>
+</tr>
+<tr>
+<td><strong>Live: waiting</strong></td>
+<td>The calculation starts as soon as you pause</td>
+</tr>
+<tr>
+<td><strong>Live: press F10</strong></td>
+<td>The calculation takes more than a minute, so it waits for you</td>
+</tr>
+<tr>
+<td><strong>Live: paused</strong></td>
+<td>Another calculation is running. The live update goes on afterwards</td>
+</tr>
+<tr>
+<td><strong>Live: not possible</strong></td>
+<td>Something is missing, for example a receiver. Rest the pointer on the button to read the reason</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quick calculations follow while you drag an object. Longer ones start one second after the last change.</p>
+<h2 id="long-calculations">Long calculations<a class="anchor" href="#long-calculations" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>Use the indicative calculation until the scene is right.</li>
+<li>Lower the order of reflection or diffraction, or the longest path. In scenes with many surfaces, each further order of reflection takes many times longer.</li>
+<li>The program asks before it searches for reflections for more than ten minutes. See <a href="#questions-before-the-start">Questions before the start</a>.</li>
+<li>After ten minutes, a message reminds you that the calculation is still running. It goes on.</li>
+</ul>
+<div class="markdown-alert markdown-alert-tip">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p>
+<p>The page <strong>Calculation</strong> of the program options has settings for all this: whether results open by themselves, how many processor cores stay free for other programs, when the program tells you about long calculations, and which questions it asks. See <a href="settings.html">Options and units</a>.</p>
+</div>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="methods.html" rel="prev"><span>Previous</span>Which calculation?</a><a href="options.html" rel="next"><span>Next</span>Calculation options</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#start">Start</a></li><li><a href="#questions-before-the-start">Questions before the start</a></li><li><a href="#follow-the-calculation">Follow the calculation</a></li><li><a href="#after-the-calculation">After the calculation</a></li><li><a href="#results-that-are-out-of-date">Results that are out of date</a></li><li><a href="#live-update">Live update</a></li><li><a href="#long-calculations">Long calculations</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

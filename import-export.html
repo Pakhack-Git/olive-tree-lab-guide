@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawings and pictures – Olive Tree Lab 5</title>
+<meta name="description" content="Use a drawing from a CAD program instead of drawing a building or a site again. This page also shows how you put a plan under the scene as a base, and how you save your objects as a drawing.">
+<meta property="og:title" content="Drawings and pictures – Olive Tree Lab 5">
+<meta property="og:description" content="Use a drawing from a CAD program instead of drawing a building or a site again. This page also shows how you put a plan under the scene as a base, and how you save your objects as a drawing.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/import-export.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html" aria-current="page">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="drawings-and-pictures">Drawings and pictures</h1>
+<p>Use a drawing from a CAD program instead of drawing a building or a site again. This page also shows how you put a plan under the scene as a base, and how you save your objects as a drawing.</p>
+<h2 id="import-a-drawing">Import a drawing<a class="anchor" href="#import-a-drawing" aria-label="Link to this section">#</a></h2>
+<p>The program reads drawings of the formats DXF, DWG and OBJ.</p>
+<ol>
+<li>Choose <strong>File</strong> &gt; <strong>Import</strong> &gt; <strong>Drawing</strong>, and open the file.</li>
+<li>Check the <strong>Unit</strong>. The line <strong>Size</strong> below it shows how large the drawing is with this unit. If the drawing is not in the scale 1:1, enter the factor beside the unit.</li>
+<li>Choose in the column <strong>Becomes</strong> what the objects of each layer become.</li>
+<li>Choose under <strong>Create</strong> how the surfaces are divided into objects.</li>
+<li>Check the preview at the right. The text below it says how many objects and surfaces the import creates.</li>
+<li>Click <strong>Import</strong>.</li>
+</ol>
+<figure><a href="images/import-drawing.png"><img src="images/import-drawing.png" alt="The dialog Import drawing for a drawing with three layers: the unit and the size, the table of the layers, and the preview at the right" width="960" height="640" loading="lazy"></a><figcaption>The dialog Import drawing</figcaption></figure>
+<p>The new objects are selected, and the view shows the whole scene. One step of <strong>Undo</strong> takes the import back.</p>
+<h3 id="the-unit">The unit<a class="anchor" href="#the-unit" aria-label="Link to this section">#</a></h3>
+<p>If the file does not say its unit, the program proposes the most likely one. Compare the line <strong>Size</strong> with a length that you know. If the size is unusual, a button offers a better unit.</p>
+<h3 id="what-the-layers-become">What the layers become<a class="anchor" href="#what-the-layers-become" aria-label="Link to this section">#</a></h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th><strong>Becomes</strong></th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Walls</strong></td>
+<td>Buildings, rooms, roofs and everything else that reflects sound</td>
+</tr>
+<tr>
+<td><strong>Ground</strong></td>
+<td>The terrain, roads and lawns</td>
+</tr>
+<tr>
+<td><strong>Walls from closed lines</strong>, <strong>Ground from closed lines</strong></td>
+<td>Drawings that show areas only by their outlines</td>
+</tr>
+<tr>
+<td><strong>Construction lines</strong></td>
+<td>Lines that help you to draw. They have no influence on the sound</td>
+</tr>
+<tr>
+<td><strong>Nothing</strong></td>
+<td>Details that do not matter for the sound</td>
+</tr>
+</tbody>
+</table></div>
+<p>The program proposes something for each layer. Layers that are hidden in the drawing become <strong>Nothing</strong>. Select several rows to change them together. The preview marks the layers that you select.</p>
+<div class="markdown-alert markdown-alert-tip">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p>
+<p>Leave out furniture, equipment and small details if they have no influence on the sound. Each surface makes the calculations longer. The program warns you when there are more than 1,000 surfaces.</p>
+</div>
+<h3 id="objects-and-surfaces">Objects and surfaces<a class="anchor" href="#objects-and-surfaces" aria-label="Link to this section">#</a></h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>One object for each connected part</strong></td>
+<td>Surfaces of one layer that touch each other become one object, for example the walls of a building. In the picture, the walls and the roofs lie on two layers, so each building becomes two objects</td>
+</tr>
+<tr>
+<td><strong>One object for each layer</strong></td>
+<td>Everything on a layer becomes one object</td>
+</tr>
+<tr>
+<td><strong>One object for each surface</strong></td>
+<td>You can select and change each surface alone</td>
+</tr>
+<tr>
+<td><strong>Join faces that lie in one plane</strong></td>
+<td>Makes one surface of many small faces. Calculations are faster with fewer surfaces</td>
+</tr>
+<tr>
+<td><strong>Make surfaces double-sided</strong></td>
+<td>Both sides of each surface reflect sound. Calculations take longer with twice as many surfaces</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-position">The position<a class="anchor" href="#the-position" aria-label="Link to this section">#</a></h3>
+<p>The coordinates of a site plan often begin far away from the origin. With <strong>Automatic: near the origin</strong>, the program moves a drawing whose middle is more than 10 km away. The window <a href="main-window.html#messages"><strong>Messages</strong></a> says how far.</p>
+<p>When the first drawing was moved and you import a second one of the same place, the program proposes the choice <strong>Like</strong> with the name of the first drawing. Both then fit together. This works as long as the project is open, so import the drawings one after the other.</p>
+<p>Tick <strong>Move the lowest point to the height 0</strong> when the drawing contains heights above sea level.</p>
+<h2 id="after-the-import">After the import<a class="anchor" href="#after-the-import" aria-label="Link to this section">#</a></h2>
+<ul>
+<li>All surfaces have the default material. Give them their real <a href="materials.html">materials</a>.</li>
+<li>Each layer has become a <a href="editing.html#groups">group</a>, except the layer 0, whose objects are in the usual groups. A click on a group in the window <strong>Objects</strong> selects everything in it.</li>
+<li>Check the <a href="editing.html#directions-of-surfaces">directions of the surfaces</a>, above all in rooms.</li>
+<li>Read the window <strong>Messages</strong>. It lists what the program has left out.</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>What is missing</th>
+<th>What you can do in the CAD program</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Curved faces of solids</td>
+<td>Convert the solids into meshes</td>
+</tr>
+<tr>
+<td>Content that is in another file</td>
+<td>Bind the external reference</td>
+</tr>
+<tr>
+<td>A DWG file that cannot be read</td>
+<td>Save it as DXF</td>
+</tr>
+</tbody>
+</table></div>
+<p>In OBJ files, the Y axis is the height. These files do not contain a unit, so check the size. If the file has colours, keep the .mtl file in the same folder.</p>
+<h2 id="a-picture-as-a-base">A picture as a base<a class="anchor" href="#a-picture-as-a-base" aria-label="Link to this section">#</a></h2>
+<p>You can draw over a site plan or over a photo of a facade. The picture has no influence on the sound.</p>
+<ol>
+<li>Choose <strong>File</strong> &gt; <strong>Import</strong> &gt; <strong>Picture</strong>, and open a file (PNG, JPEG, TIFF, BMP or GIF).</li>
+<li>In the preview, click the two ends of a distance that you know, for example of the scale bar.</li>
+<li>Type its length at <strong>Distance</strong>. The picture gets the right size.</li>
+<li>Under <strong>Plane</strong>, choose <strong>Lying, seen from above</strong> for a plan, or an upright direction for a facade.</li>
+<li>Enter where the middle of the picture is to be. An upright picture has the field <strong>Lower edge</strong> for its height.</li>
+<li>Click <strong>Import</strong>.</li>
+</ol>
+<figure><a href="images/import-picture.png"><img src="images/import-picture.png" alt="The dialog Import picture with a site plan: two marks at the ends of a known distance, and the fields for the size and the position" width="920" height="600" loading="lazy"></a><figcaption>The size follows from a known distance</figcaption></figure>
+<p>Zoom the preview with the mouse wheel to click exactly. If you open several pictures, the dialog appears for each of them. The next one starts with the scale of the picture before, which helps with the plans of several storeys.</p>
+<p>The project contains the picture afterwards, so you do not need the file any more. You can change its size and its place in the window <strong>Properties</strong>. The position there is that of the lower left corner, not of the middle. Then <a href="drawing.html">draw</a> the walls over it, for a plan best in the view from above (<kbd>F4</kbd>). For an upright picture, put the <a href="drawing.html#the-work-plane">work plane</a> on it first.</p>
+<h2 id="export-a-drawing">Export a drawing<a class="anchor" href="#export-a-drawing" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Choose <strong>File</strong> &gt; <strong>Export</strong> &gt; <strong>Drawing</strong>.</li>
+<li>Choose <strong>The whole scenario</strong> or <strong>What is visible</strong>. If you have selected objects before, <strong>What is selected</strong> is possible too. Then tick the kinds of objects.</li>
+<li>Choose the <strong>Layers</strong>, the <strong>Format</strong> and the <strong>Unit</strong>.</li>
+<li>Click <strong>Export…</strong>, and enter the name of the file.</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Format</th>
+<th>What to know</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DXF</td>
+<td>Most CAD programs can read it</td>
+</tr>
+<tr>
+<td>DWG</td>
+<td>For CAD programs that read this format</td>
+</tr>
+<tr>
+<td>OBJ</td>
+<td>For 3D programs. It is always in metres, and a second file (.mtl) contains the colours</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sources and receivers become points, and a line of sources becomes a line. Pictures are left out. You can add the sound paths and the dimensions as lines.</p>
+<p>If an import has moved a drawing since you opened the project, the dialog offers <strong>Move back to the place of</strong> with the name of this drawing. Keep the check mark, so that the exported file fits the original drawing.</p>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="materials.html">Materials</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="scenarios.html" rel="prev"><span>Previous</span>Scenarios and noise control</a><a href="libraries.html" rel="next"><span>Next</span>Libraries</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#import-a-drawing">Import a drawing</a></li><li><a href="#after-the-import">After the import</a></li><li><a href="#a-picture-as-a-base">A picture as a base</a></li><li><a href="#export-a-drawing">Export a drawing</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

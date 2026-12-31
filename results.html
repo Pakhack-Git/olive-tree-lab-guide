@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading results – Olive Tree Lab 5</title>
+<meta name="description" content="Read the levels at your receivers, compare them with a limit, and compare scenarios and measurements with each other. The window Levels at the receiver shows the results of one receiver. The …">
+<meta property="og:title" content="Reading results – Olive Tree Lab 5">
+<meta property="og:description" content="Read the levels at your receivers, compare them with a limit, and compare scenarios and measurements with each other. The window Levels at the receiver shows the results of one receiver. The …">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/results.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html" aria-current="page">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="reading-results">Reading results</h1>
+<p>Read the levels at your receivers, compare them with a limit, and compare scenarios and measurements with each other. The window <strong>Levels at the receiver</strong> shows the results of one receiver. The document <strong>Results</strong> contains all calculations that the project keeps.</p>
+<h2 id="level-and-limit-at-a-receiver">Level and limit at a receiver<a class="anchor" href="#level-and-limit-at-a-receiver" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><a href="running.html">Calculate</a> the scenario.</li>
+<li>Select a receiver in the scene.</li>
+<li>Look at the window <strong>Levels at the receiver</strong>. If it is closed, choose <strong>Results</strong> &gt; <strong>Show</strong> &gt; <strong>Levels at the receiver</strong>.</li>
+<li>Choose the results that you want to see: <strong>Indicative</strong>, <strong>Precise</strong> or <strong>ISO 9613-2</strong>.</li>
+</ol>
+<figure><a href="images/levels.png"><img src="images/levels.png" alt="The window Levels at the receiver: the total level on a scale with the limit, and the levels in octave bands with the criterion" width="570" height="696" loading="lazy"></a><figcaption>The level at a receiver compared with its criterion</figcaption></figure>
+<p>The limit is the <a href="sources-receivers.html#the-criterion-of-a-receiver">criterion</a> of the receiver. The window compares the A-weighted total level with it, for example:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Text</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&quot;3.9 dB below the limit&quot;</td>
+<td>The total level is below the limit by this margin</td>
+</tr>
+<tr>
+<td>&quot;Only 1.2 dB below the limit&quot;</td>
+<td>The margin is less than 3 dB. You can change this value in the <a href="settings.html#charts">options</a>, page <strong>Charts</strong>, field <strong>Warning below the limit</strong></td>
+</tr>
+<tr>
+<td>&quot;8.6 dB above the limit&quot;</td>
+<td>The level is too high</td>
+</tr>
+<tr>
+<td>&quot;No limit chosen&quot;</td>
+<td>The receiver has no criterion</td>
+</tr>
+</tbody>
+</table></div>
+<p>An NR curve has a limit for each octave band. The total level can be below the limit although single bands are above it. The chart marks these bands in red: &quot;+1.0&quot; means 1.0 dB above the limit of the band.</p>
+<p>The comparison always uses the present criterion. If you choose another one, you do not have to calculate again. If the scenario contains <a href="scenarios.html#noise-control-objects">noise control objects</a>, the window also shows the level before noise control and the reduction, except for ISO 9613-2. If a level surprises you, see <a href="troubleshooting.html#levels">Questions and answers</a>.</p>
+<p>The tabs of the window show more:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Levels</strong></td>
+<td>The levels in octave bands with the limit, and the insertion loss</td>
+</tr>
+<tr>
+<td><strong>Room</strong></td>
+<td>The reverberation times and other values of <a href="rooms.html">room acoustics</a></td>
+</tr>
+<tr>
+<td><strong>Office</strong></td>
+<td>The values of an <a href="offices.html">open-plan office</a></td>
+</tr>
+<tr>
+<td><strong>Along</strong></td>
+<td>The levels at several receivers, for example on the floors of a facade. Select the receivers in the scene one after the other. The chart keeps this order</td>
+</tr>
+</tbody>
+</table></div>
+<p>The results of <strong>Indicative</strong> and <strong>Indicative open-plan office</strong> are not saved with the project.</p>
+<h2 id="the-document-results">The document Results<a class="anchor" href="#the-document-results" aria-label="Link to this section">#</a></h2>
+<p>Choose <strong>Results</strong> &gt; <strong>Show</strong> &gt; <strong>Results</strong>. The document also opens after a calculation whose results the project keeps. The tree at the left contains the scenarios with their calculations, the receivers and the curves. Tick a curve to show it. At the top you choose the page:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Spectra</strong></td>
+<td>Levels, insertion loss and excess attenuation at each frequency</td>
+</tr>
+<tr>
+<td><strong>Total levels</strong></td>
+<td>One level for each receiver, with limit and margin</td>
+</tr>
+<tr>
+<td><strong>Impulse response</strong></td>
+<td>See <a href="listening.html">Impulse responses and listening</a></td>
+</tr>
+<tr>
+<td><strong>Room acoustics</strong></td>
+<td>See <a href="rooms.html">Room acoustics</a></td>
+</tr>
+<tr>
+<td><strong>Open-plan office</strong></td>
+<td>See <a href="offices.html">Open-plan offices</a></td>
+</tr>
+<tr>
+<td><strong>Auralisation</strong></td>
+<td>See <a href="listening.html">Impulse responses and listening</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>To show the same curve for all receivers, right-click it and choose <strong>Tick this curve for all receivers</strong>. The button beside the search box unticks all curves of the page.</p>
+<h3 id="spectra">Spectra<a class="anchor" href="#spectra" aria-label="Link to this section">#</a></h3>
+<figure><a href="images/spectra.png"><img src="images/spectra.png" alt="The page Spectra with the level curves of one receiver in two scenarios, and the values in a table below the chart" width="985" height="676" loading="lazy"></a><figcaption>The spectra at the same receiver with grass and with asphalt on the ground</figcaption></figure>
+<p>Choose <strong>Octaves</strong>, <strong>Third octaves</strong> or <strong>High resolution</strong> at the top. <strong>Transfer functions</strong> shows magnitude and phase.</p>
+<ul>
+<li><strong>A-weighted</strong> applies the A-weighting to the levels. Insertion loss and excess attenuation stay the same.</li>
+<li><strong>Criterion</strong> draws the limits of the receivers. With one or two level curves, it also marks the levels above them. Criteria are given in octave bands, so choose <strong>Octaves</strong> for this.</li>
+<li>Dashed curves are levels before noise control, solid curves of a similar colour are levels after it.</li>
+<li>The insertion loss is positive where noise control lowers the level.</li>
+<li><strong>Free field level</strong> is the level without the ground and without obstacles. The excess attenuation is the difference from it.</li>
+</ul>
+<p>The table below the chart contains the same values. In <strong>Octaves</strong> and <strong>Third octaves</strong>, it also contains the totals of the levels in dB(A) and dB.</p>
+<h3 id="total-levels">Total levels<a class="anchor" href="#total-levels" aria-label="Link to this section">#</a></h3>
+<p>This page answers two questions: which receivers are above their limit, and which scenario is the best. Each receiver has a group of bars, and each calculation has its own colour. The paler bars are the levels before noise control. A red number above a bar says by how many decibels the level is above the limit. In the table, a negative <strong>Margin</strong> means that the level is above the limit. Click the heading of a column to sort the table and the chart.</p>
+<h2 id="compare-two-scenarios">Compare two scenarios<a class="anchor" href="#compare-two-scenarios" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Calculate both <a href="scenarios.html#compare-two-variants">scenarios</a> with the same method.</li>
+<li>Open the document <strong>Results</strong> and tick the level of the same receiver in both.</li>
+<li>Compare the frequencies on the page <strong>Spectra</strong> and the totals on the page <strong>Total levels</strong>.</li>
+</ol>
+<h2 id="add-measured-curves">Add measured curves<a class="anchor" href="#add-measured-curves" aria-label="Link to this section">#</a></h2>
+<p>You can show measured levels, reverberation times or impulse responses beside the calculated ones.</p>
+<ol>
+<li>Choose <strong>Results</strong> &gt; <strong>Curves</strong> &gt; <strong>Import from file</strong> (<kbd>Ctrl</kbd>+<kbd>I</kbd>) and select one or more text files (.txt, .csv, .crv). For columns that you copied in a spreadsheet, choose <strong>Import from clipboard</strong>.</li>
+<li>Check the name and the <strong>Kind</strong> of each curve, for example &quot;Sound pressure level (dB)&quot; or &quot;Impulse response (Pa over time)&quot;.</li>
+<li>Click <strong>Import</strong>. The curves appear in the tree under &quot;Imported curves&quot;, and the page that fits them opens.</li>
+</ol>
+<p>The first column must contain the frequencies or times, and the other columns the values. The line above the numbers gives the names. The program recognises a decimal point and a decimal comma.</p>
+<h2 id="keep-the-tree-in-order">Keep the tree in order<a class="anchor" href="#keep-the-tree-in-order" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rename a calculation, a receiver or a curve</td>
+<td>Select it in the tree and press <kbd>F2</kbd>. Scenarios are renamed in the window <strong>Scenarios</strong></td>
+</tr>
+<tr>
+<td>Give a curve another colour</td>
+<td>Right-click it and choose <strong>Name, colour and kind…</strong></td>
+</tr>
+<tr>
+<td>Hide a curve for a moment</td>
+<td>Click its name in the legend of the chart</td>
+</tr>
+<tr>
+<td>See how something was calculated</td>
+<td>Right-click it and choose <strong>Calculation details…</strong>. The window can stay open while you look at the details of another calculation</td>
+</tr>
+<tr>
+<td>Copy the values</td>
+<td>Select the rows and press <kbd>Ctrl</kbd>+<kbd>C</kbd></td>
+</tr>
+<tr>
+<td>Delete results</td>
+<td>Select the rows and press <kbd>Del</kbd>. You cannot undo this. If you select a scenario, only the calculations that the page shows are deleted. <strong>Delete all calculations of the scenario</strong> in its menu deletes the others, too</td>
+</tr>
+</tbody>
+</table></div>
+<p>More about charts, files and Word is on the page <a href="reports.html">Reports and export</a>.</p>
+<div class="markdown-alert markdown-alert-note">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p>When you change the scene, the results stay, but they belong to the earlier state. &quot;Out of date&quot; then stands beside the latest results, and when you show their curves, a bar asks you to calculate again. Results from the project file get this mark only for changes since you opened the project. You can keep old results to compare them with new ones.</p>
+</div>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="offices.html" rel="prev"><span>Previous</span>Open-plan offices</a><a href="noise-maps.html" rel="next"><span>Next</span>Noise maps</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#level-and-limit-at-a-receiver">Level and limit at a receiver</a></li><li><a href="#the-document-results">The document Results</a></li><li><a href="#compare-two-scenarios">Compare two scenarios</a></li><li><a href="#add-measured-curves">Add measured curves</a></li><li><a href="#keep-the-tree-in-order">Keep the tree in order</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

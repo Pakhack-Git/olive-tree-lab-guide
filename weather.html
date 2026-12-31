@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather – Olive Tree Lab 5</title>
+<meta name="description" content="The weather decides how much sound the air absorbs, and whether sound bends upwards or downwards on its way. This page shows which values your calculation needs, and how you describe wind and …">
+<meta property="og:title" content="Weather – Olive Tree Lab 5">
+<meta property="og:description" content="The weather decides how much sound the air absorbs, and whether sound bends upwards or downwards on its way. This page shows which values your calculation needs, and how you describe wind and …">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/weather.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html" aria-current="page">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="weather">Weather</h1>
+<p>The weather decides how much sound the air absorbs, and whether sound bends upwards or downwards on its way. This page shows which values your calculation needs, and how you describe wind and temperature.</p>
+<p>Open the window with <strong>Calculate</strong> &gt; <strong>Settings</strong> &gt; <strong>Weather</strong>. The values belong to the selected scenario. The buttons at the top copy them to all scenarios of the project, bring the defaults back, and show or hide the explanations below the values.</p>
+<figure><a href="images/weather.png"><img src="images/weather.png" alt="The window Weather with the values of the air and the chart of its absorption" width="309" height="527" loading="lazy"></a><figcaption>The window Weather</figcaption></figure>
+<h2 id="which-values-you-need">Which values you need<a class="anchor" href="#which-values-you-need" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>You calculate</th>
+<th>Enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rooms, offices and short distances</td>
+<td>The temperature and the humidity</td>
+</tr>
+<tr>
+<td>Distances of more than 200 m outdoors</td>
+<td>Also the wind and the temperature above the ground, because they bend the sound noticeably</td>
+</tr>
+<tr>
+<td>With ISO 9613-2</td>
+<td>The temperature, the humidity and the pressure, and the correction C0 if you need the average over a long time</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-air">The air<a class="anchor" href="#the-air" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Temperature at the ground</strong></td>
+<td>20 °C</td>
+<td>Determines the speed of sound and, together with the humidity, the absorption of the air</td>
+</tr>
+<tr>
+<td><strong>Relative humidity</strong></td>
+<td>60 %</td>
+<td>Dry air absorbs more sound at high frequencies than humid air</td>
+</tr>
+<tr>
+<td><strong>Atmospheric pressure</strong></td>
+<td>101,325 Pa</td>
+<td>The default is the value at sea level. The pressure falls by about 1,200 Pa with each 100 m of height</td>
+</tr>
+</tbody>
+</table></div>
+<p>The group shows the speed of sound and the density of the air that follow from these values. The chart below shows how many decibels the air absorbs over one kilometre, in the octaves from 63 Hz to 8,000 Hz.</p>
+<p>The absorption counts if <strong>Absorption of the air</strong> is switched on in the <a href="options.html#physics">calculation options</a>. ISO 9613-2 always includes it.</p>
+<h2 id="wind-and-temperature-above-the-ground">Wind and temperature above the ground<a class="anchor" href="#wind-and-temperature-above-the-ground" aria-label="Link to this section">#</a></h2>
+<p>Sound bends when its speed changes with the height. If sound is faster above than below, it bends down to the ground, and you hear it from further away. If it is slower above, it bends upwards and leaves a shadow.</p>
+<p>These values count only if <strong>Refraction</strong> is switched on in the calculation options. The window tells you when it is off. Choose first how you want to describe the air, in the list <strong>Speed of sound above the ground</strong>:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>When to use it</th>
+<th>What you enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Given gradient</strong></td>
+<td>You want to set the bending directly, for example for a comparison</td>
+<td><strong>Gradient of the speed of sound</strong>: positive values bend sound down, negative values up</td>
+</tr>
+<tr>
+<td><strong>From temperature</strong></td>
+<td>There is no wind, but the temperature changes with the height</td>
+<td><strong>Temperature higher up</strong> and <strong>At a height of</strong>. On sunny days, it is colder higher up than at the ground. On clear nights, it is warmer</td>
+</tr>
+<tr>
+<td><strong>From temperature and wind</strong></td>
+<td>You know the wind</td>
+<td>The same, and the values of the wind</td>
+</tr>
+</tbody>
+</table></div>
+<p>To describe the wind:</p>
+<ol>
+<li>Enter the <strong>Wind speed</strong> and the height at which it was measured. Weather stations measure 10 m above the ground.</li>
+<li>Enter the direction under <strong>Wind from</strong>, or click the compass below, on the side from which the wind comes. 0° is north, the direction of the Y axis. 90° is east, the direction of the X axis. The arrow shows where the wind blows to. When you drag it, its tail follows the pointer, with <kbd>Ctrl</kbd> in steps of 15°.</li>
+<li>Enter the <strong>Roughness of the ground</strong>. It says how much the ground slows the wind down: about 0.0002 m for open water, 0.03 m for open grassland, and 0.1 m for fields with low crops and single trees or houses.</li>
+</ol>
+<p>The chart shows the speed of sound at each height, with the wind, across it and against it.</p>
+<p>Refraction is calculated for one flat ground. Follow these rules:</p>
+<ul>
+<li>Use one averaged ground instead of several or uneven ones.</li>
+<li>Give the ground an <a href="materials.html">impedance material</a>, not absorption coefficients.</li>
+<li>Switch on <strong>Sound in shadow zones</strong> if you need levels where the sound bends away from the receiver. Without it, nothing arrives there. It works only while <strong>Turbulence</strong> is off.</li>
+<li>Calculate receivers behind thick barriers and buildings without refraction.</li>
+<li>Switch <strong>Refraction</strong> on only for precise calculations outdoors. Switch it off again before you calculate with <strong>ISO 9613-2</strong>, or a room or an office.</li>
+</ul>
+<div class="markdown-alert markdown-alert-tip">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p>
+<p>To see what the wind means for a receiver, duplicate the <a href="scenarios.html">scenario</a> and change only the weather. Then calculate both scenarios, and compare them in the document <a href="results.html">Results</a>.</p>
+</div>
+<h2 id="turbulence">Turbulence<a class="anchor" href="#turbulence" aria-label="Link to this section">#</a></h2>
+<p>Moving air disturbs the phase of the sound. Sound that arrives on paths of different length then does not cancel completely, and the dips in the spectrum become less deep. Switch on <strong>Turbulence</strong> in the calculation options to include this.</p>
+<p>In the list <strong>Strength from</strong>, you choose how you describe the strength: with two values, <strong>Temperature CT²</strong> and <strong>Wind CW²</strong>, or with one value for both, <strong>γT</strong>. CT² is large on sunny days, and small at night and under clouds. CW² grows with the wind.</p>
+<p>Impulse responses and the reverberation times of <strong>Modal decay</strong> cannot be calculated with turbulence. Switch it off before <strong>Impulse response</strong>, <strong>Auralisation</strong> and <strong>Modal decay</strong>.</p>
+<h2 id="the-long-term-average-of-iso-9613-2">The long-term average of ISO 9613-2<a class="anchor" href="#the-long-term-average-of-iso-9613-2" aria-label="Link to this section">#</a></h2>
+<p>The standard gives the level for wind that blows towards the receiver. Over a long time the wind comes from all directions, so the average is lower. Enter by how much it can be lower at most: <strong>Meteorological correction C0</strong>, from 0 dB to 20 dB. The default is 0 dB.</p>
+<p>The correction depends on the distance and on the heights. It begins where the distance is more than ten times the height of the source and the receiver together. In the window <strong>Levels at the receiver</strong>, the table for <strong>ISO 9613-2</strong> shows both levels: <strong>LAT(DW)</strong> with the wind towards the receiver, and <strong>LAT(LT)</strong> as the average over a long time.</p>
+<h2 id="which-calculation-uses-what">Which calculation uses what<a class="anchor" href="#which-calculation-uses-what" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Calculations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temperature, humidity and pressure</td>
+<td>All</td>
+</tr>
+<tr>
+<td>Wind and temperature above the ground</td>
+<td>Precise calculations outdoors, if <strong>Refraction</strong> is on</td>
+</tr>
+<tr>
+<td>Turbulence</td>
+<td>All except <strong>ISO 9613-2</strong>, <strong>Modal decay</strong>, <strong>Impulse response</strong> and <strong>Auralisation</strong>, if <strong>Turbulence</strong> is on</td>
+</tr>
+<tr>
+<td><strong>Meteorological correction C0</strong></td>
+<td><strong>ISO 9613-2</strong> only</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="materials.html">Materials</a></li>
+<li><a href="results.html">Reading results</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="options.html" rel="prev"><span>Previous</span>Calculation options</a><a href="sound-paths.html" rel="next"><span>Next</span>Sound paths</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#which-values-you-need">Which values you need</a></li><li><a href="#the-air">The air</a></li><li><a href="#wind-and-temperature-above-the-ground">Wind and temperature above the ground</a></li><li><a href="#turbulence">Turbulence</a></li><li><a href="#the-long-term-average-of-iso-9613-2">The long-term average of ISO 9613-2</a></li><li><a href="#which-calculation-uses-what">Which calculation uses what</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which calculation? – Olive Tree Lab 5</title>
+<meta name="description" content="The tab Calculate has a calculation for each question: levels outdoors, reverberation in a room, speech in an office, sound to listen to, and levels on whole areas. This page helps you to choose …">
+<meta property="og:title" content="Which calculation? – Olive Tree Lab 5">
+<meta property="og:description" content="The tab Calculate has a calculation for each question: levels outdoors, reverberation in a room, speech in an office, sound to listen to, and levels on whole areas. This page helps you to choose …">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/methods.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html" aria-current="page">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="which-calculation">Which calculation?</h1>
+<p>The tab <strong>Calculate</strong> has a calculation for each question: levels outdoors, reverberation in a room, speech in an office, sound to listen to, and levels on whole areas. This page helps you to choose the right one.</p>
+<h2 id="all-calculations">All calculations<a class="anchor" href="#all-calculations" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Calculation</th>
+<th>Use it for</th>
+<th>What you get</th>
+<th>What it needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Precise</strong> (<kbd>F9</kbd>)</td>
+<td>Levels with all surfaces, edges and materials of the scene</td>
+<td>Spectra and levels at the receivers</td>
+<td>–</td>
+</tr>
+<tr>
+<td><strong>Indicative</strong> (<kbd>F10</kbd>)</td>
+<td>A quick estimate while you plan</td>
+<td>Levels at the receivers in third octaves</td>
+<td>A scene in which the walls do not matter, because it leaves them out</td>
+</tr>
+<tr>
+<td><strong>ISO 9613-2</strong></td>
+<td>Levels outdoors according to this standard</td>
+<td>Levels in octave bands</td>
+<td>A ground; several grounds must lie in one plane</td>
+</tr>
+<tr>
+<td><strong>Room acoustics</strong></td>
+<td>The sound of a closed room</td>
+<td>Reverberation times, clarity, speech transmission index and more at each receiver</td>
+<td>A closed room, and a criterion for each receiver</td>
+</tr>
+<tr>
+<td><strong>Indicative room acoustics</strong></td>
+<td>A quick estimate of the reverberation</td>
+<td>Reverberation times in octave bands</td>
+<td>As for <strong>Room acoustics</strong></td>
+</tr>
+<tr>
+<td><strong>Modal decay</strong></td>
+<td>The reverberation from the decay along each sound path</td>
+<td>Reverberation times</td>
+<td>As for <strong>Room acoustics</strong>, and turbulence switched off</td>
+</tr>
+<tr>
+<td><strong>Open-plan office</strong></td>
+<td>How far speech carries</td>
+<td>Speech transmission index, level of speech, distraction distance</td>
+<td>As for <strong>Room acoustics</strong>, and receivers at different distances from the speaker</td>
+</tr>
+<tr>
+<td><strong>Indicative open-plan office</strong></td>
+<td>A quick look while you move desks and screens</td>
+<td>Levels and speech transmission index at the receivers</td>
+<td>A closed room, and a criterion for each receiver</td>
+</tr>
+<tr>
+<td><strong>Impulse response</strong></td>
+<td>How the sound arrives over time</td>
+<td>The impulse response at each receiver</td>
+<td>Turbulence switched off</td>
+</tr>
+<tr>
+<td><strong>Auralisation</strong></td>
+<td>Listening to the scene</td>
+<td>Impulse responses that you can play with a sound</td>
+<td>Turbulence switched off</td>
+</tr>
+<tr>
+<td><strong>Noise map</strong></td>
+<td>Levels on an area</td>
+<td>A map in colours</td>
+<td>One or more areas</td>
+</tr>
+<tr>
+<td><strong>Polar plot</strong></td>
+<td>How sound spreads in different directions</td>
+<td>Levels on a circle</td>
+<td>The axis around which the receiver turns</td>
+</tr>
+<tr>
+<td><strong>Find paths</strong></td>
+<td>The paths of the sound, without the levels at the receivers</td>
+<td>A list of <a href="sound-paths.html">sound paths</a></td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each calculation needs at least one active source, and each active source needs levels. <strong>Find paths</strong> also works without levels. All except <strong>Noise map</strong> and <strong>Polar plot</strong> also need an active receiver. Before the start, the program checks the scene and tells you what is missing; see <a href="running.html">Running a calculation</a>.</p>
+<h2 id="indicative-or-precise">Indicative or precise<a class="anchor" href="#indicative-or-precise" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Indicative</th>
+<th>Precise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time</td>
+<td>Short, so it can follow while you change the scene</td>
+<td>Longer; each further order of reflection takes many times longer</td>
+</tr>
+<tr>
+<td>Frequencies</td>
+<td>The middles of the third octaves</td>
+<td>The frequencies that you choose in the <a href="options.html#frequencies">calculation options</a></td>
+</tr>
+<tr>
+<td>Walls</td>
+<td>Left out</td>
+<td>Included</td>
+</tr>
+<tr>
+<td>Results</td>
+<td>Shown in the window <strong>Levels at the receiver</strong>, not kept in the project</td>
+<td>Kept in the project, in the document <strong>Results</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the indicative calculation to compare ideas: move a barrier or change its height, and look at the difference. With <strong>Live update</strong>, the levels follow each change. Calculate precisely before you hand over a result, and whenever walls or buildings matter.</p>
+<p>The indicative calculations for rooms and offices serve the same purpose. <strong>Indicative room acoustics</strong> keeps its results in the project, <strong>Indicative open-plan office</strong> does not.</p>
+<h2 id="outdoors">Outdoors<a class="anchor" href="#outdoors" aria-label="Link to this section">#</a></h2>
+<p>Besides the indicative calculation, two calculations give levels outdoors:</p>
+<ul>
+<li><strong>Precise</strong> follows each <a href="sound-paths.html">sound path</a> from the source to the receiver. It takes into account the reflections, the edges of barriers and buildings, the materials, and, if you want it, the wind and the temperature. The sound of the different paths adds up or cancels, so the spectrum shows peaks and dips.</li>
+<li><strong>ISO 9613-2</strong> calculates according to the standard, in octave bands from 63 Hz to 8,000 Hz. It uses the <a href="materials.html#grounds-and-the-ground-factor">ground factor</a> instead of the material of the ground. It has its own rules for the sound paths. Of the <a href="options.html">calculation options</a>, the group <strong>ISO 9613-2</strong> belongs to it.</li>
+</ul>
+<p>For ISO 9613-2, the window <strong>Properties</strong> of a source has a section of the same name. There you describe foliage, an industrial site or houses between the source and the receivers.</p>
+<p>You can calculate both in the same scenario. The window <strong>Levels at the receiver</strong> then has a button for each, so you can compare them.</p>
+<h2 id="rooms">Rooms<a class="anchor" href="#rooms" aria-label="Link to this section">#</a></h2>
+<p>Use <strong>Room acoustics</strong> for the values at the receivers. It follows reflections of high order through the room, which takes time. <strong>Modal decay</strong> finds the paths like a precise calculation: with the orders of reflection and diffraction that you set in the calculation options. With low orders it is quicker. <strong>Indicative room acoustics</strong> leaves out the direct sound and diffraction, and is meant for early comparisons.</p>
+<p>All of them need a room without gaps. <a href="rooms.html">Room acoustics</a> shows how to build and check it.</p>
+<h2 id="offices">Offices<a class="anchor" href="#offices" aria-label="Link to this section">#</a></h2>
+<p><strong>Open-plan office</strong> gives the single numbers for the spread of speech, such as the distraction distance and the spatial decay. The indicative calculation takes only the strongest sound path to each receiver, and estimates the reflected sound from the absorption of the room. See <a href="offices.html">Open-plan offices</a>.</p>
+<h2 id="time-signals">Time signals<a class="anchor" href="#time-signals" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Impulse response</strong> calculates a spectrum in steps of 0.5 Hz, and from it the impulse response.</li>
+<li><strong>Auralisation</strong> does the same up to 22,050 Hz, whatever the calculation options say. It therefore takes longer, and you can listen to the result.</li>
+</ul>
+<p>A precise calculation can give an impulse response as well, if its frequencies have small steps. The <a href="options.html#presets">calculation options</a> have a preset for this. See <a href="listening.html">Impulse responses and listening</a>.</p>
+<h2 id="areas-and-directions">Areas and directions<a class="anchor" href="#areas-and-directions" aria-label="Link to this section">#</a></h2>
+<p>A <a href="noise-maps.html">noise map</a> repeats a calculation for many points of an area. You choose the method in the set-up: <strong>Precise</strong>, <strong>ISO 9613-2</strong>, <strong>Room acoustics</strong>, <strong>Modal decay</strong> or <strong>Open-plan office</strong>. The levels of ISO 9613-2 can be added to a precise map.</p>
+<p>A <a href="polar-plots.html">polar plot</a> moves a receiver on a circle and always calculates precisely.</p>
+<div class="markdown-alert markdown-alert-tip">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p>
+<p>A map takes many times longer than a calculation at the receivers. Place some receivers first, and find the calculation options that suit the scene. Then calculate the map.</p>
+</div>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="materials.html" rel="prev"><span>Previous</span>Materials</a><a href="running.html" rel="next"><span>Next</span>Running a calculation</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#all-calculations">All calculations</a></li><li><a href="#indicative-or-precise">Indicative or precise</a></li><li><a href="#outdoors">Outdoors</a></li><li><a href="#rooms">Rooms</a></li><li><a href="#offices">Offices</a></li><li><a href="#time-signals">Time signals</a></li><li><a href="#areas-and-directions">Areas and directions</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

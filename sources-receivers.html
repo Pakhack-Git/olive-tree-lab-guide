@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources and receivers – Olive Tree Lab 5</title>
+<meta name="description" content="A source sends out sound. A receiver is a place where you want to know the level. This page shows how to place both, how to enter the levels of a source, and how to divide a road into a line of …">
+<meta property="og:title" content="Sources and receivers – Olive Tree Lab 5">
+<meta property="og:description" content="A source sends out sound. A receiver is a place where you want to know the level. This page shows how to place both, how to enter the levels of a source, and how to divide a road into a line of …">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/sources-receivers.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html" aria-current="page">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="sources-and-receivers">Sources and receivers</h1>
+<p>A source sends out sound. A receiver is a place where you want to know the level. This page shows how to place both, how to enter the levels of a source, and how to divide a road into a line of sources.</p>
+<h2 id="place-sources-and-receivers">Place sources and receivers<a class="anchor" href="#place-sources-and-receivers" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Choose <strong>Home</strong> &gt; <strong>Insert</strong> &gt; <strong>Source</strong> or <strong>Receiver</strong>.</li>
+<li>Click the position. Or type its coordinates, for example <code>30;0;1.5</code>, and press <kbd>Enter</kbd>.</li>
+<li>Go on with the next one, or press <kbd>Esc</kbd> to end the tool.</li>
+</ol>
+<p>A click on the <a href="drawing.html#the-work-plane">work plane</a> puts the object 1 m above this plane. If the pointer snaps to a place away from the plane, for example to the corner of a roof, the object goes exactly there. When you type three coordinates, the third one is the height. You can set another usual height in the <a href="settings.html">options</a>, on the page <strong>New objects</strong>.</p>
+<p>New sources get the default source of the <a href="libraries.html">project library</a>, and new receivers get its default criterion.</p>
+<h2 id="what-a-source-sends-out">What a source sends out<a class="anchor" href="#what-a-source-sends-out" aria-label="Link to this section">#</a></h2>
+<p>Select the source. The section <strong>Sound</strong> in the window <strong>Properties</strong> shows its levels.</p>
+<figure><a href="images/source.png"><img src="images/source.png" alt="The window Properties for a source: the entry of the library, the chart of its spectrum with the level at 1 m, and the direction" width="855" height="676" loading="lazy"></a><figcaption>Properties of a source</figcaption></figure>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it contains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Source</strong></td>
+<td>The entry of the project library. <strong>Choose…</strong> takes another entry, and the pencil opens the present one</td>
+</tr>
+<tr>
+<td>Chart and <strong>At 1 m</strong></td>
+<td>The spectrum at a distance of 1 m, and below it the total level in dB(A) and dB</td>
+</tr>
+<tr>
+<td><strong>Directivity</strong></td>
+<td>The name of the loudspeaker file, if the entry has one</td>
+</tr>
+<tr>
+<td><strong>Phase</strong>, <strong>Delay</strong></td>
+<td>A shift of the signal in degrees or in milliseconds</td>
+</tr>
+</tbody>
+</table></div>
+<p>When you change an entry, all sources that use it get the new levels. If only one source needs other levels, give it an entry of its own.</p>
+<h2 id="enter-your-own-levels">Enter your own levels<a class="anchor" href="#enter-your-own-levels" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>In the section <strong>Sound</strong>, click <strong>Choose…</strong>, then <strong>New…</strong>.</li>
+<li>Enter a name, and choose a category.</li>
+<li>Under <strong>Values</strong>, choose what you know: <strong>Sound power</strong>, <strong>Sound pressure at a distance</strong> or <strong>Loudspeaker file</strong>.</li>
+<li>Type the levels into the table. You can also copy them in a spreadsheet and click <strong>Paste</strong>.</li>
+<li>Click <strong>Save</strong>. The source has the new entry.</li>
+</ol>
+<div class="markdown-alert markdown-alert-important">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
+<p>Enter the levels in third octaves and without a weighting. If your data sheet has octaves, first choose <strong>More</strong> &gt; <strong>Change into octaves</strong>. Enter the levels, and then choose <strong>More</strong> &gt; <strong>Change into third octaves</strong>. The total level in dB stays the same. If the data sheet has levels in dB(A), choose <strong>More</strong> &gt; <strong>Remove the A-weighting</strong> as soon as you have entered them.</p>
+</div>
+<p>For <strong>Sound pressure at a distance</strong>, describe how the levels were measured: the heights of the source and of the microphone, the distance between them, the air and the ground. From this, the program calculates the level at 1 m without the influence of the ground.</p>
+<p>Under <strong>Type</strong> you choose what the levels stand for: <strong>Point (dB)</strong>, <strong>Line (dB/m)</strong>, <strong>Building surface (dB/m²)</strong> or <strong>Area (dB/m²)</strong>. The levels of an entry always count for the whole source. If yours are for one metre or one square metre, raise them first:</p>
+<ol>
+<li>Work out 10 · lg of the length in metres, or of the area in square metres. For a line of 50 m, this is 17 dB.</li>
+<li>Enter the number at <strong>Change all levels by</strong>.</li>
+<li>Click the button <strong>Raise all levels</strong> beside it.</li>
+</ol>
+<h2 id="loudspeakers">Loudspeakers<a class="anchor" href="#loudspeakers" aria-label="Link to this section">#</a></h2>
+<p>A loudspeaker file describes how much sound goes in each direction.</p>
+<ol>
+<li>Create or open the entry of the source, and choose <strong>Loudspeaker file</strong> under <strong>Values</strong>.</li>
+<li>Click <strong>Other file…</strong> and open a file of the type <code>.cf1</code> or <code>.cf2</code>. The table shows its levels, and you can change them. A <code>.cf1</code> file has octaves, so choose <strong>More</strong> &gt; <strong>Change into third octaves</strong> then.</li>
+<li>Save the entry, and turn the source in the right direction. The next section shows how.</li>
+</ol>
+<h2 id="direction-and-figure">Direction and figure<a class="anchor" href="#direction-and-figure" aria-label="Link to this section">#</a></h2>
+<p>The section <strong>Direction</strong> has two angles. The <strong>Horizontal angle</strong> goes from the X axis towards the Y axis, the <strong>Vertical angle</strong> upwards from the horizontal plane. The direction of a source counts only with a loudspeaker file. The direction of a receiver is where a listener looks. It counts when you <a href="listening.html">listen to results</a>.</p>
+<p>To point a source or a receiver at a place:</p>
+<ol>
+<li>Select it, and choose <strong>Home</strong> &gt; <strong>Edit</strong> &gt; <strong>Rotate</strong>. The window <strong>Move and rotate</strong> opens.</li>
+<li>Click <strong>Pick point</strong>, then click the place.</li>
+</ol>
+<p><strong>View</strong> &gt; <strong>Show</strong> &gt; <strong>Directions</strong> marks the front with a red arrow.</p>
+<p>The <strong>Figure</strong> in the section <strong>General</strong> shows a source for example as a car, and a receiver as a person. It has no influence on calculations.</p>
+<h2 id="lines-of-sources-and-receivers">Lines of sources and receivers<a class="anchor" href="#lines-of-sources-and-receivers" aria-label="Link to this section">#</a></h2>
+<p>Use a line of sources for a road.</p>
+<ol>
+<li>Choose <strong>Home</strong> &gt; <strong>Insert</strong> &gt; <strong>Line of sources</strong>.</li>
+<li>Click both ends of the line. You can also type the coordinates or the length.</li>
+<li>Choose in the dialog how to divide the line. The 3D view shows the positions.</li>
+<li>Check the heights of both ends under <strong>Z (height)</strong>.</li>
+<li>Click <strong>Place</strong>.</li>
+</ol>
+<figure><a href="images/line-of-sources.png"><img src="images/line-of-sources.png" alt="The dialog Line of sources with the ways to divide the line, the heights of its ends and the resulting number of sources, and the positions in the scene" width="945" height="676" loading="lazy"></a><figcaption>The dialog Line of sources</figcaption></figure>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>At equal distances of</strong></td>
+<td>One source in each step from the first end on. For a road, choose a distance that is small compared with the distance to the nearest receiver</td>
+</tr>
+<tr>
+<td><strong>A fixed number at equal distances</strong></td>
+<td>Sources at both ends and evenly between them</td>
+</tr>
+<tr>
+<td><strong>At equal angles, seen from</strong></td>
+<td>Positions that are closer together near the receiver that you choose. All sources get the same power, so use equal distances for a road with the same traffic everywhere</td>
+</tr>
+</tbody>
+</table></div>
+<p>The line is one object. It divides the power of its entry equally among its sources, so the whole line is as loud as the entry. The window <strong>Properties</strong> shows both levels: <strong>Whole line</strong> and that of each source. In the section <strong>Line of sources</strong> you can change the number and the distance of the sources later.</p>
+<p><strong>Model</strong> &gt; <strong>Combine</strong> &gt; <strong>Convert to</strong> &gt; <strong>Single sources</strong> replaces the line by separate sources. Together they are as loud as the line, and you can change each of them.</p>
+<p><strong>Line of receivers</strong> works in the same way. It creates single receivers, for example for an <a href="offices.html">open-plan office</a>.</p>
+<h2 id="the-criterion-of-a-receiver">The criterion of a receiver<a class="anchor" href="#the-criterion-of-a-receiver" aria-label="Link to this section">#</a></h2>
+<p>A criterion contains the levels that a receiver should not exceed. Select one or more receivers, and click <strong>Choose…</strong> in the section <strong>Criterion</strong>. The <a href="results.html">results</a> then show whether the levels stay below it.</p>
+<h2 id="use-or-leave-out">Use or leave out<a class="anchor" href="#use-or-leave-out" aria-label="Link to this section">#</a></h2>
+<p>Clear the box <strong>Active</strong> to leave a source or a receiver out of calculations without deleting it. The box <strong>Visible</strong> only changes the 3D view. Calculations also use hidden objects.</p>
+<h2 id="values-for-iso-9613-2">Values for ISO 9613-2<a class="anchor" href="#values-for-iso-9613-2" aria-label="Link to this section">#</a></h2>
+<p>In the section <strong>ISO 9613-2</strong> of a source, you describe foliage, an industrial site or houses between the source and the receivers. Only the calculation according to <a href="methods.html#outdoors">ISO 9613-2</a> uses these values.</p>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="results.html">Reading results</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="drawing.html" rel="prev"><span>Previous</span>Drawing</a><a href="barriers.html" rel="next"><span>Next</span>Barriers</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#place-sources-and-receivers">Place sources and receivers</a></li><li><a href="#what-a-source-sends-out">What a source sends out</a></li><li><a href="#enter-your-own-levels">Enter your own levels</a></li><li><a href="#loudspeakers">Loudspeakers</a></li><li><a href="#direction-and-figure">Direction and figure</a></li><li><a href="#lines-of-sources-and-receivers">Lines of sources and receivers</a></li><li><a href="#the-criterion-of-a-receiver">The criterion of a receiver</a></li><li><a href="#use-or-leave-out">Use or leave out</a></li><li><a href="#values-for-iso-9613-2">Values for ISO 9613-2</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

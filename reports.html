@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports and export – Olive Tree Lab 5</title>
+<meta name="description" content="This page shows how you create a Word report about your project, and how you use tables, charts and pictures in other programs.">
+<meta property="og:title" content="Reports and export – Olive Tree Lab 5">
+<meta property="og:description" content="This page shows how you create a Word report about your project, and how you use tables, charts and pictures in other programs.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/reports.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html" aria-current="page">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="reports-and-export">Reports and export</h1>
+<p>This page shows how you create a Word report about your project, and how you use tables, charts and pictures in other programs.</p>
+<h2 id="collect-pictures-for-the-report">Collect pictures for the report<a class="anchor" href="#collect-pictures-for-the-report" aria-label="Link to this section">#</a></h2>
+<p>A report can contain pictures of the scene, noise maps and other pictures. Collect them before you create the report.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Picture</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Of the scene</td>
+<td><strong>View</strong> &gt; <strong>Picture</strong> &gt; <strong>Add to report…</strong>, then type a text for the picture</td>
+</tr>
+<tr>
+<td>Of a chart</td>
+<td>Right-click the chart and choose <strong>Add picture to the report</strong></td>
+</tr>
+<tr>
+<td>Of a <a href="noise-maps.html">noise map</a></td>
+<td><strong>Noise map</strong> &gt; <strong>Export</strong> &gt; <strong>Picture</strong> &gt; <strong>Add to report</strong></td>
+</tr>
+<tr>
+<td>Of a <a href="polar-plots.html">polar plot</a></td>
+<td><strong>Polar plot</strong> &gt; <strong>Export</strong> &gt; <strong>Chart</strong> or <strong>Scene</strong> &gt; <strong>Add to report</strong></td>
+</tr>
+<tr>
+<td>From a file (PNG, JPEG, BMP, GIF)</td>
+<td><strong>Results</strong> &gt; <strong>Report</strong> &gt; <strong>Collected pictures</strong>, then click <strong>Add pictures…</strong>. If the window contains pictures already, use the button <strong>Add pictures from files</strong>, or drop the file on the list</td>
+</tr>
+</tbody>
+</table></div>
+<p>The window <strong>Collected pictures</strong> shows the pictures in the order of the report. Drag a picture to change the order. Select it to change its text in the field <strong>Caption</strong>.</p>
+<p>You do not have to collect charts with levels or reverberation times. The report draws them from the results.</p>
+<div class="markdown-alert markdown-alert-important">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
+<p>The collected pictures are not saved with the project. Create the report before you close the project, or save the pictures as files with <strong>Save all…</strong>.</p>
+</div>
+<h2 id="create-the-report">Create the report<a class="anchor" href="#create-the-report" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Choose <strong>Results</strong> &gt; <strong>Report</strong> &gt; <strong>Create report</strong>, or press <kbd>Ctrl</kbd>+<kbd>P</kbd>.</li>
+<li>Go through the pages at the left. Fill in the title page, and clear the boxes of everything that you do not need.</li>
+<li>Check the name and the place of the document in the field <strong>File</strong>.</li>
+<li>Click <strong>Create report</strong>. When the document is finished, it opens in Word.</li>
+</ol>
+<figure><a href="images/report.png"><img src="images/report.png" alt="The dialog Create report with its pages at the left and the fields of the title page" width="860" height="640" loading="lazy"></a><figcaption>The dialog Create report</figcaption></figure>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Title page</strong></td>
+<td>Title, client (<strong>Prepared for</strong>), author (<strong>Prepared by</strong>), date, description, logo, and a text beside the logo, for example your address</td>
+</tr>
+<tr>
+<td><strong>Scenarios</strong></td>
+<td>Tables of the sources, receivers, barriers and materials of each scenario</td>
+</tr>
+<tr>
+<td><strong>Calculations</strong></td>
+<td>The settings and the results of each calculation</td>
+</tr>
+<tr>
+<td><strong>Imported curves</strong></td>
+<td>Tables of measured or other curves in octave bands</td>
+</tr>
+<tr>
+<td><strong>Pictures</strong></td>
+<td>The collected pictures</td>
+</tr>
+<tr>
+<td><strong>Charts</strong></td>
+<td>Levels at the receivers, reverberation times and open-plan offices</td>
+</tr>
+<tr>
+<td><strong>Numbers and units</strong></td>
+<td>Unit and decimals of lengths. <strong>Language of numbers</strong> sets the decimal sign and the form of dates. The texts of the report are English</td>
+</tr>
+</tbody>
+</table></div>
+<p>At first, the boxes of nearly everything are ticked. If there are more than 24 charts of the same kind, the program does not tick them, because the report would become very long. Tick the ones that you need.</p>
+<p>Under <strong>Afterwards</strong>, choose whether the program opens the report, shows it in its folder, or does nothing.</p>
+<p>The dialog remembers what you have ticked as long as the project is open. After a change of the scene, calculate again and create the report again. The new calculation is ticked, too, so clear the box of the old one on the page <strong>Calculations</strong>. Your name, the logo and the text beside it are also kept for other projects.</p>
+<h2 id="the-document-in-word">The document in Word<a class="anchor" href="#the-document-in-word" aria-label="Link to this section">#</a></h2>
+<p>When you open the report, Word asks whether it may update the fields of the document. Answer yes, so that the table of contents gets its page numbers.</p>
+<p>The report has numbered headings, and all tables and figures have numbers and captions. Use the styles in Word to change the look of the whole document. The size of the paper follows the country that is set in Windows. You can change it in Word. Wide tables stand on pages in landscape format.</p>
+<p>Sources, receivers and barriers that are not active in the scene are marked with &quot;(switched off)&quot;. Surfaces that are not active are left out.</p>
+<h2 id="tables-for-a-spreadsheet">Tables for a spreadsheet<a class="anchor" href="#tables-for-a-spreadsheet" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Values</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Of the curves that you have ticked in the <a href="results.html">results</a></td>
+<td><strong>Results</strong> &gt; <strong>Curves</strong> &gt; <strong>Export</strong></td>
+</tr>
+<tr>
+<td>Of one chart</td>
+<td>Right-click the chart and choose <strong>Copy data</strong> or <strong>Save data…</strong></td>
+</tr>
+<tr>
+<td>Of a noise map</td>
+<td><strong>Noise map</strong> &gt; <strong>Export</strong> &gt; <strong>Values</strong></td>
+</tr>
+<tr>
+<td>Of a polar plot</td>
+<td><strong>Polar plot</strong> &gt; <strong>Export</strong> &gt; <strong>Values</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Export</strong> offers <strong>Table for a spreadsheet (CSV)…</strong>, <strong>Text file…</strong> and <strong>Copy to the clipboard</strong>. It writes the values as the open page of the results shows them. So choose the page and the bands first, for example octaves on the page <strong>Spectra</strong>.</p>
+<p>CSV files have the list separator and the decimal sign that are set in Windows. A spreadsheet on the same computer therefore reads the numbers correctly.</p>
+<p>If a file cannot be saved, close it in the other program first, or choose another name.</p>
+<h2 id="charts-in-other-programs">Charts in other programs<a class="anchor" href="#charts-in-other-programs" aria-label="Link to this section">#</a></h2>
+<p>Right-click a chart, or click the menu button in its upper right corner.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Copy picture</strong></td>
+<td>A picture that you can paste into another program. Key <kbd>Ctrl</kbd>+<kbd>C</kbd></td>
+</tr>
+<tr>
+<td><strong>Save picture…</strong></td>
+<td>A file. Choose PNG for documents, JPEG for programs that cannot read PNG, or SVG for a drawing that can be enlarged</td>
+</tr>
+<tr>
+<td><strong>Copy data</strong></td>
+<td>The visible curves as a table. Key <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></td>
+</tr>
+<tr>
+<td><strong>Save data…</strong></td>
+<td>The same table as a CSV file</td>
+</tr>
+</tbody>
+</table></div>
+<p>A picture shows the chart as you see it. Before you copy it, zoom to the part that you need, and click the names of other curves in the legend to hide them. The background of the picture is white, also when the program has the dark appearance.</p>
+<h2 id="pictures-drawings-and-sound-files">Pictures, drawings and sound files<a class="anchor" href="#pictures-drawings-and-sound-files" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="view.html#save-a-picture">Moving around in the scene</a> explains how you copy or save a picture of the 3D view.</li>
+<li><a href="import-export.html">Drawings and pictures</a> explains how you save the objects of a scenario as a drawing (DXF, DWG, OBJ).</li>
+<li><a href="listening.html">Impulse responses and listening</a> explains how you save sound files.</li>
+</ul>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="listening.html" rel="prev"><span>Previous</span>Impulse responses and listening</a><a href="settings.html" rel="next"><span>Next</span>Options and units</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#collect-pictures-for-the-report">Collect pictures for the report</a></li><li><a href="#create-the-report">Create the report</a></li><li><a href="#the-document-in-word">The document in Word</a></li><li><a href="#tables-for-a-spreadsheet">Tables for a spreadsheet</a></li><li><a href="#charts-in-other-programs">Charts in other programs</a></li><li><a href="#pictures-drawings-and-sound-files">Pictures, drawings and sound files</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

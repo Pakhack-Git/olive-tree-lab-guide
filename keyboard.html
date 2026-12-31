@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard and mouse – Olive Tree Lab 5</title>
+<meta name="description" content="Use these tables to look up a key or a mouse movement. All commands of the ribbon also have key tips : letters that appear when you press Alt .">
+<meta property="og:title" content="Keyboard and mouse – Olive Tree Lab 5">
+<meta property="og:description" content="Use these tables to look up a key or a mouse movement. All commands of the ribbon also have key tips : letters that appear when you press Alt .">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/keyboard.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html" aria-current="page">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="keyboard-and-mouse">Keyboard and mouse</h1>
+<p>Use these tables to look up a key or a mouse movement. All commands of the ribbon also have <a href="#key-tips-with-alt">key tips</a>: letters that appear when you press <kbd>Alt</kbd>.</p>
+<h2 id="in-the-whole-window">In the whole window<a class="anchor" href="#in-the-whole-window" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>Ctrl</kbd>+<kbd>O</kbd></td>
+<td>New project, open a project</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>S</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td>
+<td>Save, save as</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd></td>
+<td>Undo, redo. While you draw, <kbd>Ctrl</kbd>+<kbd>Z</kbd> takes back the last point</td>
+</tr>
+<tr>
+<td><kbd>F9</kbd>, <kbd>F10</kbd></td>
+<td><a href="running.html">Precise calculation, indicative calculation</a></td>
+</tr>
+<tr>
+<td><kbd>F2</kbd>, <kbd>F3</kbd>, <kbd>F4</kbd></td>
+<td>Look from the front, right, top. Press again for the opposite side</td>
+</tr>
+<tr>
+<td><kbd>F5</kbd></td>
+<td>Isometric view</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>F</kbd></td>
+<td>Show the whole scene</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>A</kbd></td>
+<td>Select all objects that are not hidden</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>, <kbd>A</kbd> or <kbd>E</kbd></td>
+<td>Select visible, all or enclosed objects with a rectangle</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>G</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd></td>
+<td>Put the selected objects into a group, take them out</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>D</kbd></td>
+<td>Set up a <a href="noise-maps.html">noise map</a></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>I</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></td>
+<td>Import curves, import a picture</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>P</kbd></td>
+<td>Create a <a href="reports.html">report</a></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Tab</kbd></td>
+<td>Go to another document or window: keep <kbd>Ctrl</kbd> pressed, press <kbd>Tab</kbd> until its name is marked, then let go</td>
+</tr>
+<tr>
+<td><kbd>F12</kbd></td>
+<td>Open the <a href="libraries.html">project library</a></td>
+</tr>
+<tr>
+<td><kbd>F1</kbd></td>
+<td>Help</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td>
+<td><a href="settings.html">Options</a></td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd></td>
+<td>End the program</td>
+</tr>
+</tbody>
+</table></div>
+<div class="markdown-alert markdown-alert-note">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p>Lists, charts and fields use some of these keys themselves. In a list, <kbd>F2</kbd> renames an entry. Click into the 3D view to use the key there.</p>
+</div>
+<h2 id="in-the-3d-view">In the 3D view<a class="anchor" href="#in-the-3d-view" aria-label="Link to this section">#</a></h2>
+<p>Click into the view first.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Esc</kbd></td>
+<td>Cancels step by step: a drag, a rectangle, a typed number, the tool, the selection</td>
+</tr>
+<tr>
+<td><kbd>Del</kbd></td>
+<td>Deletes the selected objects or the selected dimension</td>
+</tr>
+<tr>
+<td><kbd>M</kbd>, <kbd>Ctrl</kbd>+<kbd>C</kbd></td>
+<td>Starts the tools <strong>Move</strong> and <strong>Copy</strong></td>
+</tr>
+<tr>
+<td><kbd>Insert</kbd></td>
+<td>Adds a source at the pointer</td>
+</tr>
+<tr>
+<td>Arrow keys</td>
+<td>Move the selected objects by one step, 0.5 m at first</td>
+</tr>
+<tr>
+<td><kbd>Page up</kbd>, <kbd>Page down</kbd></td>
+<td>Move the selected objects at a right angle to the work plane</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> with an arrow key</td>
+<td>Moves the scene</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>+</kbd>, <kbd>Ctrl</kbd>+<kbd>−</kbd></td>
+<td>Zooms</td>
+</tr>
+<tr>
+<td><kbd>Z</kbd>, <kbd>X</kbd>, <kbd>Y</kbd></td>
+<td><a href="drawing.html#the-work-plane">Work plane</a> XY, YZ, ZX</td>
+</tr>
+<tr>
+<td><kbd>G</kbd></td>
+<td>Takes the work plane from a surface that you click</td>
+</tr>
+<tr>
+<td><kbd>+</kbd>, <kbd>−</kbd></td>
+<td>Moves the work plane by one step, 1 m at first</td>
+</tr>
+<tr>
+<td><kbd>N</kbd>, <kbd>D</kbd></td>
+<td>Shows or hides the directions of surfaces, or of sources and receivers</td>
+</tr>
+<tr>
+<td>Menu key</td>
+<td>Opens the menu, like a right-click</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="while-a-tool-is-active">While a tool is active<a class="anchor" href="#while-a-tool-is-active" aria-label="Link to this section">#</a></h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digits, decimal sign, <kbd>−</kbd>, <kbd>;</kbd></td>
+<td>Type a length or coordinates, for example <code>12;5;2</code></td>
+</tr>
+<tr>
+<td><kbd>Enter</kbd></td>
+<td>Takes what you have typed, finishes the object, or ends the tool</td>
+</tr>
+<tr>
+<td><kbd>Backspace</kbd></td>
+<td>Deletes a digit, or takes back the last point</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd></td>
+<td>Keeps the line to the new point parallel to an axis</td>
+</tr>
+<tr>
+<td>Arrow keys</td>
+<td>With <strong>Resize</strong> and <strong>Stretch</strong>: move the chosen corner</td>
+</tr>
+<tr>
+<td><kbd>F</kbd></td>
+<td>With <strong>Extrude</strong>: turns the fronts inwards or outwards</td>
+</tr>
+<tr>
+<td><kbd>R</kbd></td>
+<td>With <strong>Cut hole</strong> and <strong>Patch</strong>: draws a rectangle, or corner after corner</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="while-you-walk">While you walk<a class="anchor" href="#while-you-walk" aria-label="Link to this section">#</a></h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>W</kbd>, <kbd>A</kbd>, <kbd>S</kbd>, <kbd>D</kbd></td>
+<td>Walk forwards, to the left, backwards, to the right. With <kbd>Shift</kbd> faster</td>
+</tr>
+<tr>
+<td>Arrow keys, or drag with the mouse</td>
+<td>Look around</td>
+</tr>
+<tr>
+<td><kbd>Page up</kbd>, <kbd>Page down</kbd></td>
+<td>Go higher or lower</td>
+</tr>
+<tr>
+<td><kbd>Enter</kbd></td>
+<td>Puts the source or receiver with which you started here, and ends the walk</td>
+</tr>
+<tr>
+<td><kbd>Esc</kbd> or right-click</td>
+<td>Ends the <a href="view.html#walk-through-the-scene">walk</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="mouse-in-the-3d-view">Mouse in the 3D view<a class="anchor" href="#mouse-in-the-3d-view" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Mouse</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drag with the middle button</td>
+<td>Turns the view. With <kbd>Ctrl</kbd> it moves the view, with <kbd>Shift</kbd> it zooms</td>
+</tr>
+<tr>
+<td>Wheel</td>
+<td>Zooms towards the pointer</td>
+</tr>
+<tr>
+<td>Click</td>
+<td>Selects an object. With <kbd>Ctrl</kbd>, adds the object or takes it out</td>
+</tr>
+<tr>
+<td>Double-click</td>
+<td>Shows the properties of an object, or the details of a sound path</td>
+</tr>
+<tr>
+<td>Drag</td>
+<td>Selects with a rectangle: to the right what is completely inside, to the left what you see in it. With a tool: draws from point to point</td>
+</tr>
+<tr>
+<td>Right-click</td>
+<td>Opens the menu. With a tool: the same as <kbd>Enter</kbd></td>
+</tr>
+</tbody>
+</table></div>
+<p>You can <a href="view.html#work-without-a-middle-button">choose other buttons</a> for turning, moving and zooming.</p>
+<p>In noise maps and polar plots, the left button turns the scene. With <kbd>Ctrl</kbd> it moves the scene, with <kbd>Shift</kbd> it zooms. The keys for moving, zooming and looking from a side work there, too. A double-click on a noise map marks a value.</p>
+<h2 id="in-lists">In lists<a class="anchor" href="#in-lists" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arrow keys, <kbd>Page up</kbd>, <kbd>Page down</kbd>, <kbd>Home</kbd>, <kbd>End</kbd></td>
+<td>Go through the list. <kbd>Shift</kbd> selects several rows, <kbd>Ctrl</kbd>+<kbd>A</kbd> all</td>
+</tr>
+<tr>
+<td><kbd>→</kbd>, <kbd>←</kbd></td>
+<td>Open or close a branch. On the number pad, <kbd>+</kbd> and <kbd>−</kbd> do the same, and <kbd>*</kbd> opens everything below it</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>Space</kbd></td>
+<td>Adds a row to the selection or removes it</td>
+</tr>
+<tr>
+<td><kbd>Space</kbd></td>
+<td>Ticks the selected rows. In the window <strong>Objects</strong>, this shows or hides the objects</td>
+</tr>
+<tr>
+<td><kbd>Enter</kbd></td>
+<td>Same as a double-click</td>
+</tr>
+<tr>
+<td><kbd>F2</kbd>, <kbd>Del</kbd></td>
+<td>Renames or deletes</td>
+</tr>
+<tr>
+<td><kbd>Alt</kbd>+<kbd>↑</kbd>, <kbd>Alt</kbd>+<kbd>↓</kbd></td>
+<td>Moves a scenario or a collected picture up or down</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>C</kbd></td>
+<td>Copies the selected rows of results, sound paths, messages and tables</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Insert</kbd></td>
+<td>In the libraries: go to the search box, create an entry</td>
+</tr>
+<tr>
+<td>A letter</td>
+<td>Goes to the next entry that begins with it</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="in-charts">In charts<a class="anchor" href="#in-charts" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Keys or mouse</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drag</td>
+<td>Zooms into the marked part</td>
+</tr>
+<tr>
+<td>Wheel</td>
+<td>Zooms. With <kbd>Shift</kbd> only horizontally, with <kbd>Ctrl</kbd> only vertically. On a page that scrolls, zoom with <kbd>Ctrl</kbd></td>
+</tr>
+<tr>
+<td>Drag with <kbd>Shift</kbd> or with the middle button</td>
+<td>Moves the visible part</td>
+</tr>
+<tr>
+<td>Double-click, <kbd>Home</kbd>, <kbd>0</kbd></td>
+<td>Shows everything again</td>
+</tr>
+<tr>
+<td><kbd>←</kbd>, <kbd>→</kbd></td>
+<td>Goes from value to value, with <kbd>Ctrl</kbd> in larger steps</td>
+</tr>
+<tr>
+<td><kbd>↑</kbd>, <kbd>↓</kbd></td>
+<td>Moves the visible part up or down</td>
+</tr>
+<tr>
+<td><kbd>+</kbd>, <kbd>−</kbd></td>
+<td>Zooms horizontally, with <kbd>Ctrl</kbd> vertically</td>
+</tr>
+<tr>
+<td><kbd>Esc</kbd></td>
+<td>Cancels a drag or hides values</td>
+</tr>
+<tr>
+<td>Click a name in the legend</td>
+<td>Hides or shows the curve. The right-click menu can show only this one</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></td>
+<td>Copies the picture or the data. In a table with frequency bands: the selected values or the whole table</td>
+</tr>
+</tbody>
+</table></div>
+<p>Over the numbers of an axis, the mouse changes only this axis.</p>
+<h2 id="in-fields-and-dialogs">In fields and dialogs<a class="anchor" href="#in-fields-and-dialogs" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Keys or mouse</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>↑</kbd>, <kbd>↓</kbd> or the wheel</td>
+<td>Changes the number in the active field by one step</td>
+</tr>
+<tr>
+<td><kbd>Page up</kbd>, <kbd>Page down</kbd></td>
+<td>Changes a number by ten steps</td>
+</tr>
+<tr>
+<td><kbd>Enter</kbd></td>
+<td>Takes the value. In a dialog it confirms</td>
+</tr>
+<tr>
+<td><kbd>Esc</kbd></td>
+<td>Brings back the old value, clears a search box, or cancels a dialog</td>
+</tr>
+<tr>
+<td><kbd>↓</kbd> in a search box</td>
+<td>Searches, and goes to the next field or to the list</td>
+</tr>
+<tr>
+<td><kbd>F4</kbd>, <kbd>Alt</kbd>+<kbd>↓</kbd></td>
+<td>Opens a list, the menu of a button or the choice of colours</td>
+</tr>
+<tr>
+<td><kbd>F9</kbd>, <kbd>F10</kbd></td>
+<td>Take the typed number and calculate</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="in-single-windows">In single windows<a class="anchor" href="#in-single-windows" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Keys</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Compare libraries</strong></td>
+<td><kbd>Alt</kbd>+<kbd>↑</kbd>, <kbd>Alt</kbd>+<kbd>↓</kbd></td>
+<td>Previous difference, next difference</td>
+</tr>
+<tr>
+<td>Details of several sound paths</td>
+<td><kbd>Alt</kbd>+<kbd>←</kbd>, <kbd>Alt</kbd>+<kbd>→</kbd></td>
+<td>Previous path, next path</td>
+</tr>
+<tr>
+<td>Table of a spectrum that you edit</td>
+<td><kbd>Ctrl</kbd>+<kbd>V</kbd>, <kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Insert</kbd>, <kbd>Del</kbd></td>
+<td>Paste, copy, add a band, remove bands</td>
+</tr>
+<tr>
+<td>Layers of a structure that you edit</td>
+<td><kbd>Ctrl</kbd>+<kbd>←</kbd>, <kbd>Ctrl</kbd>+<kbd>→</kbd>, <kbd>Del</kbd></td>
+<td>Move the layer to the front or to the back, remove it</td>
+</tr>
+<tr>
+<td>Compass in the window <strong>Weather</strong></td>
+<td>Arrow keys, <kbd>Page up</kbd>, <kbd>Page down</kbd></td>
+<td>Turn the arrow by 1° or by 15°</td>
+</tr>
+<tr>
+<td><strong>Import picture</strong></td>
+<td>Arrow keys, <kbd>+</kbd>, <kbd>−</kbd></td>
+<td>Move the last point, zoom</td>
+</tr>
+<tr>
+<td>Colour legend of a noise map</td>
+<td>Arrow keys</td>
+<td>Move the legend, with <kbd>Ctrl</kbd> in smaller steps</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="key-tips-with-alt">Key tips with Alt<a class="anchor" href="#key-tips-with-alt" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Press <kbd>Alt</kbd>. A letter appears on each tab.</li>
+<li>Type the letter of the tab, for example <kbd>C</kbd> for <strong>Calculate</strong>. Now there are letters on all commands.</li>
+<li>Type the letters of the command, for example <kbd>O</kbd> and <kbd>P</kbd> for <strong>Precise</strong>.</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Key</th>
+<th>Tab</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File</strong></td>
+<td><kbd>F</kbd></td>
+<td><strong>Results</strong></td>
+<td><kbd>R</kbd></td>
+</tr>
+<tr>
+<td><strong>Home</strong></td>
+<td><kbd>H</kbd></td>
+<td><strong>Libraries</strong></td>
+<td><kbd>L</kbd></td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td><kbd>M</kbd></td>
+<td><strong>View</strong></td>
+<td><kbd>V</kbd></td>
+</tr>
+<tr>
+<td><strong>Calculate</strong></td>
+<td><kbd>C</kbd></td>
+<td><strong>Noise map</strong>, <strong>Polar plot</strong></td>
+<td><kbd>N</kbd>, <kbd>P</kbd></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="settings.html">Options and units</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="settings.html" rel="prev"><span>Previous</span>Options and units</a><a href="terms.html" rel="next"><span>Next</span>Terms</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#in-the-whole-window">In the whole window</a></li><li><a href="#in-the-3d-view">In the 3D view</a></li><li><a href="#mouse-in-the-3d-view">Mouse in the 3D view</a></li><li><a href="#in-lists">In lists</a></li><li><a href="#in-charts">In charts</a></li><li><a href="#in-fields-and-dialogs">In fields and dialogs</a></li><li><a href="#in-single-windows">In single windows</a></li><li><a href="#key-tips-with-alt">Key tips with Alt</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barriers – Olive Tree Lab 5</title>
+<meta name="description" content="A barrier is an obstacle whose shape you change with numbers, for example its height, its thickness or its slope. This page shows how to draw a barrier, which types there are, and what you have to …">
+<meta property="og:title" content="Barriers – Olive Tree Lab 5">
+<meta property="og:description" content="A barrier is an obstacle whose shape you change with numbers, for example its height, its thickness or its slope. This page shows how to draw a barrier, which types there are, and what you have to …">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/barriers.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html" aria-current="page">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="barriers">Barriers</h1>
+<p>A barrier is an obstacle whose shape you change with numbers, for example its height, its thickness or its slope. This page shows how to draw a barrier, which types there are, and what you have to know about infinite and thick barriers.</p>
+<p>Barriers are always <a href="scenarios.html#noise-control-objects">noise control objects</a>. So most calculations give you the levels with and without them.</p>
+<h2 id="draw-a-barrier">Draw a barrier<a class="anchor" href="#draw-a-barrier" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Open the menu of <strong>Home</strong> &gt; <strong>Insert</strong> &gt; <strong>Barrier</strong> with its arrow, and choose a type. A click on the button itself draws the type that you used last.</li>
+<li>Click the first point of the base line, or type its coordinates, for example <code>8;-20</code>.</li>
+<li>Click the second point, or type the length.</li>
+<li>Type the height and press <kbd>Enter</kbd>.</li>
+</ol>
+<p>The barrier is selected now. Set its other measures in the window <strong>Properties</strong>.</p>
+<p>The thickness of a thick barrier lies on one side of the line that you have drawn. Check in the 3D view that this is the side that you want, and move the barrier if it is not.</p>
+<h2 id="the-types">The types<a class="anchor" href="#the-types" aria-label="Link to this section">#</a></h2>
+<p>Each of the four shapes has a thin type with a sharp upper edge, and a thick type.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Thin I barrier</strong>, <strong>Thick I barrier</strong></td>
+<td>Upright, for example a noise barrier or a garden wall</td>
+</tr>
+<tr>
+<td><strong>Thin Δ barrier</strong>, <strong>Thick Δ barrier</strong></td>
+<td>Narrower towards the top, for example an earth bank. The top is a sharp edge, or it has a width</td>
+</tr>
+<tr>
+<td><strong>Thin Γ barrier</strong>, <strong>Thick Γ barrier</strong></td>
+<td>Upright, with an upper part that leans to one side</td>
+</tr>
+<tr>
+<td><strong>Thin Π barrier</strong>, <strong>Thick Π barrier</strong></td>
+<td>Upright, with a side part at each end, for example around a machine</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="images/barrier-types.png"><img src="images/barrier-types.png" alt="The menu with the eight types of barriers, one barrier of each type in the scene, and the window Properties with the drawing and the measures of a thick Γ barrier" width="855" height="785" loading="lazy"></a><figcaption>The eight types in the menu and in the scene</figcaption></figure>
+<h2 id="the-measures">The measures<a class="anchor" href="#the-measures" aria-label="Link to this section">#</a></h2>
+<p>The section <strong>Shape</strong> in the window <strong>Properties</strong> has a drawing of the barrier <strong>From the side</strong> and <strong>From above</strong>. When you click into a field, the drawing marks the dimension that belongs to it. This table explains the letters in the drawing:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>Field</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W</td>
+<td><strong>Width</strong></td>
+<td>All types. This is the length of the base line</td>
+</tr>
+<tr>
+<td>H</td>
+<td><strong>Height</strong></td>
+<td>All types except the thick I and the thick Δ</td>
+</tr>
+<tr>
+<td>H1, H2</td>
+<td><strong>Height at the front</strong>, <strong>Height at the back</strong></td>
+<td>Thick I and thick Δ</td>
+</tr>
+<tr>
+<td>t</td>
+<td><strong>Thickness</strong>, for Δ <strong>Width of the top</strong></td>
+<td>Thick types</td>
+</tr>
+<tr>
+<td>Θ1, Θ2</td>
+<td><strong>Slope at the front</strong>, <strong>Slope at the back</strong></td>
+<td>Δ. The angles are measured from the ground</td>
+</tr>
+<tr>
+<td>Γ, Ψ</td>
+<td><strong>Length of the upper part</strong>, <strong>Angle of the upper part</strong></td>
+<td>Γ</td>
+</tr>
+<tr>
+<td>L1, L2</td>
+<td><strong>Length of the left part</strong>, <strong>Length of the right part</strong></td>
+<td>Π</td>
+</tr>
+<tr>
+<td>Φ1, Φ2</td>
+<td><strong>Angle of the left part</strong>, <strong>Angle of the right part</strong></td>
+<td>Π</td>
+</tr>
+</tbody>
+</table></div>
+<p>The upper part and the side parts stick out from the front.</p>
+<p>In the section <strong>Position of the ends</strong> you enter the coordinates of both ends. When you move one end, the other one stays where it is, and the barrier becomes longer or shorter.</p>
+<p>You can also select several barriers and change them together. If their types are different, you see only the measures <strong>Height</strong> and <strong>Width</strong>.</p>
+<h2 id="infinite-barriers">Infinite barriers<a class="anchor" href="#infinite-barriers" aria-label="Link to this section">#</a></h2>
+<p>Tick <strong>Infinite</strong> when the barrier is much longer than your scene, for example along a road. No sound goes round its ends then. Without the check mark the barrier gets its former ends back.</p>
+<p>The program takes the width from the option <strong>Longest path</strong> in the <a href="options.html#search-for-sound-paths">calculation options</a>. If you allow longer paths later, the barrier is not infinite any more. Tick <strong>Infinite</strong> again then.</p>
+<div class="markdown-alert markdown-alert-note">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p>Note the width of the barrier before you tick <strong>Infinite</strong>. If you clear the check mark after you have opened the project again, the barrier is 20 m wide, and you enter its real width.</p>
+</div>
+<h2 id="materials-of-the-sides">Materials of the sides<a class="anchor" href="#materials-of-the-sides" aria-label="Link to this section">#</a></h2>
+<p>The field <strong>Material</strong> gives all sides the same <a href="materials.html">material</a>. Use the list <strong>Sides</strong> below it when the sides are different, for example when only the side towards the road absorbs sound.</p>
+<ul>
+<li>Click <strong>…</strong> beside a side to choose its material.</li>
+<li>Click the name of a side, for example <strong>Front</strong>, to select it alone. The 3D view then shows where it is.</li>
+</ul>
+<p>A thin I barrier has the sides <strong>Front</strong> and <strong>Back</strong>. The other types have more sides, for example at the ends or at the top.</p>
+<h2 id="thick-barriers-and-two-diffractions">Thick barriers and two diffractions<a class="anchor" href="#thick-barriers-and-two-diffractions" aria-label="Link to this section">#</a></h2>
+<p>Sound bends at both edges of a thick barrier. A calculation finds this sound only if it may bend twice on its way.</p>
+<p>The program takes care of this when you draw a thick barrier, or change a thin one into a thick one. It then allows two diffractions in this scenario and tells you so in the window <a href="main-window.html#messages"><strong>Messages</strong></a>. Calculations with barriers take longer then.</p>
+<p>If you change the numbers yourself, keep both at 2 or more as long as the scene has a thick barrier. You find them in two places:</p>
+<ul>
+<li>in the section <strong>Diffraction</strong> of the window <strong>Properties</strong>, as <strong>At barriers</strong> and <strong>On the whole path</strong></li>
+<li>in the window <a href="options.html">Calculation options</a>, as <strong>Of these at barriers</strong> and <strong>Order of diffraction</strong></li>
+</ul>
+<p>If a calculation needs two diffractions but the scenario allows only one, the program tells you before it starts, and offers <strong>Allow two diffractions</strong>. Buildings can need this, too, because sound also bends twice on its way over them.</p>
+<h2 id="change-the-type">Change the type<a class="anchor" href="#change-the-type" aria-label="Link to this section">#</a></h2>
+<p>Choose another type under <strong>Type</strong> in the section <strong>Shape</strong>. For several barriers at once, select them and choose the type in <strong>Model</strong> &gt; <strong>Combine</strong> &gt; <strong>Convert to</strong>.</p>
+<p>Position, width, height and name stay. The whole barrier gets the material of the side that is first in the list <strong>Sides</strong>, so check the materials afterwards.</p>
+<p>The tools <strong>Resize</strong>, <strong>Stretch</strong>, <strong>Scale</strong>, <strong>Split</strong>, <strong>Cut hole</strong> and <strong>Patch</strong> do not work on barriers. If you need another shape or a gap, use <a href="drawing.html#walls-grounds-and-surfaces">walls</a>, and mark them as <a href="scenarios.html#noise-control-objects">noise control objects</a>.</p>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="materials.html">Materials</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="options.html">Calculation options</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="sources-receivers.html" rel="prev"><span>Previous</span>Sources and receivers</a><a href="editing.html" rel="next"><span>Next</span>Changing objects</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#draw-a-barrier">Draw a barrier</a></li><li><a href="#the-types">The types</a></li><li><a href="#the-measures">The measures</a></li><li><a href="#infinite-barriers">Infinite barriers</a></li><li><a href="#materials-of-the-sides">Materials of the sides</a></li><li><a href="#thick-barriers-and-two-diffractions">Thick barriers and two diffractions</a></li><li><a href="#change-the-type">Change the type</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

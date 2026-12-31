@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open-plan offices – Olive Tree Lab 5</title>
+<meta name="description" content="Find out how far speech carries in an open-plan office. The program calculates the speech transmission index and the level of speech at each workstation. From these values it derives the single …">
+<meta property="og:title" content="Open-plan offices – Olive Tree Lab 5">
+<meta property="og:description" content="Find out how far speech carries in an open-plan office. The program calculates the speech transmission index and the level of speech at each workstation. From these values it derives the single …">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/offices.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html" aria-current="page">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="open-plan-offices">Open-plan offices</h1>
+<p>Find out how far speech carries in an open-plan office. The program calculates the speech transmission index and the level of speech at each workstation. From these values it derives the single numbers of ISO 3382-3, such as the distraction distance.</p>
+<h2 id="draw-the-office">Draw the office<a class="anchor" href="#draw-the-office" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Build a closed room with a floor, walls and a ceiling, as described in <a href="rooms.html#build-a-closed-room">Room acoustics</a>.</li>
+<li>Choose a group of desks in <strong>Model</strong> &gt; <strong>Office layouts</strong> and click the middle of the group on the floor. The command places one group and then ends.</li>
+<li><a href="editing.html#move-copy-and-rotate">Copy</a> the group for the other desks.</li>
+<li>Give the ceiling, the floor and the screens their <a href="materials.html">materials</a>. They decide how speech spreads.</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>What it places</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dog bone</strong></td>
+<td>A group of workstations in the shape of a dog bone</td>
+</tr>
+<tr>
+<td><strong>Long</strong></td>
+<td>A long row of workstations</td>
+</tr>
+<tr>
+<td><strong>Cross</strong></td>
+<td>Four workstations in the shape of a cross</td>
+</tr>
+</tbody>
+</table></div>
+<p>A group is one object. It contains the desks, the panels below them and the screens above them, and both sides of each part reflect sound. You can also draw desks and screens of your own.</p>
+<h2 id="add-the-speaker-and-the-workstations">Add the speaker and the workstations<a class="anchor" href="#add-the-speaker-and-the-workstations" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Add a <a href="sources-receivers.html">source</a> where the mouth of the speaker is.</li>
+<li>Choose a spectrum of speech for it. The central library has <strong>Normal Speech</strong>, <strong>Raised Speech</strong> and <strong>Loud Speech</strong> in its category <strong>Speech</strong>.</li>
+<li>Keep only this source active. The program measures all distances from it.</li>
+<li>Choose <strong>Home</strong> &gt; <strong>Insert</strong> &gt; <a href="sources-receivers.html#lines-of-sources-and-receivers"><strong>Line of receivers</strong></a> and click the two ends of a line through the workstations. A dialog asks for the number of receivers and for the height of both ends.</li>
+<li>Choose <strong>At equal distances of</strong> or <strong>A fixed number at equal distances</strong>, enter the value and click <strong>Place</strong>. You can also add a receiver at each workstation.</li>
+<li>Select the receivers and choose a <a href="sources-receivers.html#the-criterion-of-a-receiver">criterion</a> for them in <strong>Properties</strong>. In an office, the criterion is the background noise. The speech transmission index is calculated from the speech above this noise, so choose it with care. It has to begin at 31.5 Hz or lower, like the NR curves.</li>
+</ol>
+<figure><a href="images/office.png"><img src="images/office.png" alt="An office with desks and screens in the scene, a speaker at one desk and a line of receivers through the other workstations" width="920" height="576" loading="lazy"></a><figcaption>A speaker and a line of receivers in an office</figcaption></figure>
+<p>The single numbers need at least two receivers with different distances from the speaker.</p>
+<h2 id="calculate">Calculate<a class="anchor" href="#calculate" aria-label="Link to this section">#</a></h2>
+<p>Both commands are in <strong>Calculate</strong> &gt; <strong>Rooms</strong>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Indicative open-plan office</strong></td>
+<td>For a quick look while you move desks and screens. It takes only the strongest sound path to each receiver, and estimates the reflected sound from the absorption of the room. Its results appear in the window <strong>Levels at the receiver</strong> and are not kept in the project</td>
+</tr>
+<tr>
+<td><strong>Open-plan office</strong></td>
+<td>For the single numbers, and to compare variants. It also traces rays through the room. Its results are kept in the project</td>
+</tr>
+</tbody>
+</table></div>
+<p>After <strong>Open-plan office</strong>, the document <strong>Results</strong> opens with the page <strong>Open-plan office</strong>.</p>
+<div class="markdown-alert markdown-alert-tip">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p>
+<p>The example <strong>Open-plan office</strong> in <strong>File</strong> &gt; <strong>Examples</strong> shows the speech from one desk to the others. You work with a copy, so you can change everything.</p>
+</div>
+<h2 id="read-the-results">Read the results<a class="anchor" href="#read-the-results" aria-label="Link to this section">#</a></h2>
+<p>Tick the calculation in the tree of the <a href="results.html">document Results</a>. For each calculation you can show the points of the receivers and the regression line through them.</p>
+<figure><a href="images/office-results.png"><img src="images/office-results.png" alt="The page Open-plan office: above, the speech transmission index over the distance with the limits for distraction and privacy, and the level of speech; below, a table with the single numbers" width="947" height="779" loading="lazy"></a><figcaption>Speech transmission index and speech level over the distance from the speaker</figcaption></figure>
+<ul>
+<li>The chart <strong>Speech transmission index</strong> shows how well people understand the speaker at each distance. Two lines mark the limits: <strong>Distraction</strong> at 0.5 and <strong>Privacy</strong> at 0.2.</li>
+<li>The chart <strong>Speech level</strong> shows the A-weighted level of speech. The dotted line is the background noise.</li>
+</ul>
+<p>The table below the charts gives the single numbers:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>STI at the nearest station</strong></td>
+<td>The speech transmission index at the receiver nearest to the speaker</td>
+</tr>
+<tr>
+<td><strong>Distraction distance rD (m)</strong></td>
+<td>The distance at which the index falls below 0.5. Farther away, speech distracts less</td>
+</tr>
+<tr>
+<td><strong>Privacy distance rP (m)</strong></td>
+<td>The distance at which the index falls below 0.2</td>
+</tr>
+<tr>
+<td><strong>Spatial decay D2,S (dB)</strong></td>
+<td>How many decibels the level of speech falls when the distance doubles</td>
+</tr>
+<tr>
+<td><strong>Speech level at 4 m Lp,A,S,4m (dB(A))</strong></td>
+<td>The A-weighted level of speech at 4 m from the speaker, taken from the regression line</td>
+</tr>
+<tr>
+<td><strong>Background noise (dB(A))</strong></td>
+<td>The mean A-weighted level of the criteria of the receivers</td>
+</tr>
+</tbody>
+</table></div>
+<p>Speech disturbs little at other workstations when rD and rP are short, D2,S is high and the speech level at 4 m is low. Distances of more than 300 m appear as &quot;&gt; 300&quot;.</p>
+<h2 id="rate-one-line-of-receivers">Rate one line of receivers<a class="anchor" href="#rate-one-line-of-receivers" aria-label="Link to this section">#</a></h2>
+<p>A line of receivers that passes many screens gives other numbers than a line along an open corridor. To rate one line alone:</p>
+<ol>
+<li>Select two or more receivers of this line in the scene. Keep <kbd>Ctrl</kbd> pressed and click one after the other.</li>
+<li>Open the window <strong>Levels at the receiver</strong> with <strong>Results</strong> &gt; <strong>Show</strong> &gt; <strong>Levels at the receiver</strong>.</li>
+<li>Choose the tab <strong>Office</strong>. It shows the chart, the values at each receiver and the single numbers for the selected receivers only. Make the window wider if you do not see the columns with the numbers.</li>
+</ol>
+<p>If fewer than two receivers are selected, the tab rates all of them.</p>
+<h2 id="compare-variants">Compare variants<a class="anchor" href="#compare-variants" aria-label="Link to this section">#</a></h2>
+<p>Make a <a href="scenarios.html">scenario</a> for each variant, for example with higher screens, another ceiling or another background noise. Calculate all of them with <strong>Open-plan office</strong> and tick them in the tree. The charts and the table then show them together.</p>
+<p>To use the values in another program, choose <strong>Results</strong> &gt; <strong>Curves</strong> &gt; <strong>Export</strong>. The table has one row for each receiver, with the distance, the speech transmission index, the level of speech and the background noise.</p>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="results.html">Reading results</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="rooms.html" rel="prev"><span>Previous</span>Room acoustics</a><a href="results.html" rel="next"><span>Next</span>Reading results</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#draw-the-office">Draw the office</a></li><li><a href="#add-the-speaker-and-the-workstations">Add the speaker and the workstations</a></li><li><a href="#calculate">Calculate</a></li><li><a href="#read-the-results">Read the results</a></li><li><a href="#rate-one-line-of-receivers">Rate one line of receivers</a></li><li><a href="#compare-variants">Compare variants</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

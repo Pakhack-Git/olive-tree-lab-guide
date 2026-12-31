@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room acoustics – Olive Tree Lab 5</title>
+<meta name="description" content="Calculate the reverberation times of a room and the other values that describe how it sounds, such as clarity, definition and the speech transmission index. You build a closed room, check it in the …">
+<meta property="og:title" content="Room acoustics – Olive Tree Lab 5">
+<meta property="og:description" content="Calculate the reverberation times of a room and the other values that describe how it sounds, such as clarity, definition and the speech transmission index. You build a closed room, check it in the …">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/rooms.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html" aria-current="page">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="room-acoustics">Room acoustics</h1>
+<p>Calculate the reverberation times of a room and the other values that describe how it sounds, such as clarity, definition and the speech transmission index. You build a closed room, check it in the window <strong>Room</strong> and start one of three calculations.</p>
+<h2 id="build-a-closed-room">Build a closed room<a class="anchor" href="#build-a-closed-room" aria-label="Link to this section">#</a></h2>
+<p>Begin with an empty project or an empty <a href="scenarios.html">scenario</a>.</p>
+<ol>
+<li>Click the ground in the scene and press <kbd>Del</kbd>. A calculation of a room counts all active surfaces of the scene, also a ground outside the room.</li>
+<li>Look at the scene <a href="view.html#look-from-a-side">from above</a> and choose <strong>Model</strong> &gt; <strong>Draw</strong> &gt; <strong>Rectangle</strong>. Draw the floor: two corners, then the width. You can <a href="drawing.html#type-lengths-and-coordinates">type the lengths</a>.</li>
+<li>Press <kbd>F5</kbd> to look at the floor at an angle. It is still selected.</li>
+<li>Choose <strong>Model</strong> &gt; <strong>Draw</strong> &gt; <strong>Extrude</strong>, and move the pointer upwards until the walls in the preview stand on the floor.</li>
+<li>Read the strip below the scene. It ends with &quot;Fronts inwards: a room&quot;. If it ends with &quot;Fronts outwards: a building&quot;, press <kbd>F</kbd>.</li>
+<li>Type the height of the room and press <kbd>Enter</kbd>. The floor becomes a closed body with walls and a ceiling. Press <kbd>F5</kbd> again to see all of it. To look into it, choose <strong>View</strong> &gt; <strong>Display</strong> &gt; <strong>Back of surfaces</strong> &gt; <strong>Hidden</strong>.</li>
+<li>Give the surfaces their <a href="materials.html">materials</a>. With <strong>Home</strong> &gt; <strong>Select</strong> &gt; <strong>Single surfaces</strong>, a click selects one wall instead of the whole room. A surface without a material reflects all sound.</li>
+<li>Add one source and the <a href="sources-receivers.html">receivers</a>. Each receiver needs a <a href="sources-receivers.html#the-criterion-of-a-receiver">criterion</a>, because this is the background noise for the speech transmission index.</li>
+</ol>
+<figure><a href="images/room.png"><img src="images/room.png" alt="A furnished room with a source and receivers in the scene. Beside it, the window Room shows its volume, area and reverberation times" width="985" height="676" loading="lazy"></a><figcaption>A room and its values before a calculation</figcaption></figure>
+<p>For furniture, for parts with another material and for rooms from a <a href="import-export.html">drawing</a>:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Walls, screens and furniture inside the room</td>
+<td>They need a front and a back. Select them, and choose <strong>Model</strong> &gt; <strong>Surfaces</strong> &gt; <strong>Make double-sided</strong>. Without a selection, the command changes the walls of the room, too</td>
+</tr>
+<tr>
+<td>A part of a wall with another material</td>
+<td>Draw it with <strong>Model</strong> &gt; <strong>Change shape</strong> &gt; <strong>Patch</strong>. Do not put a second surface on the first one</td>
+</tr>
+<tr>
+<td>Surfaces that face the wrong side, for example in an imported room</td>
+<td>Add a source or a receiver in the room first. Then choose <strong>Model</strong> &gt; <strong>Surfaces</strong> &gt; <strong>Correct directions</strong>. <strong>Show directions</strong> (<kbd>N</kbd>) draws an arrow on the side that each surface faces</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="check-the-room">Check the room<a class="anchor" href="#check-the-room" aria-label="Link to this section">#</a></h2>
+<p>Choose <strong>Calculate</strong> &gt; <strong>Settings</strong> &gt; <strong>Room</strong>. The window shows the size of the room and estimates its reverberation times, before you calculate anything. Without a selection it counts all active surfaces except grounds. Select objects to see only their values.</p>
+<p>If the window says &quot;The room is not closed.&quot;, orange lines in the scene mark the open edges. Close these gaps first, because the volume and the reverberation times depend on it.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Part of the window</th>
+<th>What it tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Volume</strong>, <strong>Area</strong></td>
+<td>The values of the surfaces. Enter another value to see what it does to the reverberation times. It counts only in this window</td>
+</tr>
+<tr>
+<td><strong>Mean free path</strong></td>
+<td>How far sound goes on average between two reflections</td>
+</tr>
+<tr>
+<td><strong>Schroeder frequency</strong></td>
+<td>Below this frequency, single modes of the room determine the levels</td>
+</tr>
+<tr>
+<td><strong>Reverberation times</strong></td>
+<td>The times according to Sabine and Eyring in all third octaves, as a chart and a table</td>
+</tr>
+<tr>
+<td><strong>Materials</strong></td>
+<td>The area and the absorption of each material. The first chart shows which material absorbs most at each frequency</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sabine and Eyring assume that sound comes from all directions alike. Use the calculation <strong>Room acoustics</strong> instead if length, width and height are very different, or if the absorption is on one side only.</p>
+<h2 id="start-a-calculation">Start a calculation<a class="anchor" href="#start-a-calculation" aria-label="Link to this section">#</a></h2>
+<p>The three commands are in <strong>Calculate</strong> &gt; <strong>Rooms</strong>:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Room acoustics</strong></td>
+<td>Traces rays through the room and calculates the reverberation times and all other values at each receiver</td>
+</tr>
+<tr>
+<td><strong>Indicative room acoustics</strong></td>
+<td>Estimates the reverberation times in octave bands with random rays. It leaves out the direct sound and diffraction</td>
+</tr>
+<tr>
+<td><strong>Modal decay</strong></td>
+<td>Finds the sound paths like a precise calculation, and calculates the reverberation times from the decay along each of them. With low orders of reflection it is quicker than <strong>Room acoustics</strong>. <strong>Turbulence</strong> must be off in the calculation options</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the indicative calculation to compare ideas early, and <strong>Room acoustics</strong> for the values at the receivers.</p>
+<ol>
+<li>Keep only one source active. For another position of the source, calculate again. Use a source without a loudspeaker file, because room acoustic values are measured with sources that radiate equally in all directions.</li>
+<li>Choose <strong>Calculate</strong> &gt; <strong>Rooms</strong> &gt; <strong>Room acoustics</strong>. The program shows the conditions for a closed room. If it also says that the calculation will not give an impulse response, go on: the values on this page do not need one.</li>
+<li>Click <strong>Calculate</strong>. After some seconds, the window <a href="running.html#follow-the-calculation"><strong>Calculation</strong></a> opens. Scroll down in it to see the reverberation times found so far.</li>
+<li>Wait for the end, or click <strong>Calculate with the paths found so far</strong> when the curve <strong>T30</strong> does not change any more.</li>
+</ol>
+<p>Afterwards, the document <strong>Results</strong> opens with the page <strong>Room acoustics</strong>.</p>
+<h3 id="if-late-reflections-are-missing">If late reflections are missing<a class="anchor" href="#if-late-reflections-are-missing" aria-label="Link to this section">#</a></h3>
+<p>Late reflections are missing when the search ends too early. The program tells you this in a message and names the frequencies. Clarity, definition and the speech transmission index then seem better than they are. Open the <a href="options.html">calculation options</a> and look at the group <strong>Rooms</strong>:</p>
+<ul>
+<li><strong>Choose the number of images automatically</strong> is on in new projects. The program then follows reflections until more of them change nothing.</li>
+<li>If you switch it off, enter a larger <strong>Number of images</strong>. The search ends when it has found this number for each receiver.</li>
+</ul>
+<div class="markdown-alert markdown-alert-tip">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p>
+<p>For the speech transmission index, start the frequencies at 40 Hz or less and end them at 8,000 Hz or more. This calculation can also give an <a href="listening.html#in-a-room">impulse response</a>, but then it takes much longer.</p>
+</div>
+<h2 id="read-the-values">Read the values<a class="anchor" href="#read-the-values" aria-label="Link to this section">#</a></h2>
+<p>Tick receivers in the tree of the <a href="results.html">document Results</a>, and choose a group at the top of the page:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reverberation times</strong></td>
+<td>EDT, T20, T30 and T60, and the times according to Sabine and Eyring</td>
+</tr>
+<tr>
+<td><strong>Clarity and strength</strong></td>
+<td>C50 for speech, C80 for music, and the sound strength G</td>
+</tr>
+<tr>
+<td><strong>Definition</strong></td>
+<td>D50</td>
+</tr>
+<tr>
+<td><strong>Centre time</strong></td>
+<td>The centre time in milliseconds</td>
+</tr>
+<tr>
+<td><strong>Speech and size of the room</strong></td>
+<td>The speech transmission index STI, the volume, the surface and the mean free path</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="images/room-results.png"><img src="images/room-results.png" alt="The page Room acoustics with the reverberation times of several receivers, their average and the limits around the wanted time" width="915" height="676" loading="lazy"></a><figcaption>Reverberation times of the receivers in a strongly absorbing room, with their limits</figcaption></figure>
+<ul>
+<li>Choose <strong>Octaves</strong>, <strong>Third octaves</strong> or <strong>As calculated</strong> beside the group, and tick the values that you want to see. At first, only <strong>T30</strong> and <strong>C50</strong> are ticked.</li>
+<li>Tick <strong>Average of the receivers</strong> to add the mean value of all ticked receivers.</li>
+<li>Enter the time that you want behind <strong>Limits for a reverberation time at 500 Hz of</strong>, and a margin. The chart shows the longest and the shortest time.</li>
+</ul>
+<p>The tab <strong>Room</strong> of the window <strong>Levels at the receiver</strong> shows the same values in octave bands for the receiver that you select in the scene.</p>
+<p>To compare two states of a room, for example without and with an absorbing ceiling, make a <a href="scenarios.html">scenario</a> for each state. Calculate both and tick both in the tree.</p>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="offices.html">Open-plan offices</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="materials.html">Materials</a></li>
+<li><a href="options.html">Calculation options</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="sound-paths.html" rel="prev"><span>Previous</span>Sound paths</a><a href="offices.html" rel="next"><span>Next</span>Open-plan offices</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#build-a-closed-room">Build a closed room</a></li><li><a href="#check-the-room">Check the room</a></li><li><a href="#start-a-calculation">Start a calculation</a></li><li><a href="#read-the-values">Read the values</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

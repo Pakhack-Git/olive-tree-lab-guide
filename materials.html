@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materials – Olive Tree Lab 5</title>
+<meta name="description" content="The materials of the surfaces decide how much sound a wall, a barrier or the ground reflects. This page helps you to choose the right kind of material, to give it to an object, and to describe a …">
+<meta property="og:title" content="Materials – Olive Tree Lab 5">
+<meta property="og:description" content="The materials of the surfaces decide how much sound a wall, a barrier or the ground reflects. This page helps you to choose the right kind of material, to give it to an object, and to describe a …">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/materials.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html" aria-current="page">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="materials">Materials</h1>
+<p>The materials of the surfaces decide how much sound a wall, a barrier or the ground reflects. This page helps you to choose the right kind of material, to give it to an object, and to describe a material of your own.</p>
+<h2 id="three-kinds-of-materials">Three kinds of materials<a class="anchor" href="#three-kinds-of-materials" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>What describes it</th>
+<th>What a reflection does</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Impedance material</td>
+<td>Physical parameters, such as the flow resistivity</td>
+<td>Changes the level and the phase</td>
+<td>Grounds, and the layers of a structure</td>
+</tr>
+<tr>
+<td>Absorption coefficients</td>
+<td>The share of the energy that the material absorbs in each frequency band, from 0 to 1</td>
+<td>Takes energy away; the phase stays the same</td>
+<td>Surfaces of rooms for which you have the values of a measurement</td>
+</tr>
+<tr>
+<td>Layered structure</td>
+<td>Several layers, each with a material and a thickness</td>
+<td>Changes the level and the phase</td>
+<td>Walls, linings and absorbers of a known thickness</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some rules help to choose:</p>
+<ul>
+<li><strong>Outdoors</strong>, give the ground an impedance material. The direct sound and the reflected sound add up or cancel each other, and this depends on the phase. The option <strong>Sound in shadow zones</strong> needs such a ground as well; see <a href="weather.html">Weather</a>.</li>
+<li><strong>Thickness</strong>: an impedance material has no thickness of its own. On a surface, a porous material counts as 1 m thick, and a plate as 3 mm. When the thickness matters, make a layered structure.</li>
+<li><strong>ISO 9613-2</strong> uses the ground factor of the ground and not its material. Give the walls that reflect sound a porous material or absorption coefficients.</li>
+<li><strong>Reverberation times</strong> after Sabine and Eyring need absorption coefficients. For the other two kinds, the program calculates them for sound from all directions.</li>
+<li>A surface without a material reflects all sound.</li>
+</ul>
+<h2 id="give-an-object-a-material">Give an object a material<a class="anchor" href="#give-an-object-a-material" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Select one or more objects. To change a part of an object only, <a href="editing.html">select single surfaces</a>.</li>
+<li>In the window <strong>Properties</strong>, open the section <strong>Material</strong>.</li>
+<li>Click <strong>Choose…</strong>. The list shows materials of the same kind as the present one. For another kind, open the menu beside the button, and click <strong>Impedance material…</strong>, <strong>Absorption coefficients…</strong> or <strong>Layered structure…</strong>.</li>
+<li>Choose a material in the tab <strong>Project library</strong> or <strong>Central library</strong>. The search looks in all categories, and the chart shows the absorption of the selected material. For a layered structure, the chart shows the sound reduction first.</li>
+<li>Click <strong>Choose</strong>, or double-click the material.</li>
+</ol>
+<figure><a href="images/choose-material.png"><img src="images/choose-material.png" alt="The dialog with the list of materials, the search box above it, and the chart of the selected material at the right" width="930" height="704" loading="lazy"></a><figcaption>Choosing a material for a surface</figcaption></figure>
+<p>New surfaces get the default material of the project library. A star marks it in the <a href="libraries.html">library</a>.</p>
+<p>The section <strong>Material</strong> has more commands, the first two in the menu beside the button. It shows only those that fit the selection:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Own material</strong></td>
+<td>Copies the present impedance material, so that you can change its parameters for these surfaces only. If the present material is of another kind, you begin with a porous one</td>
+</tr>
+<tr>
+<td><strong>Own absorption coefficients</strong></td>
+<td>Opens a table for coefficients that belong to these surfaces only</td>
+</tr>
+<tr>
+<td><strong>Convert to absorption coefficients</strong></td>
+<td>Replaces the material by its absorption coefficients for sound from all directions</td>
+</tr>
+<tr>
+<td><strong>Use for all surfaces of the object</strong></td>
+<td>Gives the material of the selected surface to the whole object</td>
+</tr>
+<tr>
+<td><strong>Back side</strong></td>
+<td>Shows the material of the other side of a selected surface, and lets you change it</td>
+</tr>
+<tr>
+<td><strong>Sides</strong></td>
+<td>Lists the sides of a barrier. Each side can have another material</td>
+</tr>
+</tbody>
+</table></div>
+<p>Own values stay with the surfaces, and no list of the library shows them. Use them for a single case. For a material that you need again, create an entry in the library.</p>
+<h2 id="grounds-and-the-ground-factor">Grounds and the ground factor<a class="anchor" href="#grounds-and-the-ground-factor" aria-label="Link to this section">#</a></h2>
+<p>A ground has two descriptions, because the methods need different ones:</p>
+<ul>
+<li>The <strong>material</strong> counts for all calculations except ISO 9613-2.</li>
+<li>The <strong>Ground factor G</strong> counts for ISO 9613-2 only. It is 0 for hard and 1 for porous ground.</li>
+</ul>
+<p>Select a ground, and you find the factor in the window <strong>Properties</strong>, section <strong>Surface</strong>. The menu <strong>Known grounds</strong> offers eight kinds of ground, from snow and moss (G = 1) to asphalt and water (G = 0), each with its flow resistivity. A choice in this menu sets the factor. The material stays as it is, so choose a material with a similar flow resistivity yourself.</p>
+<h2 id="impedance-materials">Impedance materials<a class="anchor" href="#impedance-materials" aria-label="Link to this section">#</a></h2>
+<p>The type decides which parameters a material needs:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Porous, 1 parameter</strong></td>
+<td><strong>Flow resistivity</strong></td>
+</tr>
+<tr>
+<td><strong>Porous, 6 parameters</strong></td>
+<td><strong>Flow resistivity</strong>, <strong>Porosity</strong>, <strong>Tortuosity</strong>, <strong>Viscous length Λ</strong>, <strong>Thermal length Λ′</strong>, <strong>Bulk density</strong></td>
+</tr>
+<tr>
+<td><strong>Plate</strong></td>
+<td><strong>Young's modulus</strong>, <strong>Damping loss factor</strong>, <strong>Density</strong>, <strong>Poisson's ratio</strong></td>
+</tr>
+<tr>
+<td><strong>Perforated plate</strong></td>
+<td><strong>Perforation rate</strong>, <strong>Radius of the holes</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The harder a ground is, the higher its flow resistivity is. The menu <strong>Known grounds</strong> names values from 12.5 kPa·s/m² for snow and moss to 200,000 kPa·s/m² for dense asphalt and water.</p>
+<h2 id="layered-structures">Layered structures<a class="anchor" href="#layered-structures" aria-label="Link to this section">#</a></h2>
+<p>A layered structure gives you the sound reduction of a wall and the absorption of its surface.</p>
+<ol>
+<li>Click <strong>Libraries</strong> &gt; <strong>Project library</strong> &gt; <strong>Layered structures</strong>, and then <strong>New</strong>.</li>
+<li>Begin with the layer at the back. Select a material in the list <strong>Materials</strong>, and click <strong>Add as layer</strong>. The button <strong>Air</strong> adds a layer of air.</li>
+<li>Select each layer in the drawing, and enter its <strong>Thickness</strong> in millimetres. For studs or other connections between two plates, tick <strong>With bridges</strong> at the layer between them, and enter the <strong>Distance</strong>.</li>
+<li>Under <strong>Behind it</strong>, choose what is behind the structure: <strong>A rigid wall</strong> or <strong>Air</strong>. The choice counts for the absorption, not for the sound reduction. For a structure with a layer of the type <strong>Plate</strong>, choose <strong>Air</strong>. If it hangs in front of a wall, for example as a panel absorber, add the wall as the first layer, such as 200 mm of concrete.</li>
+<li>Tick <strong>Limited size</strong> and enter the width and the height if the structure is a part of a certain size. Such a part reduces low frequencies better than an endless wall.</li>
+<li>Enter a name and a category, and click <strong>Save</strong>.</li>
+</ol>
+<p>The charts and the single values follow each change. The order of the layers matters: the drawing of the layers shows which end lies at the wall.</p>
+<div class="markdown-alert markdown-alert-tip">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p>
+<p>A layer that is not <strong>Switched on</strong> takes no part in the calculation. This lets you compare a structure with and without a layer.</p>
+</div>
+<h2 id="single-values">Single values<a class="anchor" href="#single-values" aria-label="Link to this section">#</a></h2>
+<p>The library and the window <strong>Properties</strong> show these values with the chart of a material. In the library, you see those of an impedance material when you open the entry:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>αw</td>
+<td>Weighted sound absorption coefficient</td>
+</tr>
+<tr>
+<td>Class</td>
+<td>Sound absorption class. Class A absorbs most</td>
+</tr>
+<tr>
+<td>NRC</td>
+<td>Noise reduction coefficient: the mean of the absorption at 250, 500, 1,000 and 2,000 Hz</td>
+</tr>
+<tr>
+<td>Rw (C; Ctr)</td>
+<td>Weighted sound reduction index with its adaptation terms, for layered structures and plates; in <strong>Properties</strong> only Rw, for structures</td>
+</tr>
+</tbody>
+</table></div>
+<p>They describe a material in one number for a comparison. The calculations use the values at each frequency.</p>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="libraries.html" rel="prev"><span>Previous</span>Libraries</a><a href="methods.html" rel="next"><span>Next</span>Which calculation?</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#three-kinds-of-materials">Three kinds of materials</a></li><li><a href="#give-an-object-a-material">Give an object a material</a></li><li><a href="#grounds-and-the-ground-factor">Grounds and the ground factor</a></li><li><a href="#impedance-materials">Impedance materials</a></li><li><a href="#layered-structures">Layered structures</a></li><li><a href="#single-values">Single values</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

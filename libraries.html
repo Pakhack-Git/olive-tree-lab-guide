@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libraries – Olive Tree Lab 5</title>
+<meta name="description" content="Libraries keep the sources, materials, layered structures and criteria that you give to the objects of a scene. This page shows how to find an entry, how to add your own, and how to exchange …">
+<meta property="og:title" content="Libraries – Olive Tree Lab 5">
+<meta property="og:description" content="Libraries keep the sources, materials, layered structures and criteria that you give to the objects of a scene. This page shows how to find an entry, how to add your own, and how to exchange …">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/libraries.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html" aria-current="page">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="libraries">Libraries</h1>
+<p>Libraries keep the sources, materials, layered structures and criteria that you give to the objects of a scene. This page shows how to find an entry, how to add your own, and how to exchange entries with other projects and with colleagues.</p>
+<h2 id="project-library-and-central-library">Project library and central library<a class="anchor" href="#project-library-and-central-library" aria-label="Link to this section">#</a></h2>
+<p>There are two kinds of libraries:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Project library</strong></th>
+<th><strong>Central library</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What it is for</td>
+<td>The entries of one project</td>
+<td>Your entries for all projects</td>
+</tr>
+<tr>
+<td>How to open it</td>
+<td><strong>Libraries</strong> &gt; <strong>Project library</strong>, or <kbd>F12</kbd></td>
+<td><strong>Libraries</strong> &gt; <strong>Central library</strong></td>
+</tr>
+<tr>
+<td>When it is saved</td>
+<td>Together with the project</td>
+<td>At once, after each change</td>
+</tr>
+<tr>
+<td>When you change an entry</td>
+<td>All objects that use it get the new values, in every scenario</td>
+<td>Your projects stay as they are</td>
+</tr>
+</tbody>
+</table></div>
+<p>A new project starts with a copy of the central library. An entry that you add to the central library later is therefore not in the project libraries that exist already. You can still choose it for an object in these projects: the program then copies it into the project library.</p>
+<p>The central library lies in a folder of your user account. To share it with colleagues, choose a folder in the network in the program options, on the page <strong>General</strong>. If this folder contains a central library already, the program uses that one. See <a href="settings.html">Options and units</a>.</p>
+<h2 id="the-five-sections">The five sections<a class="anchor" href="#the-five-sections" aria-label="Link to this section">#</a></h2>
+<p>Both libraries have the same sections. Each has its own button on the tab <strong>Libraries</strong>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What it contains</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sources</strong></td>
+<td>Levels of machines, vehicles, loudspeakers and other noise sources</td>
+<td><a href="sources-receivers.html">Sources</a></td>
+</tr>
+<tr>
+<td><strong>Impedance</strong></td>
+<td>Porous materials, plates and perforated plates, described by their physical parameters</td>
+<td>Surfaces, and layers of a structure</td>
+</tr>
+<tr>
+<td><strong>Absorption</strong></td>
+<td>Materials with measured absorption coefficients</td>
+<td>Surfaces</td>
+</tr>
+<tr>
+<td><strong>Layered structures</strong></td>
+<td>Walls and linings of several layers</td>
+<td>Surfaces</td>
+</tr>
+<tr>
+<td><strong>Criteria</strong></td>
+<td>Limits for the levels at receivers, for example NR curves and NC curves</td>
+<td>Receivers</td>
+</tr>
+</tbody>
+</table></div>
+<p>The page <a href="materials.html">Materials</a> explains when to use which kind of material.</p>
+<figure><a href="images/library.png"><img src="images/library.png" alt="The project library with its categories on the left, the list of absorption materials in the middle, and the values and the chart of the selected material on the right" width="915" height="676" loading="lazy"></a><figcaption>The project library, section Absorption</figcaption></figure>
+<h2 id="find-an-entry">Find an entry<a class="anchor" href="#find-an-entry" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Open the library, and choose a section.</li>
+<li>Type one or more words into the search box (<kbd>Ctrl</kbd>+<kbd>F</kbd>). The program looks in all categories. It finds the entries that contain all the words in the name, the category or the description.</li>
+<li>Click a category on the left to see only its entries.</li>
+<li>Select an entry. The right side shows its values and charts.</li>
+</ol>
+<p>Right-click a heading of the list to choose more columns, for example the description of the entries, or the distance at which a source was measured.</p>
+<p>In the project library, the column <strong>Used</strong> tells how many objects and other entries use the entry. Click <strong>Show</strong> below its values to see them. Select an object in this list, and click <strong>Select in the scene</strong> to go to it.</p>
+<h2 id="create-and-change-entries">Create and change entries<a class="anchor" href="#create-and-change-entries" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Select the category for the new entry on the left. The first button above the categories, <strong>New category</strong>, creates another one.</li>
+<li>Click <strong>New</strong> (<kbd>Insert</kbd>). To begin with the values of an existing entry, right-click it and choose <strong>Duplicate…</strong> instead.</li>
+<li>Enter the name and the values. The program marks values that cannot be right.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p>Sources, absorption materials and criteria have a table of frequencies. You can paste it from a spreadsheet, or import a text file (<code>.txt</code> or <code>.csv</code>) with the frequency in the first column and the value in the second.</p>
+<p>Further commands are in the menu that opens when you right-click an entry. Most of them are also buttons above the list:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Edit…</strong></td>
+<td>Opens the entry. A double-click does the same. <strong>Save as new…</strong> in this window keeps the old entry and creates another one</td>
+</tr>
+<tr>
+<td><strong>Move to another category…</strong></td>
+<td>Puts the entries into another category. You can also drag them onto it</td>
+</tr>
+<tr>
+<td><strong>Default for new objects</strong></td>
+<td>New sources, surfaces or receivers get this entry. A star marks it. There is one default for all surfaces, so it is either an impedance material or an absorption material. In the central library, your choice counts for projects that you create later</td>
+</tr>
+<tr>
+<td><strong>Export…</strong></td>
+<td>Saves the table of frequencies and values for a spreadsheet</td>
+</tr>
+<tr>
+<td><strong>Delete…</strong></td>
+<td>Deletes the entries for good. The default and entries in use are protected</td>
+</tr>
+</tbody>
+</table></div>
+<p>One more button above the list creates an entry from a text file with frequencies and values.</p>
+<p>After a change in the project library, <a href="running.html">calculate</a> the scenarios again that use the entry.</p>
+<h2 id="copy-entries-to-the-other-library">Copy entries to the other library<a class="anchor" href="#copy-entries-to-the-other-library" aria-label="Link to this section">#</a></h2>
+<p>Select the entries, and click <strong>Copy to the central library</strong>. In the central library the command is <strong>Copy to the project library</strong>. The program also copies what the entries need, such as the materials of a layered structure. It asks before it replaces an entry that has other values in the other library.</p>
+<h2 id="compare-libraries">Compare libraries<a class="anchor" href="#compare-libraries" aria-label="Link to this section">#</a></h2>
+<p>Use this when you want to see what is different before you copy, or when you want to take entries from a colleague.</p>
+<ul>
+<li><strong>Libraries</strong> &gt; <strong>Tools</strong> &gt; <strong>Compare libraries</strong> compares the library of the project with the central library.</li>
+<li><strong>Libraries</strong> &gt; <strong>Tools</strong> &gt; <strong>Open a library file</strong> opens the library of a colleague or of another project beside your own. The library of a project is the <code>.xml</code> file in the folder <code>Database</code> of the project folder.</li>
+</ul>
+<figure><a href="images/compare-libraries.png"><img src="images/compare-libraries.png" alt="Two libraries side by side: the tree of the differences on the left, and the values of the selected entry in both libraries on the right" width="915" height="779" loading="lazy"></a><figcaption>Compare libraries</figcaption></figure>
+<ol>
+<li>Choose above the tree what it shows, for example <strong>All differences</strong> or <strong>Other values</strong>.</li>
+<li>Go through the differences with <kbd>Alt</kbd>+<kbd>↓</kbd> and <kbd>Alt</kbd>+<kbd>↑</kbd>. The right side shows the values of both libraries next to each other, and marks those that are different.</li>
+<li>Tick the entries that you want to copy.</li>
+<li>Click the button with the direction, for example <strong>Copy to the central library</strong>. A list shows what will happen to each entry.</li>
+<li>Click <strong>Copy</strong>.</li>
+</ol>
+<p><strong>Take back</strong>, above the list of the copied entries, gives both libraries the state from before the copying. It is available until you close this list or change the library in another way.</p>
+<div class="markdown-alert markdown-alert-note">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p>Two entries belong together when their category and their name are the same. An entry that somebody has renamed therefore appears as missing in the other library.</p>
+</div>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="materials.html">Materials</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="settings.html">Options and units</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="import-export.html" rel="prev"><span>Previous</span>Drawings and pictures</a><a href="materials.html" rel="next"><span>Next</span>Materials</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#project-library-and-central-library">Project library and central library</a></li><li><a href="#the-five-sections">The five sections</a></li><li><a href="#find-an-entry">Find an entry</a></li><li><a href="#create-and-change-entries">Create and change entries</a></li><li><a href="#copy-entries-to-the-other-library">Copy entries to the other library</a></li><li><a href="#compare-libraries">Compare libraries</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

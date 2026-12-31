@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving around in the scene – Olive Tree Lab 5</title>
+<meta name="description" content="This page shows how you turn, move and zoom the 3D view, and how you choose what it shows. You can also walk through the scene, and save a picture of it.">
+<meta property="og:title" content="Moving around in the scene – Olive Tree Lab 5">
+<meta property="og:description" content="This page shows how you turn, move and zoom the 3D view, and how you choose what it shows. You can also walk through the scene, and save a picture of it.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/view.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html" aria-current="page">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="moving-around-in-the-scene">Moving around in the scene</h1>
+<p>This page shows how you turn, move and zoom the 3D view, and how you choose what it shows. You can also walk through the scene, and save a picture of it.</p>
+<h2 id="turn-move-and-zoom">Turn, move and zoom<a class="anchor" href="#turn-move-and-zoom" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>What you want</th>
+<th>Mouse</th>
+<th>Keyboard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turn the scene</td>
+<td>Drag with the middle button. The scene turns around the point under the pointer</td>
+<td><kbd>F2</kbd> to <kbd>F5</kbd> look from fixed directions, see below</td>
+</tr>
+<tr>
+<td>Move the scene</td>
+<td>Hold <kbd>Ctrl</kbd> and drag with the middle button</td>
+<td><kbd>Ctrl</kbd> with an arrow key</td>
+</tr>
+<tr>
+<td>Zoom</td>
+<td>Turn the wheel. The view zooms towards the pointer. Or hold <kbd>Shift</kbd> and drag upwards or downwards with the middle button</td>
+<td><kbd>Ctrl</kbd>+<kbd>+</kbd>, <kbd>Ctrl</kbd>+<kbd>−</kbd></td>
+</tr>
+<tr>
+<td>See the whole scene</td>
+<td><strong>Home</strong> &gt; <strong>Look</strong> &gt; <strong>Zoom to fit</strong></td>
+<td><kbd>Ctrl</kbd>+<kbd>F</kbd></td>
+</tr>
+</tbody>
+</table></div>
+<p>Click into the 3D view before you use the arrow keys or the keys <kbd>+</kbd> and <kbd>−</kbd>.</p>
+<p>These movements also work while you draw. A started wall stays as it is while you turn the scene.</p>
+<h2 id="look-from-a-side">Look from a side<a class="anchor" href="#look-from-a-side" aria-label="Link to this section">#</a></h2>
+<p>The commands are in <strong>View</strong> &gt; <strong>Look from</strong>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Key</th>
+<th>Command</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Front</strong></td>
+<td><kbd>F2</kbd></td>
+<td><strong>Back</strong></td>
+<td><kbd>F2</kbd> twice</td>
+</tr>
+<tr>
+<td><strong>Right</strong></td>
+<td><kbd>F3</kbd></td>
+<td><strong>Left</strong></td>
+<td><kbd>F3</kbd> twice</td>
+</tr>
+<tr>
+<td><strong>Top</strong></td>
+<td><kbd>F4</kbd></td>
+<td><strong>Bottom</strong></td>
+<td><kbd>F4</kbd> twice</td>
+</tr>
+<tr>
+<td><strong>Isometric</strong></td>
+<td><kbd>F5</kbd></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>These commands also show the whole scene. The cube in the upper right corner of the view keeps the zoom: click one of its sides, edges or corners to look from there, or drag the cube to turn the view.</p>
+<p>Two more commands in this group bring you close to a detail:</p>
+<ul>
+<li><strong>Zoom to selection</strong> moves the view close to the selected objects. Select them first, for example in the window <strong>Objects</strong>.</li>
+<li><strong>Zoom to rectangle</strong> lets you drag a rectangle. Its content then fills the view. <kbd>Esc</kbd> cancels.</li>
+</ul>
+<h2 id="choose-how-the-scene-is-drawn">Choose how the scene is drawn<a class="anchor" href="#choose-how-the-scene-is-drawn" aria-label="Link to this section">#</a></h2>
+<p>The commands are in <strong>View</strong> &gt; <strong>Display</strong>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shaded with edges</strong></td>
+<td>Coloured surfaces and their edges. This is the display at the first start</td>
+</tr>
+<tr>
+<td><strong>Shaded</strong></td>
+<td>Coloured surfaces without edges</td>
+</tr>
+<tr>
+<td><strong>Wireframe</strong></td>
+<td>Only the edges, so nothing is hidden</td>
+</tr>
+<tr>
+<td><strong>Hidden lines</strong></td>
+<td>Only the edges that are not behind other surfaces, as in a drawing on paper</td>
+</tr>
+<tr>
+<td><strong>Perspective</strong></td>
+<td>Distant objects look smaller. Switch it off for plans and side views, so that parallel edges stay parallel</td>
+</tr>
+<tr>
+<td><strong>Back of surfaces</strong></td>
+<td><strong>Marked</strong> gives the backs another colour, so you find surfaces that point to the wrong side. <strong>Hidden</strong> does not draw them, so you can look into a closed room. <strong>As the front</strong> makes no difference</td>
+</tr>
+<tr>
+<td><strong>Colours</strong></td>
+<td><strong>Of the objects</strong> shows the colour of each object. <strong>By absorption</strong> shows how much sound the materials absorb</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use <strong>By absorption</strong> to check the <a href="materials.html">materials</a> of a scene at a glance. Yellow surfaces reflect sound, violet surfaces absorb it. A legend with the <strong>Mean absorption coefficient</strong> from 0 to 1 explains the colours.</p>
+<h2 id="choose-what-is-shown">Choose what is shown<a class="anchor" href="#choose-what-is-shown" aria-label="Link to this section">#</a></h2>
+<p>The switches are in <strong>View</strong> &gt; <strong>Show</strong>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Switch</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Grid</strong></td>
+<td>The grid of the <a href="drawing.html#the-work-plane">work plane</a></td>
+</tr>
+<tr>
+<td><strong>Axes</strong></td>
+<td>The directions X, Y and Z at the origin and in the corner of the view</td>
+</tr>
+<tr>
+<td><strong>Cube</strong></td>
+<td>The cube for the direction of view</td>
+</tr>
+<tr>
+<td><strong>Names</strong></td>
+<td>The names of sources and receivers</td>
+</tr>
+<tr>
+<td><strong>Surface directions</strong></td>
+<td>An arrow on each surface to the side that it faces. Key <kbd>N</kbd></td>
+</tr>
+<tr>
+<td><strong>Directions</strong></td>
+<td>The front (red arrow), the left side (green arrow) and the top (blue arrow) of each source and receiver. Key <kbd>D</kbd></td>
+</tr>
+<tr>
+<td><strong>Dimensions</strong></td>
+<td>The dimensions that you measured or drew</td>
+</tr>
+<tr>
+<td><strong>Sound paths</strong></td>
+<td>The <a href="sound-paths.html">sound paths</a> of the last search or calculation</td>
+</tr>
+</tbody>
+</table></div>
+<p>The settings of <strong>Display</strong> and <strong>Show</strong> apply to all 3D views. The program keeps them for the next start.</p>
+<p>To hide a single object, clear its box in the window <strong>Objects</strong>. Hidden objects are still used in calculations.</p>
+<h2 id="open-several-views">Open several views<a class="anchor" href="#open-several-views" aria-label="Link to this section">#</a></h2>
+<p><strong>View</strong> &gt; <strong>3D view</strong> &gt; <strong>New view</strong> opens another 3D view with a camera of its own. Drag its tab to one side to see the scene, for example, from above and from the side at the same time. Up to nine views can be open.</p>
+<p>All views have the same selection and the same tool, so you can begin a wall in one view and finish it in another. The commands for the camera work on the view that you used last. If a <a href="noise-maps.html">noise map</a> or a <a href="polar-plots.html">polar plot</a> is in front, they work there.</p>
+<h2 id="walk-through-the-scene">Walk through the scene<a class="anchor" href="#walk-through-the-scene" aria-label="Link to this section">#</a></h2>
+<p>A walk shows what a person sees, for example whether a barrier hides the road from a terrace.</p>
+<figure><a href="images/walk.png"><img src="images/walk.png" alt="A walk through the scene. The keys for the walk stand at the upper edge of the view" width="790" height="676" loading="lazy"></a><figcaption>Walking: the view shows the keys at its upper edge</figcaption></figure>
+<ol>
+<li>Select a receiver or a source to start there. Without a selection, the walk starts on the ground or roof below the point from which you look, and you see the scene from 1.6 m above it. At a receiver, you look towards the sources.</li>
+<li>Choose <strong>View</strong> &gt; <strong>Look from</strong> &gt; <strong>Walk through</strong>.</li>
+<li>Move with the keys that the view shows. Keep a key pressed to go on.</li>
+<li>Press <kbd>Esc</kbd> to end the walk. If you started without a selection, the view stays where you are. <kbd>F5</kbd> then shows the whole scene again.</li>
+</ol>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>W</kbd>, <kbd>A</kbd>, <kbd>S</kbd>, <kbd>D</kbd></td>
+<td>Walk forwards, to the left, backwards, to the right</td>
+</tr>
+<tr>
+<td>Arrow keys, or drag with the left button</td>
+<td>Look around</td>
+</tr>
+<tr>
+<td><kbd>Page up</kbd>, <kbd>Page down</kbd></td>
+<td>Go higher or lower</td>
+</tr>
+<tr>
+<td><kbd>Shift</kbd></td>
+<td>Go faster</td>
+</tr>
+<tr>
+<td><kbd>Enter</kbd></td>
+<td>Put the source or receiver with which you started here, and end the walk</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="work-without-a-middle-button">Work without a middle button<a class="anchor" href="#work-without-a-middle-button" aria-label="Link to this section">#</a></h2>
+<p>On a touchpad, or with a mouse without a middle button, choose other buttons:</p>
+<ol>
+<li>Open <strong>File</strong> &gt; <strong>Options</strong> and choose the page <strong>3D view</strong>.</li>
+<li>Under <strong>Mouse</strong>, set <strong>Turn the view</strong> to <strong>Alt + left button</strong>, <strong>Move the view</strong> to <strong>Ctrl + Alt + left button</strong>, and <strong>Zoom</strong> to <strong>Shift + Alt + left button</strong>.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p>The drawing tools do not use these combinations. <strong>Standard buttons</strong> on the same page brings the first setting back.</p>
+<div class="markdown-alert markdown-alert-note">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
+<p>In noise maps and polar plots the left button turns the scene without another key. With <kbd>Ctrl</kbd> it moves the scene, with <kbd>Shift</kbd> it zooms.</p>
+</div>
+<h2 id="save-a-picture">Save a picture<a class="anchor" href="#save-a-picture" aria-label="Link to this section">#</a></h2>
+<p>The commands are in <strong>View</strong> &gt; <strong>Picture</strong>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Copy</strong></td>
+<td>Copies the view, so that you can paste it into another program. Size and background are those of the last saved picture</td>
+</tr>
+<tr>
+<td><strong>Save…</strong></td>
+<td>Saves the view as PNG, JPEG or BMP. You choose the size, <strong>White, for documents</strong> or the background of the view, and whether the grid is visible</td>
+</tr>
+<tr>
+<td><strong>Add to report…</strong></td>
+<td>Puts the view with a text below it into the next <a href="reports.html">report</a>. The background is white</td>
+</tr>
+</tbody>
+</table></div>
+<p>For a sharp picture in print, keep <strong>Twice as large</strong> or enter your own number of pixels under <strong>Other</strong>.</p>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="projects.html" rel="prev"><span>Previous</span>Projects</a><a href="drawing.html" rel="next"><span>Next</span>Drawing</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#turn-move-and-zoom">Turn, move and zoom</a></li><li><a href="#look-from-a-side">Look from a side</a></li><li><a href="#choose-how-the-scene-is-drawn">Choose how the scene is drawn</a></li><li><a href="#choose-what-is-shown">Choose what is shown</a></li><li><a href="#open-several-views">Open several views</a></li><li><a href="#walk-through-the-scene">Walk through the scene</a></li><li><a href="#work-without-a-middle-button">Work without a middle button</a></li><li><a href="#save-a-picture">Save a picture</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

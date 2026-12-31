@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound paths – Olive Tree Lab 5</title>
+<meta name="description" content="A sound path is one way on which sound goes from a source to a receiver: straight, reflected by surfaces, or around edges. The list of the paths shows you which wall or which edge determines the …">
+<meta property="og:title" content="Sound paths – Olive Tree Lab 5">
+<meta property="og:description" content="A sound path is one way on which sound goes from a source to a receiver: straight, reflected by surfaces, or around edges. The list of the paths shows you which wall or which edge determines the …">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/sound-paths.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html" aria-current="page">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="sound-paths">Sound paths</h1>
+<p>A sound path is one way on which sound goes from a source to a receiver: straight, reflected by surfaces, or around edges. The list of the paths shows you which wall or which edge determines the level at a receiver, before you plan a barrier. This page shows how to find the paths and how to read the list.</p>
+<h2 id="find-the-paths">Find the paths<a class="anchor" href="#find-the-paths" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Select the <a href="scenarios.html">scenario</a>.</li>
+<li>Click <strong>Home</strong> &gt; <strong>Calculate</strong> &gt; <strong>Sound paths</strong>. The window <strong>Sound paths</strong> opens, and the program looks for the paths. It does not calculate the results at the receivers.</li>
+<li>Look at the paths in the list and in the 3D view. The colour of a path shows how often it is reflected. Direct paths and paths that only bend around edges have colours of their own.</li>
+</ol>
+<figure><a href="images/paths.png"><img src="images/paths.png" alt="The list of sound paths below the scene. The selected path is highlighted in the scene" width="905" height="763" loading="lazy"></a><figcaption>Sound paths, one of them selected</figcaption></figure>
+<p>After <strong>Precise</strong>, <strong>Modal decay</strong>, <strong>Impulse response</strong> or <strong>Auralisation</strong>, the list already contains the paths.</p>
+<p>The search follows the <a href="options.html#search-for-sound-paths">calculation options</a>: the orders of reflection and diffraction, and the longest path. If the list stays empty, raise these values.</p>
+<p>After a change of the scene, the 3D view no longer shows the paths, because the sound may take other paths now. The list stays, and the window offers <strong>Find again</strong>. If you undo the change, the paths come back. Paths are not saved with the project.</p>
+<h2 id="read-the-list">Read the list<a class="anchor" href="#read-the-list" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Length</strong>, <strong>Time</strong></td>
+<td>How long the path is, and how long sound needs for it</td>
+</tr>
+<tr>
+<td><strong>Reflections</strong>, <strong>Diffractions</strong></td>
+<td>How often sound is reflected, and around how many edges it bends</td>
+</tr>
+<tr>
+<td><strong>Level at 1 kHz</strong></td>
+<td>The level of this path alone, in the third octave of the test frequency</td>
+</tr>
+<tr>
+<td><strong>Excess attenuation</strong></td>
+<td>The difference from sound that comes straight from the source without obstacles. It is negative if the path is weaker</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <strong>Test frequency</strong> is 1,000 Hz in a new scenario. You change it in the calculation options. The next search uses it, and the heading of the level names it.</p>
+<p>The sources of a line have the name of the line and a number, for example &quot;Lane 1, source 7&quot;.</p>
+<p>The line below the list tells how many paths were found, how many of them a calculation uses for each receiver, and how many the scene shows.</p>
+<p>Click a heading to sort the list, and click it again to reverse the order. To find the paths that matter most for a receiver, show only this receiver, and click the heading of the level until the strongest paths come first. Right-click a heading to add the columns <strong>Real part</strong> and <strong>Imaginary part</strong> of the pressure.</p>
+<h2 id="show-fewer-paths">Show fewer paths<a class="anchor" href="#show-fewer-paths" aria-label="Link to this section">#</a></h2>
+<p>A scene can have many thousands of paths, and so many lines hide the model. If there are more than 200, the scene shows only those to one receiver. Select another receiver in the scene to see its paths. The menu <strong>In the 3D view</strong> in the group <strong>Calculate</strong> &gt; <strong>Sound paths</strong> has the other choices, and what you choose stays until you open another project:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>What the scene shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>All</strong></td>
+<td>All paths of the list, at most the first 20,000</td>
+</tr>
+<tr>
+<td><strong>Of the selected receiver</strong></td>
+<td>The paths to the receiver that you selected last, and the paths that are selected in the list</td>
+</tr>
+<tr>
+<td><strong>Selected in the list</strong></td>
+<td>Only the paths that are selected in the list</td>
+</tr>
+<tr>
+<td><strong>None</strong></td>
+<td>No paths</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two more commands of this group decide which paths the list contains. The same commands are buttons above the list.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Paths that will be calculated</strong></td>
+<td>Only the paths that a calculation uses: those that are not too weak, and of these the strongest for each receiver</td>
+</tr>
+<tr>
+<td><strong>Paths without noise control</strong></td>
+<td>The paths of the scene without its barriers and other <a href="scenarios.html#noise-control-objects">noise control objects</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Paths that will be calculated</strong> helps you to choose the limits in the <a href="options.html#paths-that-are-calculated">calculation options</a>. If an important path is missing there, raise <strong>Largest excess attenuation</strong> or <strong>Strongest paths for each receiver</strong>.</p>
+<p><strong>Paths without noise control</strong> shows which paths the sound takes when the barrier is not there. The command is grey if the scenario has no noise control objects.</p>
+<p>The fields above the list make it shorter:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What you can choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>All sources</strong></td>
+<td>One source, or all sources of a line</td>
+</tr>
+<tr>
+<td><strong>All receivers</strong></td>
+<td>One receiver</td>
+</tr>
+<tr>
+<td><strong>All kinds</strong></td>
+<td><strong>Direct</strong>, <strong>Only reflections</strong>, <strong>Only diffractions</strong> or <strong>Both</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The field <strong>In the 3D view</strong> beside them has the same choices as the menu.</p>
+<h2 id="look-at-one-path">Look at one path<a class="anchor" href="#look-at-one-path" aria-label="Link to this section">#</a></h2>
+<p>Select a row, and the path is highlighted in the scene. This also works the other way round: click a path in the scene, and its row is selected.</p>
+<p>Double-click a path in the list or in the scene to see its details:</p>
+<ul>
+<li><strong>Points</strong> gives the place of each reflection and each edge.</li>
+<li><strong>Reflections</strong> names the surface and its material, the angle of incidence, and what the reflection takes away.</li>
+<li><strong>Diffractions</strong> gives the edge, the angles and the distances.</li>
+<li><strong>Factors</strong> shows what each part contributes: the distance and the air, the reflections, the diffractions, the directivity of the source. The pressure at the receiver is the product of all factors.</li>
+</ul>
+<p>To see several paths, select them in the list and press <kbd>Enter</kbd>. <kbd>Alt</kbd>+<kbd>→</kbd> then goes to the next one. <strong>Save as…</strong> writes the tables of all of them into a file for spreadsheets.</p>
+<p>After a calculation with ISO 9613-2, click the button with the letter i above the list, and choose <strong>Terms of ISO 9613-2</strong>. The window lists the terms of the standard in each octave band for each source and receiver, such as the ground effect and the screening.</p>
+<h2 id="calculate-only-some-paths">Calculate only some paths<a class="anchor" href="#calculate-only-some-paths" aria-label="Link to this section">#</a></h2>
+<p>You can calculate chosen paths alone, for example to see what one reflection contributes to the spectrum.</p>
+<ol>
+<li>Select the paths in the list.</li>
+<li>Click <strong>Calculate selected</strong> for a precise calculation. The arrow beside it also offers <strong>Modal decay</strong>, <strong>Impulse response</strong> and <strong>Auralisation</strong>.</li>
+<li>Compare the new calculation in the document <a href="results.html">Results</a> with the one that contains all paths.</li>
+</ol>
+<p>A message says that only the selected paths were calculated, and the document <strong>Results</strong> shows this in the name, for example &quot;Precise 3 (selected paths)&quot;. The window <strong>Levels at the receiver</strong> keeps the levels of the last calculation with all paths. If the scene has changed since the search, find the paths again first.</p>
+<h2 id="use-the-list-in-other-programs">Use the list in other programs<a class="anchor" href="#use-the-list-in-other-programs" aria-label="Link to this section">#</a></h2>
+<p><kbd>Ctrl</kbd>+<kbd>C</kbd> copies the selected rows, or the whole list if none is selected.</p>
+<p>The button <strong>Export</strong> above the list saves a CSV file, which every spreadsheet opens:</p>
+<ul>
+<li><strong>List of paths…</strong> writes the list with all its columns.</li>
+<li><strong>Pressures at all frequencies…</strong> writes the real and the imaginary part of the pressure for each path of the list and each frequency of a precise calculation. They are relative to the pressure at 1 m from the source. A long list needs millions of lines, so show only the paths that matter first, for example those to one receiver.</li>
+</ul>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="view.html">Moving around in the scene</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="weather.html" rel="prev"><span>Previous</span>Weather</a><a href="rooms.html" rel="next"><span>Next</span>Room acoustics</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#find-the-paths">Find the paths</a></li><li><a href="#read-the-list">Read the list</a></li><li><a href="#show-fewer-paths">Show fewer paths</a></li><li><a href="#look-at-one-path">Look at one path</a></li><li><a href="#calculate-only-some-paths">Calculate only some paths</a></li><li><a href="#use-the-list-in-other-programs">Use the list in other programs</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

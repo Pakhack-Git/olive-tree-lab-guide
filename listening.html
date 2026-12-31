@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impulse responses and listening – Olive Tree Lab 5</title>
+<meta name="description" content="This page shows how to calculate and read an impulse response, and how to listen to a recording as it sounds at a receiver, for example with and without a barrier. An impulse response shows what …">
+<meta property="og:title" content="Impulse responses and listening – Olive Tree Lab 5">
+<meta property="og:description" content="This page shows how to calculate and read an impulse response, and how to listen to a recording as it sounds at a receiver, for example with and without a barrier. An impulse response shows what …">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/listening.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html" aria-current="page">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="impulse-responses-and-listening">Impulse responses and listening</h1>
+<p>This page shows how to calculate and read an impulse response, and how to listen to a recording as it sounds at a receiver, for example with and without a barrier. An impulse response shows what arrives at the receiver after a short impulse at the source: first the direct sound, then the reflections.</p>
+<h2 id="calculate-impulse-responses">Calculate impulse responses<a class="anchor" href="#calculate-impulse-responses" aria-label="Link to this section">#</a></h2>
+<p>The two commands are in <strong>Calculate</strong> &gt; <strong>Time signals</strong>. Both calculate precisely.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Use it for</th>
+<th>Frequencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Impulse response</strong></td>
+<td>Seeing the reflections and the decay</td>
+<td>Up to <strong>Last frequency</strong> in the <a href="options.html">calculation options</a></td>
+</tr>
+<tr>
+<td><strong>Auralisation</strong></td>
+<td>Listening</td>
+<td>Always up to 22,050 Hz, so it takes longer</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>Place the receivers closer than about 340 m to the source, because an impulse response is 1 second long.</li>
+<li>Select the <a href="sources-receivers.html#use-or-leave-out">sources</a> that you do not want to hear, and clear <strong>Active</strong> in the window <strong>Properties</strong>.</li>
+<li>Choose <strong>Calculate</strong> &gt; <strong>Settings</strong> &gt; <strong>Calculation options</strong>. Set <strong>Order of reflection</strong> and <strong>Order of diffraction</strong>, and switch off <strong>Turbulence</strong>.</li>
+<li>Choose <strong>Impulse response</strong> or <strong>Auralisation</strong>. After the calculation, the document <a href="results.html"><strong>Results</strong></a> opens with the page of the same name.</li>
+</ol>
+<div class="markdown-alert markdown-alert-important">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
+<p>Keep only one source active, or sources that are equally loud, because each active source plays the same sound at the same level. If a source begins later, enter a <strong>Delay</strong> in the section <strong>Sound</strong> of the window <strong>Properties</strong>. The delay and the way of the sound must take less than 1 second together.</p>
+</div>
+<h3 id="in-a-room">In a room<a class="anchor" href="#in-a-room" aria-label="Link to this section">#</a></h3>
+<p>Both commands follow reflections only up to the order in the calculation options. The sound in a room is reflected much more often, so let <strong>Room acoustics</strong> calculate the response:</p>
+<ol>
+<li>In the calculation options, choose the <a href="options.html#presets">preset</a> <strong>Frequencies for impulse responses</strong>. To listen, choose <strong>Frequencies for impulse responses with 44.1 kHz</strong>.</li>
+<li>Raise <strong>Strongest paths in rooms and offices</strong> above its default of 100. The response contains only this number of paths for each receiver.</li>
+<li>Choose <strong>Calculate</strong> &gt; <strong>Rooms</strong> &gt; <strong>Room acoustics</strong>. It takes much longer now, because the first preset has about 35 times as many frequencies.</li>
+<li>In the document <strong>Results</strong>, choose the page <strong>Impulse response</strong> or <strong>Auralisation</strong>.</li>
+</ol>
+<p>This response is 1 second long, too. In a hall with a long reverberation, it contains only the beginning of the decay.</p>
+<p>Afterwards, choose the preset <strong>Frequencies for levels</strong> again, so that other calculations do not take longer than they need.</p>
+<h2 id="read-the-page-impulse-response">Read the page Impulse response<a class="anchor" href="#read-the-page-impulse-response" aria-label="Link to this section">#</a></h2>
+<p>Tick the impulse responses in the tree that you want to see. Then choose in the first list how the page shows them:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>View</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sound pressure</strong></td>
+<td>The pressure over the time in milliseconds. Each peak is sound that arrives on one or more paths</td>
+</tr>
+<tr>
+<td><strong>Level</strong></td>
+<td>The same in decibels, so that you also see weak reflections</td>
+</tr>
+<tr>
+<td><strong>Decay curve</strong></td>
+<td>How the sound dies away, in decibels below the beginning</td>
+</tr>
+</tbody>
+</table></div>
+<figure><a href="images/impulse-response.png"><img src="images/impulse-response.png" alt="The page Impulse response with the tree of the calculations at the left, the response of a receiver in the chart, and the table below it" width="915" height="676" loading="lazy"></a><figcaption>The page Impulse response</figcaption></figure>
+<p>To find the surface that causes a peak, compare the time of the peak with the column <strong>Time</strong> in the list of <a href="sound-paths.html">sound paths</a>. After <strong>Room acoustics</strong>, choose <strong>Calculate</strong> &gt; <strong>Sound paths</strong> &gt; <strong>Find paths</strong> first. From this list you can also calculate the response of <a href="sound-paths.html#calculate-only-some-paths">some paths only</a>.</p>
+<p>With <strong>Decay curve</strong>, a second list offers the <strong>Whole response</strong> or one octave band, for example <strong>Octave 500 Hz</strong>. The table then contains these times:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Part of the curve that counts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>EDT (s)</strong></td>
+<td>The first 10 dB</td>
+</tr>
+<tr>
+<td><strong>T20 (s)</strong></td>
+<td>From 5 dB to 25 dB below the beginning</td>
+</tr>
+<tr>
+<td><strong>T30 (s)</strong></td>
+<td>From 5 dB to 35 dB below the beginning</td>
+</tr>
+</tbody>
+</table></div>
+<p>With one or two responses, the chart also draws the lines from which T20 and T30 follow. If the curve is far from its line, one number does not describe this decay well. For the reverberation times of a room, use the page <a href="rooms.html#read-the-values"><strong>Room acoustics</strong></a>.</p>
+<h2 id="listen-to-the-sound-at-a-receiver">Listen to the sound at a receiver<a class="anchor" href="#listen-to-the-sound-at-a-receiver" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>Calculate with <strong>Auralisation</strong>. For earlier results, choose <strong>Results</strong> &gt; <strong>Sound</strong> &gt; <strong>Auralisation</strong>.</li>
+<li>Tick an impulse response of each receiver in the tree. The page shows a row for each receiver.</li>
+<li>Choose a recording in the first list, for example <strong>Traffic noise</strong> or <strong>Male talking</strong>.</li>
+<li>Click <strong>Before</strong> or <strong>After</strong> in the row of a receiver. The program prepares the sounds and plays this one.</li>
+<li>Click another button while the sound plays. The sound changes without a gap, so you hear the difference at once. A second click on the same button stops it.</li>
+</ol>
+<p><strong>After</strong> is the scene with its <a href="scenarios.html#noise-control-objects">noise control objects</a>, <strong>Before</strong> is the scene without them. In rooms and offices, make a <a href="scenarios.html">scenario</a> for each state instead, and tick a response of both.</p>
+<figure><a href="images/auralisation.png"><img src="images/auralisation.png" alt="The page Auralisation with the list of recordings, the buttons Before and After for each receiver, and the responses of both ears" width="915" height="676" loading="lazy"></a><figcaption>The page Auralisation</figcaption></figure>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>All frequencies</strong></td>
+<td>Plays the whole sound. Choose one octave band instead, for example <strong>Only octave 500 Hz</strong>, to hear this part of the sound alone</td>
+</tr>
+<tr>
+<td><strong>Repeat</strong></td>
+<td>Begins again when the sound has ended</td>
+</tr>
+<tr>
+<td><strong>Each at full level</strong></td>
+<td>Makes all sounds equally loud, so that you hear quiet ones well. Leave it off to hear the real differences</td>
+</tr>
+</tbody>
+</table></div>
+<p>The charts <strong>Left ear</strong> and <strong>Right ear</strong> show what arrives at the ears of a listener. The listener looks in the <a href="sources-receivers.html#direction-and-figure">direction</a> that the receiver had when you calculated.</p>
+<div class="markdown-alert markdown-alert-tip">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p>
+<p>Use headphones, so that each ear hears only its own sound. Listening helps you to compare how loud and how reverberant two states are. For levels in decibels, use the page <a href="results.html#total-levels"><strong>Total levels</strong></a>.</p>
+</div>
+<h2 id="use-your-own-recording">Use your own recording<a class="anchor" href="#use-your-own-recording" aria-label="Link to this section">#</a></h2>
+<p>Click the folder button beside the list of recordings and open a WAV file. It appears in the list.</p>
+<ul>
+<li>The file must have one or two channels and no compression. Files with 16, 24 or 32 bits are suitable.</li>
+<li>Choose a recording without reverberation, because the scene adds its own.</li>
+<li>Use a recording with one channel for a single source. Both ears then hear it. With two channels, each ear hears only the channel of its own side.</li>
+</ul>
+<h2 id="save-a-sound-file">Save a sound file<a class="anchor" href="#save-a-sound-file" aria-label="Link to this section">#</a></h2>
+<p>Click the disk button beside <strong>Before</strong> or <strong>After</strong>. The program saves this sound as a WAV file with one channel for each ear. The file contains what you hear with the present recording, frequencies and <strong>Each at full level</strong>. The slider for the volume does not change it.</p>
+<p>To compare several files later, leave <strong>Each at full level</strong> off, and do not change the ticks while you save them. If the recording is long, tick only the receivers that you need. When all ticked sounds together are too long, only the sounds of the same receiver keep their real difference.</p>
+<h2 id="measured-impulse-responses">Measured impulse responses<a class="anchor" href="#measured-impulse-responses" aria-label="Link to this section">#</a></h2>
+<p><a href="results.html#add-measured-curves">Import measured curves</a> with the <strong>Kind</strong> &quot;Impulse response (Pa over time)&quot;. Tick <strong>The file gives the time in seconds</strong> if the times are not in milliseconds. The times must have equal steps.</p>
+<p>With <strong>Decay curve</strong>, the page <strong>Impulse response</strong> then shows the times of the measurement beside those of the calculation. On the page <strong>Auralisation</strong>, the measurement has the button <strong>Play</strong>, and both ears hear the same.</p>
+<p>To see the spectrum of a response, right-click it in the tree and choose <strong>Make a frequency response</strong>. The new curve appears under &quot;Imported curves&quot;.</p>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="options.html">Calculation options</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="polar-plots.html" rel="prev"><span>Previous</span>Polar plots</a><a href="reports.html" rel="next"><span>Next</span>Reports and export</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#calculate-impulse-responses">Calculate impulse responses</a></li><li><a href="#read-the-page-impulse-response">Read the page Impulse response</a></li><li><a href="#listen-to-the-sound-at-a-receiver">Listen to the sound at a receiver</a></li><li><a href="#use-your-own-recording">Use your own recording</a></li><li><a href="#save-a-sound-file">Save a sound file</a></li><li><a href="#measured-impulse-responses">Measured impulse responses</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>

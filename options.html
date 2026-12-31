@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculation options – Olive Tree Lab 5</title>
+<meta name="description" content="The calculation options decide which sound paths the program looks for, how many of them it calculates, and at which frequencies. This page helps you to begin with a preset and to change the …">
+<meta property="og:title" content="Calculation options – Olive Tree Lab 5">
+<meta property="og:description" content="The calculation options decide which sound paths the program looks for, how many of them it calculates, and at which frequencies. This page helps you to begin with a preset and to change the …">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://pakhack-git.github.io/olive-tree-lab-guide/options.html">
+<link rel="icon" href="theme/icon.png" type="image/png">
+<link rel="stylesheet" href="theme/style.css?8ebad613">
+<script>
+(() => {
+    let theme = null;
+    try { theme = localStorage.getItem("guide-theme"); } catch { }
+    document.documentElement.dataset.theme = theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the text</a>
+<header class="bar">
+<button class="menu-button" id="menu" type="button" aria-label="All pages" aria-expanded="false" aria-controls="pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><img src="theme/icon.png" alt="" width="28" height="28"><span>Olive Tree Lab 5</span> <small>User guide</small></a>
+<div class="search" role="search">
+<input id="search" type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+<ul class="hits" id="hits" role="listbox" aria-label="Pages found" hidden></ul>
+</div>
+<button id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg></button>
+</header>
+<div class="page">
+<nav class="pages" id="pages" aria-label="All pages">
+<h2>Getting started</h2>
+<ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="first-project.html">Your first project</a></li>
+<li><a href="main-window.html">The main window</a></li>
+<li><a href="projects.html">Projects</a></li>
+</ul>
+<h2>Building a scene</h2>
+<ul>
+<li><a href="view.html">Moving around in the scene</a></li>
+<li><a href="drawing.html">Drawing</a></li>
+<li><a href="sources-receivers.html">Sources and receivers</a></li>
+<li><a href="barriers.html">Barriers</a></li>
+<li><a href="editing.html">Changing objects</a></li>
+<li><a href="scenarios.html">Scenarios and noise control</a></li>
+<li><a href="import-export.html">Drawings and pictures</a></li>
+</ul>
+<h2>Materials and libraries</h2>
+<ul>
+<li><a href="libraries.html">Libraries</a></li>
+<li><a href="materials.html">Materials</a></li>
+</ul>
+<h2>Calculating</h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="options.html" aria-current="page">Calculation options</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="sound-paths.html">Sound paths</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+<li><a href="offices.html">Open-plan offices</a></li>
+</ul>
+<h2>Results</h2>
+<ul>
+<li><a href="results.html">Reading results</a></li>
+<li><a href="noise-maps.html">Noise maps</a></li>
+<li><a href="polar-plots.html">Polar plots</a></li>
+<li><a href="listening.html">Impulse responses and listening</a></li>
+<li><a href="reports.html">Reports and export</a></li>
+</ul>
+<h2>Reference</h2>
+<ul>
+<li><a href="settings.html">Options and units</a></li>
+<li><a href="keyboard.html">Keyboard and mouse</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="troubleshooting.html">Questions and answers</a></li>
+<li><a href="whats-new.html">What is new in version 5</a></li>
+</ul>
+</nav>
+<main id="content">
+<article>
+<h1 id="calculation-options">Calculation options</h1>
+<p>The calculation options decide which sound paths the program looks for, how many of them it calculates, and at which frequencies. This page helps you to begin with a preset and to change the options that matter most. The window explains all of them.</p>
+<p>Open the window with <strong>Calculate</strong> &gt; <strong>Settings</strong> &gt; <strong>Calculation options</strong>. The options belong to the selected scenario, and you can undo each change.</p>
+<figure><a href="images/options.png"><img src="images/options.png" alt="The window Calculation options with the presets and the search box above, and the options of one group below" width="309" height="460" loading="lazy"></a><figcaption>Calculation options</figcaption></figure>
+<ul>
+<li>Type a word into <strong>Search options</strong> to find an option. The search also looks in the explanations.</li>
+<li>The buttons beside <strong>Presets</strong> copy the options to all other scenarios, set all options back to their defaults, and show or hide the explanations. Rest the pointer on a button to read what it does.</li>
+<li>An option that differs from its default is bold. The arrow beside it brings the default back. With the keyboard, press the menu key in the field, and choose <strong>Back to the default</strong>.</li>
+<li>An option that has no effect is grey, and a line below it says why.</li>
+</ul>
+<div class="markdown-alert markdown-alert-important">
+<p class="markdown-alert-title"><svg viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p>
+<p>Compare scenarios only if they were calculated with the same options. The first button beside <strong>Presets</strong> copies them to all other scenarios.</p>
+</div>
+<h2 id="presets">Presets<a class="anchor" href="#presets" aria-label="Link to this section">#</a></h2>
+<p>A new scenario has the values of <strong>Standard</strong> and <strong>Frequencies for levels</strong>. The menu <strong>Presets</strong> sets several options at once:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fast</strong></td>
+<td>1 reflection and 1 edge, the 50 strongest paths</td>
+</tr>
+<tr>
+<td><strong>Standard</strong></td>
+<td>2 reflections and 1 edge, the 100 strongest paths</td>
+</tr>
+<tr>
+<td><strong>Thorough</strong></td>
+<td>3 reflections and 2 edges, the 1,000 strongest paths. It can take very long in scenes with many surfaces</td>
+</tr>
+<tr>
+<td><strong>Frequencies for levels</strong></td>
+<td>20 Hz to 10,000 Hz, in steps of 5 Hz up to 500 Hz and of 20 Hz above</td>
+</tr>
+<tr>
+<td><strong>Frequencies for impulse responses</strong></td>
+<td>0.5 Hz to 10,000 Hz in steps of 0.5 Hz. A precise calculation then also gives an impulse response, and takes about 35 times as long</td>
+</tr>
+<tr>
+<td><strong>Frequencies for impulse responses with 44.1 kHz</strong></td>
+<td>The same up to 22,050 Hz, for sound files with this sampling rate</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the scene has thick barriers or buildings, the first three presets allow two edges, because the sound must bend twice there.</p>
+<h2 id="search-for-sound-paths">Search for sound paths<a class="anchor" href="#search-for-sound-paths" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Order of reflection</strong></td>
+<td>2</td>
+<td>How often sound is reflected at most on its way. Each further order takes many times longer in scenes with many surfaces</td>
+</tr>
+<tr>
+<td><strong>Order of diffraction</strong></td>
+<td>1</td>
+<td>Around how many edges sound may bend on its way. With 0, no sound bends around barriers. Use 2 for thick barriers and buildings</td>
+</tr>
+<tr>
+<td><strong>Of these at barriers</strong>, <strong>Of these at walls</strong></td>
+<td>1</td>
+<td>How many of these edges may belong to barriers, and how many to walls and other obstacles</td>
+</tr>
+<tr>
+<td><strong>Edges of barriers that are not parallel</strong></td>
+<td>off</td>
+<td>Also finds paths over the top and then around the side of a barrier. The search takes much longer</td>
+</tr>
+<tr>
+<td><strong>Reflection and diffraction on one way</strong></td>
+<td>off</td>
+<td>Also finds sound that is reflected before or after it bends around an edge. This matters behind barriers on hard ground</td>
+</tr>
+<tr>
+<td><strong>Reflections between two edges</strong></td>
+<td>off</td>
+<td>Also finds sound that is reflected from one edge to the next, for example between two parallel barriers</td>
+</tr>
+<tr>
+<td><strong>Surfaces reflect only at their front</strong></td>
+<td>off</td>
+<td>Makes the search faster. The front of each surface must point to the sound</td>
+</tr>
+</tbody>
+</table></div>
+<p>Choose one of these two options for a scene: <strong>Reflection and diffraction on one way</strong> for a barrier on hard ground, <strong>Reflections between two edges</strong> for two parallel barriers. If both are on, the program reminds you before the calculation.</p>
+<h2 id="paths-that-are-calculated">Paths that are calculated<a class="anchor" href="#paths-that-are-calculated" aria-label="Link to this section">#</a></h2>
+<p>The program calculates only the paths that matter. These limits decide which ones:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Longest path</strong></td>
+<td>200 m</td>
+<td>Longer paths are ignored. The value must be larger than the distance between source and receiver</td>
+</tr>
+<tr>
+<td><strong>Largest excess attenuation</strong></td>
+<td>65 dB</td>
+<td>Compares each path with straight sound without obstacles, and leaves it out if it is weaker by more than this. <strong>Fast</strong> sets 50 dB, <strong>Thorough</strong> 80 dB</td>
+</tr>
+<tr>
+<td><strong>Strongest paths for each receiver</strong></td>
+<td>100</td>
+<td>Only this number of the strongest paths is calculated. The time grows in proportion. <strong>Room acoustics</strong> and <strong>Open-plan office</strong> use <strong>Strongest paths in rooms and offices</strong> instead</td>
+</tr>
+<tr>
+<td><strong>Test frequency</strong></td>
+<td>1,000 Hz</td>
+<td>The strongest paths are chosen at this frequency</td>
+</tr>
+</tbody>
+</table></div>
+<p>If <strong>Strongest paths for each receiver</strong> is too low, a <a href="running.html#after-the-calculation">message</a> after the calculation tells you what the other paths could add.</p>
+<h2 id="physics">Physics<a class="anchor" href="#physics" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Absorption of the air</strong></td>
+<td>on</td>
+<td>Matters over long distances and at high frequencies. It depends on the <a href="weather.html">weather</a></td>
+</tr>
+<tr>
+<td><strong>Refraction</strong></td>
+<td>off</td>
+<td>Wind and temperature bend the sound. Switch it on only for precise calculations outdoors, over distances of more than 200 m. The scene needs one flat ground with an impedance</td>
+</tr>
+<tr>
+<td><strong>Turbulence</strong></td>
+<td>off</td>
+<td>Moving air disturbs the phase, so the dips in the spectrum become less deep. <strong>Modal decay</strong> and impulse responses are not possible with it</td>
+</tr>
+<tr>
+<td><strong>Sum of several sources</strong></td>
+<td><strong>Energies</strong></td>
+<td><strong>Energies</strong> is right for independent sources, such as vehicles. Choose <strong>Pressures with phase</strong> for sources that play the same signal, such as loudspeakers</td>
+</tr>
+<tr>
+<td><strong>Impedance of the surfaces</strong></td>
+<td>on</td>
+<td>Without it, materials with an impedance and layered structures reflect all sound</td>
+</tr>
+<tr>
+<td><strong>Correction for small surfaces</strong></td>
+<td>off</td>
+<td>A surface that is small compared with the wavelength reflects less</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="frequencies">Frequencies<a class="anchor" href="#frequencies" aria-label="Link to this section">#</a></h2>
+<p>A precise calculation uses single frequencies from <strong>First frequency</strong> (20 Hz) to <strong>Last frequency</strong> (10,000 Hz). You can set small steps up to one frequency and larger ones above it, because low third octaves are only a few hertz wide.</p>
+<ul>
+<li><strong>Constant</strong> steps are the default. Below 30 Hz, the <strong>Step</strong> should be 5 Hz or less.</li>
+<li><strong>Parts of an octave</strong> gives each octave the same number of frequencies. With three, these are the middles of the third octaves. With more, you see the dips and peaks of the spectrum.</li>
+<li>For the speech transmission index, start at 40 Hz or less, and end at 8,000 Hz or more.</li>
+</ul>
+<h2 id="rooms-and-iso-9613-2">Rooms and ISO 9613-2<a class="anchor" href="#rooms-and-iso-9613-2" aria-label="Link to this section">#</a></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Choose the number of images automatically</strong></td>
+<td>on</td>
+<td><strong>Room acoustics</strong> follows reflections of high order until more of them change nothing. Such a reflection counts as an image of the source</td>
+</tr>
+<tr>
+<td><strong>Number of images</strong></td>
+<td>1,000</td>
+<td>If you switch the choice off, the search ends when it has found this number for each receiver</td>
+</tr>
+<tr>
+<td><strong>Statistical absorption up to an angle of</strong></td>
+<td>78°</td>
+<td>For the reverberation times of Sabine and Eyring: up to which angle sound arrives at materials with an impedance</td>
+</tr>
+<tr>
+<td><strong>Reflected sound also bends over barriers</strong></td>
+<td>off</td>
+<td>For ISO 9613-2: without it, a barrier blocks the sound that a wall reflects</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="methods-with-their-own-values">Methods with their own values<a class="anchor" href="#methods-with-their-own-values" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Indicative</strong> always uses the middles of the third octaves, and <strong>Indicative room acoustics</strong> those of the octaves.</li>
+<li><strong>Room acoustics</strong> uses 2 reflections, 1 edge and paths up to 10,000 m, and follows the later reflections with rays.</li>
+<li><strong>Open-plan office</strong> uses 2 reflections, paths around several edges, and rays as well.</li>
+<li><strong>Impulse response</strong> and <strong>Auralisation</strong> use steps of 0.5 Hz.</li>
+<li><strong>ISO 9613-2</strong> has its own rules for the paths. The orders of reflection and diffraction and the limits on this page do not change it.</li>
+</ul>
+<h2 id="see-also">See also<a class="anchor" href="#see-also" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="methods.html">Which calculation?</a></li>
+<li><a href="weather.html">Weather</a></li>
+<li><a href="running.html">Running a calculation</a></li>
+<li><a href="rooms.html">Room acoustics</a></li>
+</ul>
+</article>
+<nav class="next" aria-label="Pages before and after"><a href="running.html" rel="prev"><span>Previous</span>Running a calculation</a><a href="weather.html" rel="next"><span>Next</span>Weather</a></nav>
+<p class="foot">User guide of Olive Tree Lab 5. Version 5 is in preparation, so details can still change.</p>
+</main>
+<nav class="here" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#presets">Presets</a></li><li><a href="#search-for-sound-paths">Search for sound paths</a></li><li><a href="#paths-that-are-calculated">Paths that are calculated</a></li><li><a href="#physics">Physics</a></li><li><a href="#frequencies">Frequencies</a></li><li><a href="#rooms-and-iso-9613-2">Rooms and ISO 9613-2</a></li><li><a href="#methods-with-their-own-values">Methods with their own values</a></li><li><a href="#see-also">See also</a></li></ul></nav>
+</div>
+<script src="search-index.js?8ebad613"></script>
+<script src="theme/guide.js?8ebad613"></script>
+</body>
+</html>
